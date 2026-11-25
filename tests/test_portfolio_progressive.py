@@ -97,7 +97,7 @@ def test_mutation_during_provider_call_discards_result(tmp_path):
             lot.shares = 0
             db.session.commit()
             return result
-        with patch("requests.post", post):
+        with patch("moneybot.services.ai_advisor.responses_http.post", post):
             response = s.client.get("/api/user-watchlist/stream", buffered=False)
             assert [e["type"] for e in events(response)] == ["snapshot", "expired"]
             response.close()
@@ -232,7 +232,7 @@ def test_inflight_ai_leaves_other_request_threads_and_database_available(tmp_pat
                 return events(response)
             finally:
                 response.close()
-        with patch('requests.post', post), ThreadPoolExecutor(max_workers=4) as pool:
+        with patch('moneybot.services.ai_advisor.responses_http.post', post), ThreadPoolExecutor(max_workers=4) as pool:
             future = pool.submit(consume)
             try:
                 assert entered.wait(5)

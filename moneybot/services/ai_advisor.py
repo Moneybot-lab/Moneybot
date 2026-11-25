@@ -11,7 +11,8 @@ import time
 from dataclasses import dataclass
 from typing import Any, Dict
 
-import requests
+from curl_cffi import requests as responses_http
+from curl_cffi.requests import exceptions as response_errors
 
 from .request_timing import call as timing_call, timed, count
 
@@ -414,12 +415,13 @@ class AIAdvisorService:
         cooldown = self.failure_cooldown_s
         for index, budget in enumerate(profile.budgets):
             remaining = deadline - time.monotonic()
-            if remaining <= 0:
+            # libcurl uses millisecond resolution and interprets zero as unlimited.
+            if remaining < 0.001:
                 break
             try:
                 response = timing_call(
                     "provider.openai",
-                    requests.post,
+                    responses_http.post,
                     "https://api.openai.com/v1/responses",
                     headers={"Authorization": f"Bearer {self.api_key}"},
                     json={**envelope, "max_output_tokens": budget},
@@ -463,7 +465,7 @@ class AIAdvisorService:
                 count("ai." + failure)
                 if failure in ("refusal", "unexpected_output", "unsuccessful_status"):
                     break
-            except requests.HTTPError as exc:
+            except response_errors.HTTPError as exc:
                 response = exc.response
                 status = getattr(response, "status_code", 0)
                 failure = {408: "timeout", 409: "conflict", 429: "rate_limited"}.get(
@@ -497,12 +499,15 @@ class AIAdvisorService:
                             pass
                 if failure not in ("timeout", "conflict", "http_5xx") or retry_after:
                     break
-            except (requests.Timeout, requests.ConnectionError):
+            except response_errors.SSLError:
+                failure = "transport_error"
+                break
+            except (response_errors.Timeout, response_errors.ConnectionError):
                 failure = "timeout"
             except (ValueError, TypeError, AttributeError):
                 failure = "invalid_json"
                 count("ai.invalid_json")
-            except requests.RequestException:
+            except response_errors.RequestException:
                 failure = "transport_error"
                 break
             if index == 0 and failure in ("timeout", "conflict", "http_5xx"):

@@ -36,6 +36,9 @@ def main():
     root = args.repo.resolve()
     sys.path.insert(0, str(root))
     import requests
+    from moneybot.services import ai_advisor as advisor_module
+    transport = getattr(advisor_module, "responses_http", requests)
+    errors = getattr(advisor_module, "response_errors", requests.exceptions)
     from scripts.benchmark_portfolio_watchlist import scenario
 
     valid = {"advice": "HOLD", "advice_reason": "HOLD: synthetic response.",
@@ -68,10 +71,10 @@ def main():
                             time.sleep(ai_delay)
                             if failure == "timeout":
                                 metrics["timeouts"] += 1
-                                raise requests.ReadTimeout("synthetic only")
+                                raise errors.ReadTimeout("synthetic only")
                             if failure == "server_error":
                                 metrics["http_5xx"] += 1
-                                raise requests.HTTPError(response=SimpleNamespace(status_code=503))
+                                raise errors.HTTPError("synthetic", response=SimpleNamespace(status_code=503))
                             invalid = (failure == "profile_sensitive" and payload["max_output_tokens"] == 220
                                        or failure == "first_malformed" and attempts[key] == 1 or failure == "always_malformed")
                             metrics["invalid" if invalid else "valid"] += 1
@@ -95,7 +98,7 @@ def main():
                     # Do not contend with unrelated local tests using user 1.
                     fence = (patch("moneybot.services.portfolio_enrichment.tempfile", SimpleNamespace(gettempdir=lambda: directory))
                              if args.mode == "repair" else nullcontext())
-                    with patch("requests.post", provider), fence:
+                    with patch.object(transport, "post", provider), fence:
                         start, cpu = time.perf_counter(), time.process_time()
                         response = s.client.get("/api/user-watchlist/stream" if args.mode == "repair" else "/api/user-watchlist", buffered=False)
                         assert response.status_code == 200

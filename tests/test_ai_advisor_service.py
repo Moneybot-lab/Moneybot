@@ -4,7 +4,8 @@ import json
 from types import SimpleNamespace
 
 import pytest
-import requests
+from curl_cffi import requests as responses_http
+from curl_cffi.requests import exceptions as response_errors
 
 from moneybot.services.ai_advisor import (
     AIAdvisorService,
@@ -55,7 +56,7 @@ def mocked(monkeypatch, *responses):
             status_code=200, raise_for_status=lambda: None, json=lambda: reply
         )
 
-    monkeypatch.setattr(requests, "post", post)
+    monkeypatch.setattr(responses_http, "post", post)
     return calls
 
 
@@ -162,12 +163,13 @@ def test_untrusted_output_never_published(monkeypatch, lane, bad):
 @pytest.mark.parametrize("lane", ["quick", "portfolio"])
 @pytest.mark.parametrize("status", [400, 401, 403, 404, 429])
 def test_permanent_error_and_retry_after(monkeypatch, lane, status):
-    error = requests.HTTPError(
+    error = response_errors.HTTPError(
+        "synthetic",
         response=SimpleNamespace(
             status_code=status,
             headers={"Retry-After": "180"},
             json=lambda: {"error": {"code": "insufficient_quota"}},
-        )
+        ),
     )
     calls = mocked(monkeypatch, error)
     svc = AIAdvisorService(enabled=True, api_key="synthetic")
@@ -277,7 +279,7 @@ def test_elapsed_budget_prevents_late_publication_or_retry(monkeypatch):
             json=lambda: {"output_parsed": body()},
         )
 
-    monkeypatch.setattr(requests, "post", late)
+    monkeypatch.setattr(responses_http, "post", late)
     service = AIAdvisorService(enabled=True, api_key="synthetic", timeout_s=2)
     assert invoke(service)["mode"] != "ai_enhanced"
     assert calls == [2.0]
@@ -285,8 +287,67 @@ def test_elapsed_budget_prevents_late_publication_or_retry(monkeypatch):
 
 @pytest.mark.parametrize("status", [408, 409, 503])
 def test_transient_http_can_recover_on_same_model(monkeypatch, status):
-    error = requests.HTTPError(response=SimpleNamespace(status_code=status, headers={}))
+    error = response_errors.HTTPError(
+        "synthetic", response=SimpleNamespace(status_code=status, headers={})
+    )
     calls = mocked(monkeypatch, error, {"output_parsed": body()})
     result = invoke(AIAdvisorService(enabled=True, api_key="synthetic"))
     assert result["mode"] == "ai_enhanced"
     assert [call["json"]["model"] for call in calls] == ["gpt-6-luna"] * 2
+
+
+def test_slow_continuous_response_obeys_total_transfer_deadline(tmp_path, monkeypatch):
+    """A local Unix-socket fixture sends bytes frequently enough to defeat an idle timeout."""
+    from http.server import BaseHTTPRequestHandler
+    import socketserver
+    import threading
+    import time
+    from curl_cffi import CurlOpt
+
+    class SlowResponse(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.rfile.read(int(self.headers["Content-Length"]))
+            self.send_response(200)
+            self.send_header("Content-Length", "200")
+            self.end_headers()
+            try:
+                for _ in range(100):
+                    self.wfile.write(b"  ")
+                    self.wfile.flush()
+                    time.sleep(0.015)
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+        def log_message(self, *args):
+            pass
+
+    socket_path = str(tmp_path / "slow.sock")
+    real_post = responses_http.post
+    with socketserver.UnixStreamServer(socket_path, SlowResponse) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        calls = []
+
+        def local_post(url, **kwargs):
+            calls.append(kwargs["timeout"])
+            return real_post(
+                "http://localhost/synthetic",
+                curl_options={
+                    CurlOpt.UNIX_SOCKET_PATH: socket_path.encode(),
+                    CurlOpt.PROXY: b"",
+                },
+                **kwargs,
+            )
+
+        monkeypatch.setattr(responses_http, "post", local_post)
+        try:
+            start = time.monotonic()
+            result = invoke(
+                AIAdvisorService(enabled=True, api_key="fixture", timeout_s=0.15)
+            )
+            elapsed = time.monotonic() - start
+            assert result["reason"] == "timeout" and result["mode"] != "ai_enhanced"
+            assert len(calls) == 1 and 0.08 <= elapsed < 0.6
+        finally:
+            server.shutdown()
+            thread.join(timeout=2)

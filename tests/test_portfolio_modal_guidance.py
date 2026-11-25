@@ -103,7 +103,7 @@ def test_postprocessed_ai_action_modal_rejects_original_guidance(
     payload = {"advice": raw_action, "advice_reason": f"{raw_action}: synthetic provider reason.",
                "risk_notes": [f"{raw_action} more immediately to avoid losses."],
                "next_checks": [f"{raw_action} the position now before reviewing data."]}
-    monkeypatch.setattr("requests.post", lambda *args, **kwargs: SimpleNamespace(
+    monkeypatch.setattr("moneybot.services.ai_advisor.responses_http.post", lambda *args, **kwargs: SimpleNamespace(
         raise_for_status=lambda: None, json=lambda: {"output_text": json.dumps(payload)}))
     result = service.enhance_portfolio_position(authoritative_action=final_action, symbol="AAPL", entry_price=100.0,
         current_price=current_price, shares=2.0, signal_data={"score": score,

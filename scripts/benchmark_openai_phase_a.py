@@ -69,7 +69,7 @@ for size in (1, 5, 20, 28):
                     },
                 )
 
-            with patch("requests.post", post):
+            with patch.object(b.transport, "post", post):
                 start = time.perf_counter()
                 res = s.client.get("/api/user-watchlist/stream", buffered=False)
                 iterator = iter(res.response)
@@ -151,7 +151,7 @@ for size in (1, 5, 20):
             )
 
         with (
-            patch("requests.post", post),
+            patch.object(b.transport, "post", post),
             ThreadPoolExecutor(max_workers=min(5, size)) as pool,
         ):
             for times in (cold, warm):

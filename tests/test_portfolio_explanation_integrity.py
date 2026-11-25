@@ -4,6 +4,8 @@ import time
 from types import SimpleNamespace
 
 import pytest
+from curl_cffi import requests as responses_http
+from curl_cffi.requests import exceptions as response_errors
 import requests
 
 from moneybot import api as api_module
@@ -148,11 +150,11 @@ def test_locked_reason_survives_provider_failure_modes(portfolio, monkeypatch, f
     def post(*args, **kwargs):
         calls.append(kwargs)
         if failure == "timeout":
-            raise requests.Timeout("synthetic timeout")
+            raise response_errors.Timeout("synthetic timeout")
         raw = "invalid JSON" if failure == "invalid" else '{"advice":"SELL"}'
         return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"output_text": raw})
 
-    monkeypatch.setattr(requests, "post", post)
+    monkeypatch.setattr(responses_http, "post", post)
     row = portfolio("HOLD", svc)
     assert row["advice"] == "HOLD"
     assert row["advice_reason"] == "HOLD: authoritative synthetic reason."

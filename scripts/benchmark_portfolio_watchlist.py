@@ -33,6 +33,7 @@ from flask import Flask
 from sqlalchemy import event
 
 from moneybot import api
+from moneybot.services import ai_advisor as advisor_module
 from moneybot.extensions import db
 from moneybot.models import InvestorProfile, User, WatchlistItem
 from moneybot.services.ai_advisor import AIAdvisorService
@@ -92,6 +93,12 @@ def synthetic_commentary(payload):
             for key, field in fields.items()}
 
 
+# This same fixture must be usable on the audited Requests checkout and the
+# candidate's single libcurl transport.
+transport = getattr(advisor_module, "responses_http", requests)
+transport_errors = getattr(advisor_module, "response_errors", requests.exceptions)
+
+
 class SyntheticProviders:
     def __init__(self, measurements, market_delay, ai_delay, failure):
         self.m, self.market_delay, self.ai_delay, self.failure = measurements, market_delay, ai_delay, failure
@@ -133,9 +140,9 @@ class SyntheticProviders:
         with self.m.measure("provider.ai.synthetic_openai", provider=True):
             time.sleep(self.ai_delay)
             if self.failure == "timeout":
-                raise requests.Timeout("synthetic timeout")
+                raise transport_errors.Timeout("synthetic timeout")
             if self.failure == "server_error":
-                raise requests.HTTPError(response=SimpleNamespace(status_code=503))
+                raise transport_errors.HTTPError("synthetic", response=SimpleNamespace(status_code=503))
             return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"output_text": json.dumps(synthetic_commentary(kwargs["json"]))})
 
 
@@ -206,7 +213,7 @@ def scenario(directory, positions, unique, failure, market_delay=.001, ai_delay=
         for target in ("socket.socket.connect", "socket.socket.connect_ex", "socket.create_connection",
                        "requests.sessions.Session.request"):
             stack.enter_context(patch(target, forbidden))
-        stack.enter_context(patch("requests.post", providers.post))
+        stack.enter_context(patch.object(transport, "post", providers.post))
         stack.enter_context(patch("moneybot.services.market_data.yf.Ticker", providers.ticker))
         stack.enter_context(patch.object(market, "_massive_client", lambda: providers))
         stack.enter_context(patch("moneybot.services.deterministic_advisor.predict_proba", forbidden))
