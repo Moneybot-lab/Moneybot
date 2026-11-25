@@ -44,7 +44,7 @@ from moneybot.services.market_data import MarketDataService
 from moneybot.services.market_data_providers import NormalizedBar, NormalizedQuote, ProviderResult
 from moneybot.services.suitability_policy import PersonalizationRuntime
 
-STAMP = datetime(2026, 10, 30, 20, 0, tzinfo=timezone.utc)
+STAMP = datetime(2026, 10, 30, 19, 0, tzinfo=timezone.utc)
 AI_SOURCE_SHA256 = hashlib.sha256((ROOT / "moneybot/services/ai_advisor.py").read_bytes()).hexdigest()
 
 
@@ -85,6 +85,13 @@ class Measurements:
         return measured
 
 
+def synthetic_commentary(payload):
+    """Successful mocked provider output for the request's exact reviewed schema."""
+    fields = payload["text"]["format"]["schema"]["properties"]
+    return {key: field["items"]["enum"][:2] if field["type"] == "array" else field["enum"][0]
+            for key, field in fields.items()}
+
+
 class SyntheticProviders:
     def __init__(self, measurements, market_delay, ai_delay, failure):
         self.m, self.market_delay, self.ai_delay, self.failure = measurements, market_delay, ai_delay, failure
@@ -97,8 +104,8 @@ class SyntheticProviders:
                 symbol=symbol, bid=None, ask=None, bid_size=None, ask_size=None, midpoint=None,
                 last_trade_price=price, last_trade_size=1, price=price, price_source="last_trade",
                 price_reason="synthetic fixture", event_timestamp=STAMP, received_timestamp=STAMP,
-                age_ms=0, market_session="closed", source="massive", source_mode="rest",
-                is_stale=True, quality_flags=("stale",), previous_close=price / 1.02, change_percent=2.0)
+                age_ms=0, market_session="regular", source="massive", source_mode="rest",
+                is_stale=False, quality_flags=(), previous_close=price / 1.02, change_percent=2.0)
             return ProviderResult(quote, "massive", "quote", "synthetic", STAMP, self.market_delay * 1000)
 
     def get_aggregates(self, symbol, **kwargs):
@@ -129,9 +136,7 @@ class SyntheticProviders:
                 raise requests.Timeout("synthetic timeout")
             if self.failure == "server_error":
                 raise requests.HTTPError(response=SimpleNamespace(status_code=503))
-            return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"output_text": json.dumps({
-                "advice": "HOLD", "advice_reason": "HOLD: synthetic response.",
-                "risk_notes": ["risk one", "risk two"], "next_checks": ["check one", "check two"]})})
+            return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"output_text": json.dumps(synthetic_commentary(kwargs["json"]))})
 
 
 def forbidden(*args, **kwargs):
@@ -139,10 +144,10 @@ def forbidden(*args, **kwargs):
 
 
 @contextmanager
-def scenario(directory, positions, unique, failure, market_delay=.001, ai_delay=.01):
+def scenario(directory, positions, unique, failure, market_delay=.001, ai_delay=.01, *, db_uri="sqlite:///:memory:"):
     """Real endpoint, auth, SQLite ORM, caches, guarded model, policy and logging."""
     app = Flask(__name__)
-    app.config.update(TESTING=True, SECRET_KEY="synthetic-only", SQLALCHEMY_DATABASE_URI="sqlite:///:memory:",
+    app.config.update(TESTING=True, SECRET_KEY="synthetic-only", SQLALCHEMY_DATABASE_URI=db_uri,
                       API_RATE_LIMIT_MAX_REQUESTS=100000)
     db.init_app(app)
     app.register_blueprint(api.api_bp)
@@ -191,7 +196,13 @@ def scenario(directory, positions, unique, failure, market_delay=.001, ai_delay=
             stage["seconds"] += elapsed
             stage["max_seconds"] = max(stage["max_seconds"], elapsed)
 
+    class FixtureClock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return STAMP.astimezone(tz) if tz else STAMP.replace(tzinfo=None)
+
     with ExitStack() as stack:
+        stack.enter_context(patch.object(api, "datetime", FixtureClock))
         for target in ("socket.socket.connect", "socket.socket.connect_ex", "socket.create_connection",
                        "requests.sessions.Session.request"):
             stack.enter_context(patch(target, forbidden))
@@ -242,7 +253,7 @@ def stable_payload(payload):
     payload.pop("request_id", None)
     for row in payload["enriched_items"]:
         row["live_market"].pop("age_ms", None)
-        if row.get("ai_portfolio", {}).get("reason") in {"provider_error", "cooldown_after_failure"}:
+        if row.get("ai_portfolio", {}).get("reason") in {"provider_error", "cooldown_after_failure", "http_5xx", "timeout"}:
             row["ai_portfolio"]["reason"] = "provider_unavailable"
     return payload
 

@@ -268,7 +268,7 @@ def test_create_app_parses_calibration_report_age_when_assignment_string_is_past
     assert app.config["DETERMINISTIC_CALIBRATION_REPORT_MAX_AGE_SECONDS"] == 43200
 
 
-def test_home_page_includes_model_ops_snapshot(monkeypatch):
+def test_dashboard_and_performance_page_expose_model_ops(monkeypatch):
     monkeypatch.setenv("MONEYBOT_SECRET_KEY", "test-secret")
     monkeypatch.setenv("DATABASE_URL", "sqlite:///:memory:")
 
@@ -279,9 +279,11 @@ def test_home_page_includes_model_ops_snapshot(monkeypatch):
 
     assert res.status_code == 200
     html = res.get_data(as_text=True)
-    assert "Model Ops Snapshot" in html
-    assert "Refresh Ops" in html
-    assert "Recent Decisions & Outcomes" in html
+    performance = client.get("/performance")
+    assert performance.status_code == 200
+    ops = performance.get_data(as_text=True)
+    assert "Model Ops Snapshot" in ops and "refreshOps()" in ops
+    assert "Recent Decisions and Outcomes" in ops
     assert "/static/js/home.js" in html
     assert "/notifications" in html
 
@@ -419,7 +421,7 @@ def test_portfolio_page_uses_base_items_when_enrichment_is_empty(monkeypatch):
     body = res.get_data(as_text=True)
     assert "function selectPortfolioRows(data)" in body
     assert "const lots = enriched.length ? enriched : base;" in body
-    assert "Portfolio data did not load completely. Please refresh in a moment." in body
+    assert "Portfolio could not load. Please use Refresh Portfolio." in body
     assert "Adding purchase lot…" in body
     assert "Purchase lot added successfully." in body
     assert "res.json().catch(() => ({}))" in body
@@ -470,3 +472,46 @@ def test_create_app_reads_market_stream_shadow_configuration(monkeypatch):
     assert config.trade_cap == 10
     assert config.server_symbols == ("SPY", "QQQ", "IWM")
     assert app.extensions["market_stream_state"].get_health() == {}
+
+
+@pytest.mark.parametrize("legacy,quick,portfolio,expected", [
+    (None,None,None,("gpt-6-luna","gpt-6.1-terra")),
+    ("gpt-6.1-terra",None,None,("gpt-6.1-terra","gpt-6.1-terra")),
+    ("gpt-6.1-terra","gpt-6-luna",None,("gpt-6-luna","gpt-6.1-terra")),
+    ("gpt-5-mini","gpt-6-luna",None,("gpt-6-luna",None)),
+    ("gpt-6.1-terra"," ",None,(None,"gpt-6.1-terra")),
+    ("gpt-6.1-terra",None,"",("gpt-6.1-terra",None)),
+    ("gpt-6-luna",None,None,("gpt-6-luna",None)),
+    ("gpt-6.2-astra",None,None,(None,None)),
+    ("gpt-5-mini",None,None,(None,None)),
+])
+@pytest.mark.parametrize("clock",[1796860800,1796947200,1797033600],ids=["before-cutoff","cutoff","after-cutoff"])
+def test_phase_a_workload_configuration(monkeypatch,legacy,quick,portfolio,expected,clock):
+    import time
+    monkeypatch.setattr(time,"time",lambda: clock)
+    for key,value in {"AI_MODEL":legacy, "AI_MODEL_QUICK_ASK":quick,"AI_MODEL_PORTFOLIO":portfolio,
+                      "AI_ENABLED":"true","AI_API_KEY":"synthetic","DATABASE_URL":"sqlite:///:memory:"}.items():
+        if value is None:
+            monkeypatch.delenv(key,raising=False)
+        else:
+            monkeypatch.setenv(key,value)
+    app = create_app()
+    service = app.extensions["ai_advisor_service"]
+    assert tuple(service.profiles[lane].model if lane in service.profiles else None
+                 for lane in ("quick","portfolio")) == expected
+    assert (service.quick_enabled,service.portfolio_enabled) == tuple(bool(x) for x in expected)
+    assert app.test_client().get("/portfolio").status_code == 200
+
+
+@pytest.mark.parametrize("quick,portfolio,timing,enabled", [
+    ("false","true","4",(False,True)),("true","false","4",(True,False)),
+    ("false","false","4",(False,False)),("true","true","nan",(False,False)),
+])
+def test_phase_a_degradation_keeps_app_available(monkeypatch,quick,portfolio,timing,enabled):
+    for k,v in {"AI_ENABLED":"true","AI_API_KEY":"synthetic","AI_QUICK_ASK_ENABLED":quick,
+                "AI_PORTFOLIO_ENABLED":portfolio,"AI_TIMEOUT_SECONDS":timing}.items():
+        monkeypatch.setenv(k,v)
+    app=create_app()
+    service=app.extensions["ai_advisor_service"]
+    assert (service.quick_enabled,service.portfolio_enabled)==enabled
+    assert app.test_client().get("/portfolio").status_code == 200

@@ -1,439 +1,292 @@
+"""Exercise both public inference paths against synthetic Responses envelopes."""
+
+import json
+from types import SimpleNamespace
+
+import pytest
 import requests
 
-from moneybot.services.ai_advisor import AIAdvisorService
+from moneybot.services.ai_advisor import (
+    AIAdvisorService,
+    NEXT_CHECKS,
+    RISK_NOTES,
+    explanation_text,
+)
 
 
-def _sample_inputs():
-    quick = {"recommendation": "BUY", "rationale": "Momentum and sentiment align."}
-    signal = {
-        "action": "BUY",
-        "score": 8.1,
-        "technical": {"rsi": 44, "macd_histogram": 0.22},
-        "sentiment": {"label": "positive", "score": 0.66},
-    }
-    quote = {"price": 150.5, "change_percent": 1.1, "quote_source": "finnhub"}
-    return quick, signal, quote
+def body(action="BUY", portfolio=False):
+    data = {"risk_notes": list(RISK_NOTES[:2]), "next_checks": list(NEXT_CHECKS[:2])}
+    if portfolio:
+        data.update(advice=action, advice_reason=explanation_text(action))
+    else:
+        data["narrative"] = explanation_text(action)
+    return data
 
 
-def test_enhance_quick_decision_returns_fallback_when_disabled():
-    quick, signal, quote = _sample_inputs()
-    svc = AIAdvisorService(enabled=False)
-
-    out = svc.enhance_quick_decision(
-        symbol="AAPL",
-        quick_decision=quick,
-        signal_data=signal,
-        quote_data=quote,
+def invoke(service, lane="quick", symbol="SYN", action="BUY", price=100, score=5):
+    if lane == "portfolio":
+        return service.enhance_portfolio_position(
+            symbol=symbol,
+            entry_price=80,
+            shares=3,
+            current_price=price,
+            signal_data={"score": score},
+            authoritative_action=action,
+        )
+    return service.enhance_quick_decision(
+        symbol=symbol,
+        quote_data={"price": price},
+        signal_data={"score": score},
+        quick_decision={"recommendation": action, "rationale": "no pts"},
     )
 
-    assert out["mode"] == "rule_based"
-    assert out["provider"] == "none"
-    assert out["reason"] == "disabled_or_missing_api_key"
 
-
-def test_enhance_quick_decision_parses_openai_json(monkeypatch):
-    quick, signal, quote = _sample_inputs()
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    monkeypatch.setattr(
-        svc,
-        "_openai_response",
-        lambda _: '{"narrative":"Aggressive BUY setup.","risk_notes":["Use stop-losses.","Volatility risk."],"next_checks":["Confirm volume.","Watch news."]}',
-    )
-
-    out = svc.enhance_quick_decision(
-        symbol="AAPL",
-        quick_decision=quick,
-        signal_data=signal,
-        quote_data=quote,
-    )
-
-    assert out["mode"] == "ai_enhanced"
-    assert out["provider"] == "openai"
-    assert out["narrative"] == "Aggressive BUY setup."
-    assert len(out["risk_notes"]) == 2
-
-
-def test_enhance_quick_decision_uses_cooldown_after_failure(monkeypatch):
-    quick, signal, quote = _sample_inputs()
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test", failure_cooldown_s=600)
-
-    state = {"calls": 0}
-
-    def fake_openai_response(_prompt):
-        state["calls"] += 1
-        raise TimeoutError("timeout")
-
-    monkeypatch.setattr(svc, "_openai_response", fake_openai_response)
-
-    first = svc.enhance_quick_decision(
-        symbol="TSLA",
-        quick_decision=quick,
-        signal_data=signal,
-        quote_data=quote,
-    )
-    second = svc.enhance_quick_decision(
-        symbol="TSLA",
-        quick_decision=quick,
-        signal_data=signal,
-        quote_data=quote,
-    )
-
-    assert first["mode"] == "rule_based"
-    assert first["reason"] == "provider_error"
-    assert second["mode"] == "rule_based"
-    assert second["reason"] == "cooldown_after_failure"
-    assert state["calls"] == 1
-
-
-def test_openai_response_falls_back_to_output_content_text(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return {
-                "output": [
-                    {
-                        "content": [
-                            {
-                                "type": "output_text",
-                                "text": '{"narrative":"N","risk_notes":["r1","r2"],"next_checks":["c1","c2"]}',
-                            }
-                        ]
-                    }
-                ]
-            }
-
-    monkeypatch.setattr("moneybot.services.ai_advisor.requests.post", lambda *args, **kwargs: StubResp())
-    out = svc._openai_response("prompt")
-
-    assert out is not None
-    assert '"narrative":"N"' in out
-
-
-def test_openai_response_strips_markdown_fences(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return {
-                "output_text": "```json\n{\"narrative\":\"N\",\"risk_notes\":[\"r1\",\"r2\"],\"next_checks\":[\"c1\",\"c2\"]}\n```"
-            }
-
-    monkeypatch.setattr("moneybot.services.ai_advisor.requests.post", lambda *args, **kwargs: StubResp())
-    out = svc._openai_response("prompt")
-
-    assert out is not None
-    assert not out.startswith("```")
-    assert out.startswith("{")
-
-
-def test_enhance_quick_decision_uses_cache_for_same_inputs(monkeypatch):
-    quick, signal, quote = _sample_inputs()
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test", cache_ttl_s=600)
-
-    calls = {"n": 0}
-
-    def fake_openai_response(_prompt):
-        calls["n"] += 1
-        return '{"narrative":"Cached answer","risk_notes":["r1","r2"],"next_checks":["c1","c2"]}'
-
-    monkeypatch.setattr(svc, "_openai_response", fake_openai_response)
-
-    first = svc.enhance_quick_decision(
-        symbol="AAPL",
-        quick_decision=quick,
-        signal_data=signal,
-        quote_data=quote,
-    )
-    second = svc.enhance_quick_decision(
-        symbol="AAPL",
-        quick_decision=quick,
-        signal_data=signal,
-        quote_data=quote,
-    )
-
-    assert first["mode"] == "ai_enhanced"
-    assert second["mode"] == "ai_enhanced"
-    assert calls["n"] == 1
-
-
-def test_enhance_quick_decision_skips_ai_for_low_signal_context(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-    quick = {"recommendation": "HOLD OFF FOR NOW", "rationale": "Revenue flat (no pts)"}
-    signal = {
-        "action": "SELL",
-        "score": 0.0,
-        "technical": {"rsi": 26.8, "macd_histogram": -0.22},
-        "sentiment": {"score": None, "label": "n/a", "headlines": []},
-    }
-    quote = {"price": 12.15, "change_percent": -1.54, "quote_source": "massive"}
-
-    called = {"n": 0}
-
-    def fake_openai_response(_prompt):
-        called["n"] += 1
-        return "{}"
-
-    monkeypatch.setattr(svc, "_openai_response", fake_openai_response)
-
-    out = svc.enhance_quick_decision(
-        symbol="F",
-        quick_decision=quick,
-        signal_data=signal,
-        quote_data=quote,
-    )
-
-    assert out["mode"] == "skipped_low_signal"
-    assert out["reason"] == "low_signal"
-    assert called["n"] == 0
-
-
-def test_openai_response_handles_text_object_value(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return {
-                "output": [
-                    {
-                        "content": [
-                            {
-                                "type": "output_text",
-                                "text": {
-                                    "value": '{"narrative":"N","risk_notes":["r1","r2"],"next_checks":["c1","c2"]}'
-                                },
-                            }
-                        ]
-                    }
-                ]
-            }
-
-    monkeypatch.setattr("moneybot.services.ai_advisor.requests.post", lambda *args, **kwargs: StubResp())
-    out = svc._openai_response("prompt")
-
-    assert out is not None
-    assert '"narrative":"N"' in out
-
-
-def test_openai_response_handles_output_json(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return {
-                "output_json": {
-                    "narrative": "N",
-                    "risk_notes": ["r1", "r2"],
-                    "next_checks": ["c1", "c2"],
-                }
-            }
-
-    monkeypatch.setattr("moneybot.services.ai_advisor.requests.post", lambda *args, **kwargs: StubResp())
-    out = svc._openai_response("prompt")
-
-    assert out is not None
-    assert '"narrative": "N"' in out
-
-
-def test_openai_response_handles_output_parsed(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return {
-                "output_parsed": {
-                    "narrative": "N",
-                    "risk_notes": ["r1", "r2"],
-                    "next_checks": ["c1", "c2"],
-                }
-            }
-
-    monkeypatch.setattr("moneybot.services.ai_advisor.requests.post", lambda *args, **kwargs: StubResp())
-    out = svc._openai_response("prompt")
-
-    assert out is not None
-    assert '"narrative": "N"' in out
-
-
-def test_openai_response_retries_with_relaxed_reasoning_when_first_attempt_empty(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def __init__(self, data):
-            self._data = data
-
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return self._data
-
-    responses = iter(
-        [
-            {"output": [{"type": "reasoning", "content": []}]},
-            {
-                "output_text": '{"narrative":"N","risk_notes":["r1","r2"],"next_checks":["c1","c2"]}'
-            },
-        ]
-    )
-
-    def fake_post(*_args, **_kwargs):
-        return StubResp(next(responses))
-
-    monkeypatch.setattr("moneybot.services.ai_advisor.requests.post", fake_post)
-    out = svc._openai_response("prompt")
-
-    assert out is not None
-    assert '"narrative":"N"' in out
-
-
-def test_openai_response_retries_once_after_timeout(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return {
-                "output_text": '{"narrative":"N","risk_notes":["r1","r2"],"next_checks":["c1","c2"]}'
-            }
-
-    calls = {"n": 0}
-
-    def fake_post(*_args, **_kwargs):
-        calls["n"] += 1
-        if calls["n"] == 1:
-            raise requests.Timeout("timed out")
-        return StubResp()
-
-    monkeypatch.setattr("moneybot.services.ai_advisor.requests.post", fake_post)
-    out = svc._openai_response("prompt")
-
-    assert calls["n"] == 2
-    assert out is not None
-    assert '"narrative":"N"' in out
-
-
-def test_enhance_portfolio_position_downgrades_buy_when_recovery_is_weak(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return {
-                "output_text": '{"advice":"BUY","advice_reason":"Buy dip","risk_notes":["r1","r2"],"next_checks":["c1","c2"]}'
-            }
-
-    monkeypatch.setattr("moneybot.services.ai_advisor.requests.post", lambda *args, **kwargs: StubResp())
-    out = svc.enhance_portfolio_position(
-        symbol="AAPL",
-        entry_price=200.0,
-        current_price=170.0,
-        shares=1.0,
-        signal_data={
-            "score": 1.5,
-            "technical": {"rsi": 41},
-            "sentiment": {"score": -0.5},
+def mocked(monkeypatch, *responses):
+    calls = []
+
+    def post(url, **kwargs):
+        reply = responses[len(calls)]
+        calls.append(kwargs)
+        assert url == "https://api.openai.com/v1/responses"
+        assert kwargs["allow_redirects"] is False
+        if isinstance(reply, Exception):
+            raise reply
+        return SimpleNamespace(
+            status_code=200, raise_for_status=lambda: None, json=lambda: reply
+        )
+
+    monkeypatch.setattr(requests, "post", post)
+    return calls
+
+
+@pytest.mark.parametrize(
+    "model,lane,budgets",
+    [
+        ("gpt-6-luna", "quick", [220, 420]),
+        ("gpt-6.1-terra", "quick", [220, 420]),
+        ("gpt-6.1-terra", "portfolio", [420, 420]),
+    ],
+)
+def test_matched_retry_profile(monkeypatch, lane, budgets, model):
+    svc = AIAdvisorService(enabled=True, api_key="synthetic", model=model)
+    good = body(portfolio=lane == "portfolio")
+    calls = mocked(
+        monkeypatch,
+        {"status": "incomplete", "output_parsed": good},
+        {
+            "status": "completed",
+            "output": [
+                {"type": "reasoning"},
+                {
+                    "type": "message",
+                    "content": [{"type": "output_text", "text": json.dumps(good)}],
+                },
+            ],
         },
     )
+    assert invoke(svc, lane)["mode"] == "ai_enhanced"
+    assert [call["json"]["max_output_tokens"] for call in calls] == budgets
+    for call in calls:
+        assert 0 < call["timeout"] <= svc.timeout_s
+        payload = call["json"]
+        assert set(payload) == {
+            "model",
+            "input",
+            "max_output_tokens",
+            "store",
+            "reasoning",
+            "text",
+        }
+        assert payload["model"] == model and payload["store"] is False
+        assert payload["reasoning"] == {"effort": "low"}
+        fmt = payload["text"]["format"]
+        assert fmt["type"] == "json_schema" and fmt["strict"]
+        assert fmt["schema"]["additionalProperties"] is False
+        assert set(fmt["schema"]["required"]) == set(good)
 
-    assert out["mode"] == "ai_enhanced"
-    assert out["advice"] == "HOLD"
+
+@pytest.mark.parametrize("key", ["output_json", "output_parsed", "output_text"])
+def test_completed_legacy_envelopes(monkeypatch, key):
+    good = body()
+    mocked(monkeypatch, {key: json.dumps(good) if key == "output_text" else good})
+    assert (
+        invoke(AIAdvisorService(enabled=True, api_key="synthetic"))["narrative"]
+        == good["narrative"]
+    )
 
 
-def test_enhance_portfolio_position_upgrades_hold_to_sell_on_overextended_peak(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return {
-                "output_text": '{"advice":"HOLD","advice_reason":"Hold for now","risk_notes":["r1","r2"],"next_checks":["c1","c2"]}'
+@pytest.mark.parametrize("lane", ["quick", "portfolio"])
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"output_text": "truncated {"},
+        {"output_parsed": {}},
+        {"output_parsed": {"advice": "HOLD"}},
+        {"output_parsed": {**body(), "confidence": 0.99}},
+        {"output_parsed": {**body(), "risk_notes": [1, 2]}},
+        {
+            "output_parsed": {
+                **body(),
+                "narrative": "Buy now despite the displayed HOLD",
             }
-
-    monkeypatch.setattr("moneybot.services.ai_advisor.requests.post", lambda *args, **kwargs: StubResp())
-    out = svc.enhance_portfolio_position(
-        symbol="AAPL",
-        entry_price=100.0,
-        current_price=118.0,
-        shares=1.0,
-        signal_data={
-            "score": 6.0,
-            "technical": {"rsi": 76},
-            "sentiment": {"score": 0.2},
         },
+        {
+            "output_parsed": {
+                **body(),
+                "next_checks": ["EPS rose 40%", "Revenue fell 10 bps"],
+            }
+        },
+        {
+            "output": [{"type": "function_call", "name": "trade"}],
+            "output_parsed": body(),
+        },
+        {"status": "failed", "output_parsed": body()},
+        {"status": "in_progress", "output_parsed": body()},
+        {
+            "output": [{"content": [{"type": "refusal", "refusal": "refused"}]}],
+            "output_parsed": body(),
+        },
+        "data: [DONE]",
+        {"status": "incomplete", "output_parsed": body()},
+        {"model": "other", "output_parsed": body()},
+    ],
+)
+def test_untrusted_output_never_published(monkeypatch, lane, bad):
+    calls = mocked(monkeypatch, bad, bad)
+    result = invoke(AIAdvisorService(enabled=True, api_key="synthetic"), lane)
+    assert result["mode"] != "ai_enhanced" and result.get("advice") is None
+    assert result["risk_notes"] == result["next_checks"] == []
+    assert 1 <= len(calls) <= 2
+
+
+@pytest.mark.parametrize("lane", ["quick", "portfolio"])
+@pytest.mark.parametrize("status", [400, 401, 403, 404, 429])
+def test_permanent_error_and_retry_after(monkeypatch, lane, status):
+    error = requests.HTTPError(
+        response=SimpleNamespace(
+            status_code=status,
+            headers={"Retry-After": "180"},
+            json=lambda: {"error": {"code": "insufficient_quota"}},
+        )
+    )
+    calls = mocked(monkeypatch, error)
+    svc = AIAdvisorService(enabled=True, api_key="synthetic")
+    assert invoke(svc, lane)["reason"] == (
+        "quota_exhausted" if status == 429 else "permanent_http"
+    )
+    assert invoke(svc, lane)["reason"] == "cooldown_after_failure"
+    assert len(calls) == 1
+
+
+def test_quick_cache_profile_context_ttl_and_disable(monkeypatch):
+    import moneybot.services.ai_advisor as module
+
+    now = [500.0]
+    monkeypatch.setattr(module.time, "monotonic", lambda: now[0])
+    calls = mocked(monkeypatch, *([{"output_parsed": body()}] * 5))
+    svc = AIAdvisorService(enabled=True, api_key="synthetic", cache_ttl_s=10)
+    for _ in range(2):
+        assert invoke(svc)["mode"] == "ai_enhanced"
+    assert len(calls) == 1
+    assert invoke(svc, price=101)["mode"] == "ai_enhanced"
+    assert invoke(svc, symbol="OTHER")["mode"] == "ai_enhanced"
+    svc.profiles["quick"] = svc.profiles["portfolio"]
+    assert invoke(svc)["model"] == "gpt-6.1-terra"
+    now[0] += 11
+    assert invoke(svc)["mode"] == "ai_enhanced"
+    svc.quick_enabled = False
+    assert invoke(svc)["model"] == "none"
+    assert len(calls) == 5
+
+
+def test_thin_signal_and_absent_authority_make_zero_attempts(monkeypatch):
+    calls = mocked(monkeypatch)
+    svc = AIAdvisorService(enabled=True, api_key="synthetic")
+    assert (
+        invoke(svc, action="HOLD OFF FOR NOW", score=1)["mode"] == "skipped_low_signal"
+    )
+    for lane in ("quick", "portfolio"):
+        assert invoke(svc, lane, action=None)["reason"] == "missing_authority"
+        assert invoke(svc, lane, price=None)["reason"] == "missing_authority"
+    assert not calls
+
+
+@pytest.mark.parametrize(
+    "envelope",
+    [
+        {"object": "response", "id": "synthetic", "output_parsed": body()},
+        {
+            "output_parsed": body(),
+            "output_text": json.dumps({**body(), "narrative": "SELL"}),
+        },
+        {
+            "output": [
+                {
+                    "content": [
+                        {"parsed": body()},
+                        {"parsed": {**body(), "next_checks": ["Buy now"]}},
+                    ]
+                }
+            ]
+        },
+        {"output_text": '{"narrative":"SELL",' + json.dumps(body())[1:]},
+    ],
+)
+def test_ambiguous_or_incomplete_contract(monkeypatch, envelope):
+    mocked(monkeypatch, envelope, envelope)
+    assert (
+        invoke(AIAdvisorService(enabled=True, api_key="synthetic"))["mode"]
+        != "ai_enhanced"
     )
 
-    assert out["mode"] == "ai_enhanced"
-    assert out["advice"] == "SELL"
 
+def test_cache_scopes_and_mutations_are_isolated(monkeypatch):
+    service = AIAdvisorService(enabled=True, api_key="synthetic")
+    calls = mocked(monkeypatch, {"output_parsed": body()}, {"output_parsed": body()})
 
+    def run(scope):
+        return service.enhance_quick_decision(
+            symbol="SYN",
+            quote_data={"price": 100},
+            signal_data={"score": 5},
+            quick_decision={"recommendation": "BUY", "cache_scope": scope},
+        )
 
-def test_openai_response_retries_when_first_payload_is_truncated_json(monkeypatch):
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test")
-
-    class StubResp:
-        def __init__(self, payload):
-            self._payload = payload
-
-        def raise_for_status(self):
-            return None
-
-        def json(self):
-            return self._payload
-
-    responses = iter(
-        [
-            {"output_text": '{"narrative":"AAPL looks vulnerable'},
-            {"output_text": '{"narrative":"N","risk_notes":["r1","r2"],"next_checks":["c1","c2"]}'},
-        ]
+    run("alice")["risk_notes"].clear()
+    assert len(run("alice")["risk_notes"]) == 2 and len(calls) == 1
+    assert len(run("bob")["risk_notes"]) == 2 and len(calls) == 2
+    assert all(
+        "alice" not in call["json"]["input"] and "bob" not in call["json"]["input"]
+        for call in calls
     )
 
-    monkeypatch.setattr(
-        "moneybot.services.ai_advisor.requests.post",
-        lambda *args, **kwargs: StubResp(next(responses)),
-    )
 
-    out = svc._openai_response("prompt")
+def test_elapsed_budget_prevents_late_publication_or_retry(monkeypatch):
+    from moneybot.services import ai_advisor
 
-    assert out is not None
-    assert '"narrative":"N"' in out
+    now = [100.0]
+    monkeypatch.setattr(ai_advisor.time, "monotonic", lambda: now[0])
+    calls = []
+
+    def late(*args, **kwargs):
+        calls.append(kwargs["timeout"])
+        now[0] += 3.0
+        return SimpleNamespace(
+            status_code=200,
+            raise_for_status=lambda: None,
+            json=lambda: {"output_parsed": body()},
+        )
+
+    monkeypatch.setattr(requests, "post", late)
+    service = AIAdvisorService(enabled=True, api_key="synthetic", timeout_s=2)
+    assert invoke(service)["mode"] != "ai_enhanced"
+    assert calls == [2.0]
 
 
-def test_enhance_quick_decision_does_not_enter_cooldown_on_unparseable_payload(monkeypatch):
-    quick, signal, quote = _sample_inputs()
-    svc = AIAdvisorService(enabled=True, provider="openai", api_key="x-test", failure_cooldown_s=600)
-
-    monkeypatch.setattr(svc, "_openai_response", lambda _prompt: '{"narrative":"unterminated')
-
-    out = svc.enhance_quick_decision(
-        symbol="AAPL",
-        quick_decision=quick,
-        signal_data=signal,
-        quote_data=quote,
-    )
-
-    assert out["mode"] == "rule_based"
-    assert out["reason"] == "empty_or_unparseable_provider_response"
-    assert svc._disabled_until == 0.0
+@pytest.mark.parametrize("status", [408, 409, 503])
+def test_transient_http_can_recover_on_same_model(monkeypatch, status):
+    error = requests.HTTPError(response=SimpleNamespace(status_code=status, headers={}))
+    calls = mocked(monkeypatch, error, {"output_parsed": body()})
+    result = invoke(AIAdvisorService(enabled=True, api_key="synthetic"))
+    assert result["mode"] == "ai_enhanced"
+    assert [call["json"]["model"] for call in calls] == ["gpt-6-luna"] * 2

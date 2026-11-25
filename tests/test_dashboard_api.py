@@ -27,25 +27,12 @@ def _certified_candidate_payload(version="candidate-promoted-v1"):
 
 class StubAIAdvisorService:
     def enhance_quick_decision(self, *, symbol, quick_decision, signal_data, quote_data):
-        return {
-            "mode": "ai_enhanced",
-            "narrative": f"Aggressive signal for {symbol}: {quick_decision['recommendation']}",
-            "risk_notes": ["Use strict stops.", "Expect high volatility."],
-            "next_checks": ["Watch volume.", "Re-check sentiment."],
-            "provider": "stub",
-            "model": "stub-fast",
-        }
+        from test_ai_advisor_service import body
+        return dict(body(quick_decision["recommendation"]), mode="ai_enhanced", provider="stub", model="gpt-6-luna")
 
-    def enhance_portfolio_position(self, *, symbol, entry_price, current_price, shares, signal_data):
-        return {
-            "mode": "ai_enhanced",
-            "advice": "SELL",
-            "advice_reason": f"{symbol}: Above your buy-in; trim into strength and protect gains.",
-            "risk_notes": ["Momentum can reverse quickly.", "Size exits in tranches."],
-            "next_checks": ["Watch RSI and volume.", "Reassess after earnings."],
-            "provider": "stub",
-            "model": "stub-fast",
-        }
+    def enhance_portfolio_position(self, *, symbol, entry_price, current_price, shares, signal_data, authoritative_action):
+        from test_ai_advisor_service import body
+        return dict(body(authoritative_action, portfolio=True), mode="ai_enhanced", provider="stub", model="gpt-6.1-terra")
 
 
 class StubDeterministicQuickAdvisor:
@@ -301,7 +288,8 @@ def test_quick_ask_returns_json_fallback_when_market_provider_fails():
     assert res.content_type.startswith("application/json")
     data = res.get_json()["data"]
     assert data["symbol"] == "AAPL"
-    assert data["recommendation"] == "HOLD OFF FOR NOW"
+    assert data["recommendation"] is None and data["decision_source"] == "unavailable"
+    assert data["probability_up"] is None and data["score"] is None
     assert data["history30"] == []
     assert data["current_price"] is None
 
@@ -315,7 +303,7 @@ def test_quick_ask_includes_ai_fallback_payload_when_ai_not_configured():
     assert data["ai_status"] == "fallback"
     assert data["ai_mode"] == "rule_based"
     assert data["ai"]["reason"] == "disabled_or_missing_api_key"
-    assert "not financial advice" in data["ai"]["risk_notes"][1].lower()
+    assert data["ai"]["risk_notes"] == [] and data["ai"]["narrative"] == "AI explanation unavailable."
 
 
 def test_quick_ask_uses_ai_extension_when_present():
@@ -330,7 +318,7 @@ def test_quick_ask_uses_ai_extension_when_present():
     assert data["ai_mode"] == "ai_enhanced"
     assert "reason" not in data["ai"]
     assert data["ai"]["provider"] == "stub"
-    assert "TSLA" in data["ai"]["narrative"]
+    assert data["ai"]["narrative"] == f"MoneyBot’s selected action is {data['recommendation']}."
 
 
 def test_quick_ask_uses_deterministic_model_extension_when_present():

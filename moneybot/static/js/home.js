@@ -58,7 +58,7 @@ const fallbackData = {
                     return String(value || '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch));
                   }
                   function quickRecommendationBadge(recommendation){
-                    const rec = String(recommendation || 'HOLD OFF FOR NOW').toUpperCase();
+                    const rec = String(recommendation || 'UNAVAILABLE').toUpperCase();
                     const color = rec === 'STRONG BUY' ? '#22c55e' : (rec === 'BUY' ? '#166534' : '#dc2626');
                     return `<span style="display:inline-block;padding:4px 10px;border-radius:999px;background:${color};color:#f0fdf4;font-weight:800;font-size:12px;letter-spacing:.02em">${rec}</span>`;
                   }
@@ -282,6 +282,7 @@ const fallbackData = {
                     return `Profile adjusted ${escapeHtml(baseRecommendation)} → ${escapeHtml(recommendation)}. The market signal still matters, but your investor profile made the final Quick Ask more cautious because ${escapeHtml(reasonText)}. In plain English: the signal did not fit your selected risk tolerance, time horizon, or suitability guardrails strongly enough for the original action. <a href="/settings" style="color:#fde68a;font-weight:800">Review profile</a>`;
                   }
 
+                  let quickRequest = 0;
                   async function quickAsk(){
                     const inputEl = document.getElementById('quickSymbol');
                     const symbol = normalizeTickerInputValue(inputEl);
@@ -294,6 +295,7 @@ const fallbackData = {
                     if(profileNoteEl){ profileNoteEl.style.display = 'none'; profileNoteEl.innerHTML = ''; }
                     if(!symbol){ outEl.textContent='Please enter a ticker symbol.'; return; }
 
+                    const requestId = ++quickRequest;
                     loadingEl.style.display = 'flex';
                     outEl.style.display = 'none';
                     quickAskBtn.disabled = true;
@@ -304,16 +306,18 @@ const fallbackData = {
                     try {
                       const res = await fetch('/api/quick-ask?symbol=' + encodeURIComponent(symbol));
                       const payload = await readJsonResponse(res);
+                      if(requestId !== quickRequest) return;
                       if(!res.ok){
                         outEl.textContent = payload.error || 'Unable to analyze this ticker.';
                         adviceEl.innerHTML = `<strong style="display:block;color:#bbf7d0;margin-bottom:4px">AI key points</strong><span style="color:#fca5a5">Unable to load assistant notes right now.</span>`;
                         return;
                       }
                       const data = payload.data || {};
-                      const baseRecommendation = String(data.recommendation || 'HOLD OFF FOR NOW').toUpperCase();
+                      if(data.symbol !== symbol) throw new Error("Mismatched ticker");
+                      const baseRecommendation = String(data.recommendation || 'UNAVAILABLE').toUpperCase();
                       const recommendation = String(data.personalized_recommendation || baseRecommendation).toUpperCase();
                       const profileChanged = recommendation !== baseRecommendation;
-                      outEl.innerHTML = `${quickRecommendationBadge(recommendation)} <span style="margin-left:8px">· <span id="quickLivePrice">${formatMoney(data.current_price)}</span> · ${data.rationale || 'Signal generated from current indicators.'}</span>`;
+                      outEl.innerHTML = `${quickRecommendationBadge(recommendation)} <span style="margin-left:8px">· <span id="quickLivePrice">${formatMoney(data.current_price)}</span> · ${escapeHtml(profileChanged ? 'Profile suitability selected the displayed action.' : data.rationale || 'Explanation unavailable.')}</span>`;
                       if(profileNoteEl && profileChanged){
                         profileNoteEl.innerHTML = profileAdjustmentExplanation(data, baseRecommendation, recommendation);
                         profileNoteEl.style.display = 'block';
@@ -321,25 +325,31 @@ const fallbackData = {
                       renderQuickTrend(symbol, data.history30 || []);
 
                       const ai = data.ai || {};
+                      const pair = (values, allowed) => Array.isArray(values) && values.length === 2 && values.every(value => allowed.includes(value));
+                      const verified = ai.mode === 'ai_enhanced' && ai.narrative === `MoneyBot’s selected action is ${recommendation}.` &&
+                        pair(ai.risk_notes, ['Momentum can reverse quickly.', 'Keep strict risk controls and position sizing.', 'Market conditions and prices can change.']) &&
+                        pair(ai.next_checks, ['Watch RSI and volume.', 'Reassess after earnings.', 'Review verified market data.']);
                       const narrative = profileChanged
-                        ? `Final Quick Ask call is ${recommendation}. Base Alpha Atlas signal was ${baseRecommendation} before profile suitability adjusted it, so use the left-side badge as the final action.`
-                        : (ai.narrative || data.rationale || 'No AI narrative available.');
-                      const riskNotes = Array.isArray(ai.risk_notes) ? ai.risk_notes : [];
-                      const nextChecks = Array.isArray(ai.next_checks) ? ai.next_checks : [];
+                        ? `Final Quick Ask call is ${recommendation}. The base market signal was ${baseRecommendation} before profile suitability adjusted it, so use the left-side badge as the final action.`
+                        : (verified ? ai.narrative : 'AI explanation unavailable.');
+                      const riskNotes = verified ? ai.risk_notes : [];
+                      const nextChecks = verified ? ai.next_checks : [];
                       const topRisk = riskNotes[0] || 'Keep strict risk controls and position sizing.';
                       const topCheck = nextChecks[0] || 'Recheck momentum and volume before changing size.';
                       adviceEl.innerHTML = `
-                        <strong style="display:block;color:#bbf7d0;margin-bottom:6px">${escapeHtml(symbol)} · ${((ai.mode==='ai_enhanced'||data.ai_mode==='ai_enhanced') ? 'AI Enhanced' : 'AI Fallback')}</strong>
+                        <strong style="display:block;color:#bbf7d0;margin-bottom:6px">${escapeHtml(symbol)} · ${(verified ? 'AI Enhanced' : 'AI Fallback')}</strong>
                         <ul style="margin:0;padding-left:18px;display:grid;gap:4px;color:#dcfce7">
                           <li>${escapeHtml(narrative)}</li>
                           <li><strong>Risk:</strong> ${escapeHtml(topRisk)}</li>
                           <li><strong>Next:</strong> ${escapeHtml(topCheck)}</li>
                         </ul>`;
                     } catch (err) {
+                      if(requestId !== quickRequest) return;
                       outEl.textContent = 'Unable to analyze this ticker.';
                       adviceEl.innerHTML = `<strong style="display:block;color:#bbf7d0;margin-bottom:4px">AI key points</strong><span style="color:#fca5a5">Network issue while loading assistant notes.</span>`;
                       renderQuickTrend(symbol, []);
                     } finally {
+                      if(requestId !== quickRequest) return;
                       loadingEl.style.display = 'none';
                       outEl.style.display = 'block';
                       quickAskBtn.disabled = false;
@@ -628,9 +638,14 @@ const fallbackData = {
                     await refreshClearview();
                   }
 
+                  let clearviewRequest = 0;
                   async function refreshClearview(){
+                    const requestId = ++clearviewRequest;
                     setTabLoading(true);
-                    try { renderClearview(await fetchClearviewItems()); } finally { setTabLoading(false); }
+                    try {
+                      const items = await fetchClearviewItems();
+                      if(requestId === clearviewRequest) renderClearview(items);
+                    } finally { if(requestId === clearviewRequest) setTabLoading(false); }
                   }
 
                   async function fetchClearviewItems(){
@@ -640,13 +655,17 @@ const fallbackData = {
                         const res = await fetch('/api/quick-ask?symbol=' + encodeURIComponent(symbol));
                         const payload = await res.json();
                         const d = payload.data || {};
-                        const rec = String(d.recommendation || 'HOLD OFF FOR NOW').toUpperCase();
-                        const derivedScore = Number.isFinite(Number(d.score)) ? Number(d.score) : (Number.isFinite(Number(d.signal_score)) ? Number(d.signal_score) : (Number.isFinite(Number(d.probability_up)) ? Number(d.probability_up) * 10 : 0));
-                        const buyThreshold = Number.isFinite(Number(d.decision_threshold)) ? Number(d.decision_threshold) * 10 : 6;
+                        if(!res.ok || d.symbol !== symbol) throw new Error('Unavailable ticker');
+                        const rec = String(d.personalized_recommendation || d.recommendation || 'UNAVAILABLE').toUpperCase();
+                        const derivedScore = [d.score, d.signal_score, Number.isFinite(d.probability_up) ? d.probability_up * 10 : null].find(Number.isFinite);
+                        const buyThreshold = Number.isFinite(d.decision_threshold) ? d.decision_threshold * 10 : 6;
+                        if(!['BUY','STRONG BUY','HOLD','HOLD OFF FOR NOW','SELL'].includes(rec) || !Number.isFinite(derivedScore)){
+                          return {symbol, current_price:d.current_price, score:null, history30:d.history30 || [], recommendation:'UNAVAILABLE', rationale:'Insufficient evidence for a recommendation.'};
+                        }
                         const clearviewAdvice = (rec === 'BUY' || rec === 'STRONG BUY') && derivedScore >= buyThreshold ? 'BUY' : 'HOLD OFF';
-                        return {symbol, current_price:d.current_price, score:derivedScore, history30:d.history30 || [], recommendation: clearviewAdvice, rationale:((d.ai && d.ai.narrative) || d.rationale || 'The AI sees improving momentum and risk setup; wait if volume weakens.')};
+                        return {symbol, current_price:d.current_price, score:derivedScore, history30:d.history30 || [], recommendation: clearviewAdvice, rationale:(clearviewAdvice === rec && (!d.personalized_recommendation || d.personalized_recommendation === rec) && d.ai?.mode === 'ai_enhanced' && d.ai.narrative === `MoneyBot’s selected action is ${rec}.` ? d.ai.narrative : clearviewAdvice === 'BUY' ? 'The underlying buy signal meets the Clearview score threshold.' : 'The Clearview buy criteria are not met.')};
                       } catch (err) {
-                        return {symbol, current_price:null, score:0, history30:[], recommendation:'HOLD OFF', rationale:'Unable to load live signal right now.'};
+                        return {symbol, current_price:null, score:null, history30:[], recommendation:'UNAVAILABLE', rationale:'Unable to load live signal right now.'};
                       }
                     }));
                     return results;
@@ -666,7 +685,7 @@ const fallbackData = {
                       <button onclick="addClearviewTicker()" style="padding:8px 12px;border:none;background:#166534;color:#ecfdf5;border-radius:8px;font-weight:700">Add</button>
                       <span style="font-size:12px;color:#166534;align-self:center">Model: alpha-atlas-v1</span>
                     </div>
-                    <table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Ticker</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Price</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Score</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Trend</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Advice</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Remove</th></tr></thead><tbody>${items.map(item=>`<tr><td style="padding:8px;border-bottom:1px solid #dcfce7">${tickerButton(item.symbol)}</td><td style="padding:8px;border-bottom:1px solid #dcfce7">${formatMoney(item.current_price)}</td><td style="padding:8px;border-bottom:1px solid #dcfce7">${Number(item.score||0).toFixed(1)}</td><td style="padding:8px;border-bottom:1px solid #dcfce7">${trendMiniGraph(item.history30 || [])}</td><td style="padding:8px;border-bottom:1px solid #dcfce7"><button onclick="showAdviceReason('${item.symbol}','${encodeURIComponent(item.rationale || 'Signal generated from current indicators.')}')" style="border:none;background:${item.recommendation==='BUY'?'#166534':'#b91c1c'};color:#f8fafc;padding:6px 10px;border-radius:999px;font-weight:800;cursor:pointer">${escapeHtml(item.recommendation || 'HOLD OFF')}</button></td><td style="padding:8px;border-bottom:1px solid #dcfce7"><button onclick="removeClearviewTicker('${item.symbol}')" style="border:none;background:#fee2e2;color:#991b1b;border-radius:8px;padding:6px 10px;cursor:pointer">Remove</button></td></tr>`).join('')}</tbody></table><p style="margin:10px 0 0 0;color:#166534;font-size:12px;font-weight:700">Click on advice badges to see why.</p>`;
+                    <table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Ticker</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Price</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Score</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Trend</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Advice</th><th style="text-align:left;padding:8px;border-bottom:1px solid #d1fae5">Remove</th></tr></thead><tbody>${items.map(item=>`<tr><td style="padding:8px;border-bottom:1px solid #dcfce7">${tickerButton(item.symbol)}</td><td style="padding:8px;border-bottom:1px solid #dcfce7">${formatMoney(item.current_price)}</td><td style="padding:8px;border-bottom:1px solid #dcfce7">${Number.isFinite(item.score) ? item.score.toFixed(1) : 'n/a'}</td><td style="padding:8px;border-bottom:1px solid #dcfce7">${trendMiniGraph(item.history30 || [])}</td><td style="padding:8px;border-bottom:1px solid #dcfce7"><button onclick="showAdviceReason('${item.symbol}','${encodeURIComponent(item.rationale || 'Signal generated from current indicators.')}')" style="border:none;background:${item.recommendation==='BUY'?'#166534':'#b91c1c'};color:#f8fafc;padding:6px 10px;border-radius:999px;font-weight:800;cursor:pointer">${escapeHtml(item.recommendation || 'UNAVAILABLE')}</button></td><td style="padding:8px;border-bottom:1px solid #dcfce7"><button onclick="removeClearviewTicker('${item.symbol}')" style="border:none;background:#fee2e2;color:#991b1b;border-radius:8px;padding:6px 10px;cursor:pointer">Remove</button></td></tr>`).join('')}</tbody></table><p style="margin:10px 0 0 0;color:#166534;font-size:12px;font-weight:700">Click on advice badges to see why.</p>`;
                   }
 
                   document.addEventListener('input', (event) => {

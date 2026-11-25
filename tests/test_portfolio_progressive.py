@@ -40,23 +40,23 @@ def test_initial_snapshot_precedes_ai_and_final_financial_advice_parity(tmp_path
             assert s.m.stages["provider.ai.synthetic_openai"]["calls"] == 0
             initial = snapshot["enriched_items"]
             assert len(initial) == 5
-            if failure != "disabled":
+            if failure not in ("disabled","missing_market"):
                 assert all(row["enrichment_state"] == "pending" and row["ai_portfolio"] is None for row in initial)
             rest = [json.loads(chunk) for chunk in iterator]
             assert rest[-1]["type"] == "complete"
             updates = {event["item"]["id"]: event["item"] for event in rest if event["type"] == "advice"}
-            assert len(updates) == (0 if failure == "disabled" else 5)
-            assert s.m.stages["deterministic"]["calls"] == 5  # no new forecasts for second phase
+            assert len(updates) == (0 if failure in ("disabled","missing_market") else 5)
+            assert s.m.stages["deterministic"]["calls"] == (0 if failure=="missing_market" else 5)  # no new forecasts for second phase
         finally:
             response.close()
-        log = [json.loads(line) for line in s.log_path.read_text().splitlines()]
-        assert len(log) == (5 if failure == "disabled" else 10)
+        log = [json.loads(line) for line in (s.log_path.read_text().splitlines() if s.log_path.exists() else [])]
+        assert len(log) == (0 if failure=="missing_market" else 5)
         identities = [(r["payload"]["portfolio_observation_index"], r["payload"]["advice_phase"]) for r in log]
         assert len(set(identities)) == len(log)
         # Repeated-symbol lots are intentionally separate observations, never forecasts.
         assert all(r.get("forecast") is None for r in log)
         assert all(r["decision_source"] == "rule_based" for r in log)
-        assert {r["payload"]["portfolio_view_id"] for r in log} == {snapshot["view_id"]}
+        assert {r["payload"]["portfolio_view_id"] for r in log} == ({snapshot["view_id"]} if log else set())
         s.ai._disabled_until = 0
         legacy = s.client.get("/api/user-watchlist").get_json()["enriched_items"]
         for before, control in zip(initial, legacy):

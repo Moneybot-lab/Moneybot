@@ -481,14 +481,18 @@ def create_app() -> Flask:
         TRACK_B_PROMOTION_TOKEN=os.environ.get("TRACK_B_PROMOTION_TOKEN", ""),
         AI_ENABLED=(os.environ.get("AI_ENABLED", "false").lower() == "true"),
         AI_PROVIDER=os.environ.get("AI_PROVIDER", "openai"),
-        AI_MODEL=os.environ.get("AI_MODEL", "gpt-5-mini"),
+        AI_MODEL=os.environ.get("AI_MODEL"),
+        AI_MODEL_QUICK_ASK=os.environ.get("AI_MODEL_QUICK_ASK"),
+        AI_MODEL_PORTFOLIO=os.environ.get("AI_MODEL_PORTFOLIO"),
+        AI_QUICK_ASK_ENABLED=os.environ.get("AI_QUICK_ASK_ENABLED", "true").lower() == "true",
+        AI_PORTFOLIO_ENABLED=os.environ.get("AI_PORTFOLIO_ENABLED", "true").lower() == "true",
         AI_API_KEY=os.environ.get("AI_API_KEY", ""),
-        AI_TIMEOUT_SECONDS=float(os.environ.get("AI_TIMEOUT_SECONDS", "6.0")),
+        AI_TIMEOUT_SECONDS=os.environ.get("AI_TIMEOUT_SECONDS", "6.0"),
         PORTFOLIO_TIMING_SAMPLE_RATE=os.environ.get("PORTFOLIO_TIMING_SAMPLE_RATE", "0"),
         PORTFOLIO_TIMING_MAX_PER_MINUTE=os.environ.get("PORTFOLIO_TIMING_MAX_PER_MINUTE", "2"),
         PORTFOLIO_TIMING_DURATION_SECONDS=os.environ.get("PORTFOLIO_TIMING_DURATION_SECONDS", "900"),
-        AI_FAILURE_COOLDOWN_SECONDS=int(os.environ.get("AI_FAILURE_COOLDOWN_SECONDS", "120")),
-        AI_RESPONSE_CACHE_TTL_SECONDS=int(os.environ.get("AI_RESPONSE_CACHE_TTL_SECONDS", "300")),
+        AI_FAILURE_COOLDOWN_SECONDS=os.environ.get("AI_FAILURE_COOLDOWN_SECONDS", "120"),
+        AI_RESPONSE_CACHE_TTL_SECONDS=os.environ.get("AI_RESPONSE_CACHE_TTL_SECONDS", "300"),
         API_RATE_LIMIT_WINDOW_SECONDS=_parse_int_env("API_RATE_LIMIT_WINDOW_SECONDS", 60),
         API_RATE_LIMIT_MAX_REQUESTS=_parse_int_env("API_RATE_LIMIT_MAX_REQUESTS", 120),
         LOAD_TEST_RATE_LIMIT_TOKEN=(
@@ -603,11 +607,18 @@ def create_app() -> Flask:
         enabled=app.config["AI_ENABLED"],
         provider=app.config["AI_PROVIDER"],
         model=app.config["AI_MODEL"],
+        quick_model=app.config["AI_MODEL_QUICK_ASK"],
+        portfolio_model=app.config["AI_MODEL_PORTFOLIO"],
+        quick_enabled=app.config["AI_QUICK_ASK_ENABLED"],
+        portfolio_enabled=app.config["AI_PORTFOLIO_ENABLED"],
         api_key=app.config["AI_API_KEY"],
         timeout_s=app.config["AI_TIMEOUT_SECONDS"],
         failure_cooldown_s=app.config["AI_FAILURE_COOLDOWN_SECONDS"],
         cache_ttl_s=app.config["AI_RESPONSE_CACHE_TTL_SECONDS"],
     )
+    advisor = app.extensions["ai_advisor_service"]
+    app.config.update(AI_TIMEOUT_SECONDS=advisor.timeout_s, AI_FAILURE_COOLDOWN_SECONDS=advisor.failure_cooldown_s,
+                      AI_RESPONSE_CACHE_TTL_SECONDS=advisor.cache_ttl_s)
     app.extensions["deterministic_quick_advisor"] = DeterministicQuickAdvisor(
         enabled=app.config["DETERMINISTIC_QUICK_ENABLED"],
         artifact_path=app.config["DETERMINISTIC_MODEL_PATH"],
@@ -1759,7 +1770,7 @@ def create_app() -> Flask:
               window.addEventListener('pageshow', (event) => { if(event.persisted) load({enrich:false}); });
 
               function adviceBadge(value){
-                const advice = String(value || 'HOLD').toUpperCase();
+                const advice = String(value || 'UNAVAILABLE').toUpperCase();
                 const color = advice === 'BUY' ? '#166534' : (advice === 'SELL' ? '#4d7c0f' : '#3f3f46');
                 return `<span style="display:inline-block;padding:4px 8px;border-radius:999px;background:${color};color:#f0fdf4;font-weight:700;font-size:12px">${advice}</span>`;
               }
@@ -1774,8 +1785,8 @@ def create_app() -> Flask:
               async function showAdvice(idx){
                 const item = currentPortfolioItems[idx] || {};
                 const symbol = item.symbol || '';
-                const advice = String(item.advice || 'HOLD').toUpperCase();
-                const reason = item.advice_reason || 'Rule-based recommendation from technical momentum and sentiment checks.';
+                const advice = String(item.advice || 'UNAVAILABLE').toUpperCase();
+                const reason = item.advice_reason || 'Explanation unavailable.';
                 const aiPortfolio = (item && typeof item.ai_portfolio === 'object' && item.ai_portfolio) ? item.ai_portfolio : {};
                 const suitability = (item && typeof item.suitability === 'object' && item.suitability) ? item.suitability : {};
                 const profileRules = Array.isArray(suitability.applied_rules) ? suitability.applied_rules : [];
@@ -1799,7 +1810,7 @@ def create_app() -> Flask:
                     ${item.base_advice && item.base_advice !== item.advice ? `<li><strong>Base market action:</strong> ${escapeHtml(item.base_advice)} → <strong>Profile-aware action:</strong> ${escapeHtml(item.advice)}</li>` : ''}
                     ${profileRules.map((rule) => `<li><strong>Profile rule:</strong> ${escapeHtml(rule.message || rule.code)}</li>`).join('')}
                     ${profileRules.length ? '<li><a href="/settings" style="color:#bbf7d0;font-weight:800">Review investor profile settings</a></li>' : ''}
-                    ${(item.lots || []).length > 1 ? item.lots.map(lot=>`<li><strong>Lot ${escapeHtml(lot.created_at)} (${escapeHtml(lot.shares)} shares): ${escapeHtml(lot.advice)}</strong> · ${escapeHtml(portfolioAdviceStatus(lot))}<br>${escapeHtml(lot.advice_reason)}</li>`).join('') : ''}
+                    ${(item.lots || []).length > 1 ? item.lots.map(lot=>`<li><strong>Lot ${escapeHtml(lot.created_at)} (${escapeHtml(lot.shares)} shares): ${escapeHtml(lot.advice || 'Unavailable')}</strong> · ${escapeHtml(portfolioAdviceStatus(lot))}<br>${escapeHtml(lot.advice_reason)}</li>`).join('') : ''}
                     <li><strong>Risk:</strong> ${escapeHtml(topRisk)}</li>
                     <li><strong>Next:</strong> ${escapeHtml(topCheck)}</li>
                   </ul>`;
@@ -1937,7 +1948,8 @@ def create_app() -> Flask:
               }
 
               function buildPlainEnglishExplanation(advice, reason){
-                const rec = String(advice || 'HOLD').toUpperCase();
+                const rec = String(advice || 'UNAVAILABLE').toUpperCase();
+                if(rec === 'UNAVAILABLE') return 'An investment recommendation is unavailable.';
                 const friendlyReason = humanizeReason(reason).toLowerCase();
                 let action = 'There is no clear edge right now, so holding is safer';
                 if(rec === 'STRONG BUY') action = 'This looks like a strong buying setup';
@@ -2106,7 +2118,7 @@ def create_app() -> Flask:
                 portfolioViewId = null;
               }
               function portfolioAdviceStatus(item){
-                const source = (item.deterministic_portfolio || {}).decision_source === 'deterministic_model' ? 'Model decision' : 'Rule-based decision';
+                const source = !item.advice ? 'Decision unavailable' : (item.deterministic_portfolio || {}).decision_source === 'deterministic_model' ? 'Model decision' : 'Rule-based decision';
                 const policy = (item.suitability || {}).changed ? ' · suitability adjusted' : '';
                 const state = item.enrichment_state;
                 const ai = state === 'pending' ? 'AI pending' : state === 'expired' ? 'AI expired — refresh to retry' : state === 'failed' ? 'AI interrupted — refresh to retry' : (item.ai_portfolio || {}).mode === 'ai_enhanced' ? 'AI enhanced' : 'AI fallback';
@@ -2124,7 +2136,7 @@ def create_app() -> Flask:
                 if(lot.enrichment_state !== 'pending' || update.portfolio_view_id !== portfolioViewId) return;
                 // Explicit advice fields only: never regress live quotes/charts or
                 // replace a grouped position's shares with one acquisition lot.
-                const fields = ['advice','base_advice','advice_reason','suitability','profile_version','profile_complete','ai_portfolio','enrichment_state','advice_as_of'];
+                const fields = ['advice','decision_source','base_advice','advice_reason','suitability','profile_version','profile_complete','ai_portfolio','enrichment_state','advice_as_of'];
                 fields.forEach(key => { lot[key] = update[key]; if(row.id === lot.id) row[key] = update[key]; });
                 const cell = document.getElementById(`portfolio-advice-${idx}`);
                 if(cell) cell.innerHTML = adviceButton(row, idx);

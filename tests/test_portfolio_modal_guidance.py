@@ -23,6 +23,7 @@ def _render_modal(portfolio, row):
     # Execute the actual emitted functions, with a synthetic DOM and news fetch.
     # The VM has no Node imports, network APIs, or browser globals.
     source = page[page.index("function escapeHtml(value)"):page.index("function performanceCell(amount, pct)")]
+    source += page[page.index("function portfolioAdviceStatus(item)"):page.index("function applyPortfolioAdvice(")]
     start = page.index("function humanizeReason(reason)")
     source += page[start:page.index("async function", start)]
     harness = r"""
@@ -78,14 +79,14 @@ def test_locked_hold_modal_rejects_independent_trading_guidance(portfolio, ai_ac
 @pytest.mark.parametrize("ai_action,quick", [("BUY", "HOLD OFF FOR NOW"), ("SELL", "BUY")])
 def test_consistency_adjusted_hold_modal_rejects_old_trading_guidance(portfolio, monkeypatch, ai_action, quick):
     monkeypatch.setattr(api_module, "_quick_decision", lambda *args: {"recommendation": quick})
-    row = portfolio(None, TradingGuidance(ai_action))
+    row = portfolio(None, TradingGuidance(ai_action), entry=140 if ai_action=="BUY" else 100)
     assert "Consistency adjustment:" in row["advice_reason"]
     _assert_neutral_hold_modal(portfolio, row)
 
 
 def test_suitability_adjusted_hold_modal_rejects_buy_guidance(portfolio, monkeypatch):
     monkeypatch.setattr(api_module, "_personalize_action", REAL_PERSONALIZE_ACTION)
-    row = portfolio(None, TradingGuidance("BUY"))
+    row = portfolio(None, TradingGuidance("BUY"), entry=140)
     assert row["base_advice"] == "BUY"
     assert row["suitability"]["changed"] is True
     _assert_neutral_hold_modal(portfolio, row)
@@ -104,12 +105,12 @@ def test_postprocessed_ai_action_modal_rejects_original_guidance(
                "next_checks": [f"{raw_action} the position now before reviewing data."]}
     monkeypatch.setattr("requests.post", lambda *args, **kwargs: SimpleNamespace(
         raise_for_status=lambda: None, json=lambda: {"output_text": json.dumps(payload)}))
-    result = service.enhance_portfolio_position(symbol="AAPL", entry_price=100.0,
+    result = service.enhance_portfolio_position(authoritative_action=final_action, symbol="AAPL", entry_price=100.0,
         current_price=current_price, shares=2.0, signal_data={"score": score,
             "technical": {"rsi": 76 if final_action == "SELL" else 41},
             "sentiment": {"score": -0.5 if raw_action == "BUY" else 0.6}})
-    assert result["advice"] == final_action
-    row = portfolio(None, SimpleNamespace(enhance_portfolio_position=lambda **kwargs: result))
+    assert result["advice"] is None
+    row = portfolio(final_action, SimpleNamespace(enhance_portfolio_position=lambda **kwargs: result))
     assert row["advice"] == final_action
     elements, risk, next_check = _render_modal(portfolio, row)
     assert f"{final_action} rationale" in elements["adviceTitle"]["textContent"]
@@ -119,7 +120,7 @@ def test_postprocessed_ai_action_modal_rejects_original_guidance(
 
 @pytest.mark.parametrize("action", ["BUY", "HOLD", "SELL"])
 def test_unverified_guidance_is_neutral_even_when_action_labels_match(portfolio, action):
-    row = portfolio(None, TradingGuidance(action))
+    row = portfolio(action, TradingGuidance(action))
     assert row["advice"] == action
     _, risk, next_check = _render_modal(portfolio, row)
     assert "more immediately" not in risk
@@ -135,11 +136,12 @@ def test_explicitly_compatible_neutral_guidance_is_preserved(portfolio, action, 
     class NeutralGuidance(TradingGuidance):
         def enhance_portfolio_position(self, **kwargs):
             payload = super().enhance_portfolio_position(**kwargs)
-            payload["risk_notes"] = [risk_note]
-            payload["next_checks"] = [next_check]
+            payload["advice_reason"] = f"MoneyBot’s selected action is {action}."
+            payload["risk_notes"] = [risk_note, "Market conditions and prices can change."]
+            payload["next_checks"] = [next_check, "Review verified market data."]
             return payload
 
-    row = portfolio(action, NeutralGuidance("SELL"))
+    row = portfolio(action, NeutralGuidance(action))
     _, risk, rendered_next_check = _render_modal(portfolio, row)
     assert risk == risk_note
     assert rendered_next_check == next_check

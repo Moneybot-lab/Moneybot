@@ -34,7 +34,7 @@ def test_retry_storm_repair_preserves_complete_portfolio(tmp_path, failure):
                 assert row["history30"] == [price]*30
                 assert all(bar["symbol"] == row["symbol"] for bar in row["history30_bars"])
                 assert row["history30_source"] == row["quote_source"] == "massive"
-                assert row["live_market"]["is_stale"]
+                assert not row["live_market"]["is_stale"]
                 assert row["deterministic_portfolio"] is None
                 assert row["ai_portfolio"]["mode"] == "rule_based"
                 assert row["suitability"]["action"] == row["advice"]
@@ -53,7 +53,7 @@ def test_retry_storm_repair_preserves_complete_portfolio(tmp_path, failure):
                 assert event["payload"]["probability_up"] is None
                 assert event["snapshot"]["recommendation"] == row["advice"]
                 assert event["snapshot"]["explanation"]["rationale"] == row["advice_reason"]
-                assert event["snapshot"]["quote"]["is_stale"] is True
+                assert event["snapshot"]["quote"]["is_stale"] is False
                 assert event.get("ts")
                 assert event["event_category"] == "portfolio_advice"
                 projected, _ = project_prediction(event)
@@ -75,8 +75,8 @@ def test_partial_market_failure_preserves_other_positions_and_entry_provenance(t
         assert response.status_code == 200
         for row in response.get_json()["enriched_items"]:
             if row["symbol"] == "S02":
-                assert row["current_price"] == row["entry_price"]
-                assert row["live_market"]["source"] == "portfolio_entry_price"
+                assert row["current_price"] is None and row["advice"] is None
+                assert row["live_market"]["source"] == "none"
                 assert row["live_market"]["is_stale"]
                 assert row["quote_source"] is None
             else:
@@ -86,7 +86,8 @@ def test_partial_market_failure_preserves_other_positions_and_entry_provenance(t
 
 
 def test_authentication_skip_route_and_accounts_during_cooldown(tmp_path):
-    with scenario(tmp_path, 5, 5, "timeout", market_delay=0, ai_delay=0) as s:
+    with scenario(tmp_path, 5, 5, "timeout", market_delay=0, ai_delay=0,
+                  db_uri=f"sqlite:///{tmp_path}/concurrent.db") as s:
         assert s.app.test_client().get("/api/user-watchlist").status_code == 401
         assert s.m.stages["provider.ai.synthetic_openai"]["calls"] == 0
         skipped = s.client.get("/api/user-watchlist?skip_market_data=1").get_json()

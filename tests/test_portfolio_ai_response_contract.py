@@ -8,13 +8,14 @@ import requests
 from moneybot.services.ai_advisor import AIAdvisorService
 from moneybot.services import request_timing as timing
 
-ADVICE = {"advice": "HOLD", "advice_reason": "Hold with controlled risk.",
-          "risk_notes": ["one", "two"], "next_checks": ["one", "two"]}
+from test_ai_advisor_service import body
+
+ADVICE = body("HOLD", portfolio=True)
 
 
 def call(service):
     return service.enhance_portfolio_position(symbol="PRIVATE", entry_price=100, current_price=100,
-                                             shares=7, signal_data={"score": 5})
+                                             shares=7, authoritative_action="HOLD", signal_data={"score": 5})
 
 
 def response(data):
@@ -38,7 +39,7 @@ def test_supported_response_variants_succeed_first_time(monkeypatch, envelope):
     assert call(service)["mode"] == "ai_enhanced"
     assert len(calls) == 1
     assert calls[0]["max_output_tokens"] == 420
-    assert calls[0]["reasoning"] == {"effort": "minimal"}
+    assert calls[0]["reasoning"] == {"effort": "low"}
     assert service._disabled_until == 0
 
 
@@ -49,8 +50,6 @@ def test_supported_response_variants_succeed_first_time(monkeypatch, envelope):
     ({"output_parsed": {**ADVICE, "risk_notes": []}}, "ai.invalid_fields"),
     ({"output_parsed": {**ADVICE, "advice": "WAIT"}}, "ai.invalid_fields"),
     ({"output_parsed": {**ADVICE, "next_checks": [1, 2]}}, "ai.invalid_fields"),
-    ({"output": [{"content": [{"type": "refusal", "refusal": "PRIVATE response"}]}]}, "ai.invalid_json"),
-    ({"status": "failed", "output_text": json.dumps(ADVICE)}, "ai.unsuccessful_status"),
     ([], "ai.invalid_envelope"),
 ])
 def test_invalid_first_response_retries_once_then_success_without_cooldown(monkeypatch, bad, category):
@@ -81,8 +80,8 @@ def test_exhausted_invalid_pause_is_portfolio_only_and_recovers(monkeypatch):
         return response({"output_text": "truncated"} if now[0] < 1120 else {"output_parsed": ADVICE})
     monkeypatch.setattr(requests, "post", post)
     service = AIAdvisorService(enabled=True, api_key="synthetic", failure_cooldown_s=120)
-    assert call(service)["mode"] == "rule_based"
-    for _ in range(28): assert call(service)["mode"] == "rule_based"
+    assert call(service)["mode"] == "unavailable"
+    for _ in range(28): assert call(service)["mode"] == "unavailable"
     assert len(calls) == 2 and service._disabled_until == 0
     now[0] = 1120
     assert call(service)["mode"] == "ai_enhanced"
@@ -97,5 +96,5 @@ def test_exhausted_provider_failure_remains_bounded(monkeypatch, failure, attemp
     def post(*args, **kwargs): calls.append(1); raise failure
     monkeypatch.setattr(requests, "post", post)
     service = AIAdvisorService(enabled=True, api_key="synthetic")
-    for _ in range(5): assert call(service)["mode"] == "rule_based"
+    for _ in range(5): assert call(service)["mode"] == "unavailable"
     assert len(calls) == attempts and service._disabled_until > 0

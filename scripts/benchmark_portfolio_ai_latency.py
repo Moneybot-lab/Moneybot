@@ -80,8 +80,12 @@ def main():
                             metrics["reported_input_tokens"] += 400
                             metrics["reported_output_tokens"] += output_tokens
                             metrics["reported_reasoning_tokens"] += reasoning_tokens
+                            valid_response = valid
+                            if "enum" in payload["text"]["format"]["schema"]["properties"]["advice_reason"]:
+                                from scripts.benchmark_portfolio_watchlist import synthetic_commentary
+                                valid_response = synthetic_commentary(payload)
                             data = {"status": "incomplete" if invalid else "completed",
-                                    "output_text": '{"advice":' if invalid else json.dumps(valid),
+                                    "output_text": '{"advice":' if invalid else json.dumps(valid_response),
                                     "usage": {"input_tokens": 400, "output_tokens": output_tokens,
                                               "output_tokens_details": {"reasoning_tokens": reasoning_tokens}}}
                             if invalid: data["incomplete_details"] = {"reason": "max_output_tokens"}
