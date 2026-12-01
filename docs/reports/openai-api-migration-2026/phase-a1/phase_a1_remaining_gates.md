@@ -1,0 +1,15 @@
+# Remaining gates
+
+**Original-method reproduction: PASS. Overall offline validation: FAIL. Migration readiness: ADDITIONAL_EVIDENCE_REQUIRED.** Keep the Phase A historical failure and Phase A.1 results together. The original gate remains authoritative. Its clean reproduction, considered with the contradictory historical and matched results, does not demonstrate a stable resolution. The supplemental comparison is supporting evidence only.
+
+## Proposed owner decision
+
+Authorize a revised *offline* protocol before treating any new methodology as an acceptance gate. Keep the 110% ceiling, four lot cohorts, exact first-frame boundary, identical fixtures and zero-provider-before-snapshot rule. Report two separately named service conditions: fresh-app/SQLite scenarios, and persistent app/engine scenarios with separately measured cold and warm market-cache requests. Decide explicitly which conditions must pass for release review. Warmed results must never substitute silently for the cold scenario.
+
+For each chosen condition and revision, predeclare 20 matched blocks of 50 requests per cohort, with balanced revision and cohort order, normal GC and identical host allocation. Keep every observation. For the warm condition, record the first request on each persistent scenario separately and measure the next 50 warm requests. Report all startup observations. For each required condition and cohort, report the pooled p95 using the existing rank rule. Draw 10,000 paired block-bootstrap replicates from the 20 matched blocks with replacement, retaining both revisions and every request in each sampled block. Use seed 673 and report the 95th percentile of the resulting ratios as a one-sided upper bound. A conservative decision rule would require the upper bound to be at or below 1.10 in every required cohort. The owner must approve the uncertainty rule, target workload and host controls before collection. Retain source path assertions and run diagnostics separately from the primary timing window.
+
+If a repeatable regression is localized in a required operating condition, review a specific remedy and rerun the locked protocol on both revisions. The present evidence does not justify a production GC setting or a performance change to decision authority, valuation, scoring or model selection.
+
+## Existing release restrictions
+
+The separately budgeted eight-request provider probe capped at $0.02 remains pending. Current authorization is $0. The saved retiring configuration on both web services remains owner-attested. Effective process and worker settings, linked groups, external schedulers, model entitlements, rate limits, spend and production reliability are deployment gates. The supported and no-inference rollback pairs remain offline-verified. Both PRs must remain draft and unmerged. Automatic deployment is enabled on the discovered Render services. No production changes or deployments occurred. [Phase A release gates](../phase-a/phase_a_remaining_gates.md) · [Phase A.1 investigation](phase_a1_performance_investigation.md)
