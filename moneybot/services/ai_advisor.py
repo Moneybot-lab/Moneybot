@@ -11,7 +11,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Dict
 
-from curl_cffi import requests as responses_http
+from curl_cffi import CurlECode, CurlOpt, requests as responses_http
 from curl_cffi.requests import exceptions as response_errors
 
 from .request_timing import call as timing_call, timed, count
@@ -35,6 +35,8 @@ AI_FAILURE_REASONS = frozenset(
         "unsuccessful_status",
         "timeout",
         "transport_error",
+        "response_too_large",
+        "truncated_transfer",
         "http_5xx",
         "rate_limited",
         "conflict",
@@ -44,6 +46,9 @@ AI_FAILURE_REASONS = frozenset(
         "unexpected_redirect",
     }
 )
+
+MAX_RESPONSE_BYTES = 128 * 1024
+CONNECT_TIMEOUT_SECONDS = 2.0
 
 PORTFOLIO_ACTIONS = ("BUY", "HOLD", "SELL")
 QUICK_ACTIONS = (*PORTFOLIO_ACTIONS, "STRONG BUY", "HOLD OFF FOR NOW")
@@ -426,6 +431,15 @@ class AIAdvisorService:
                     headers={"Authorization": f"Bearer {self.api_key}"},
                     json={**envelope, "max_output_tokens": budget},
                     timeout=remaining,
+                    verify=True,
+                    accept_encoding="identity",
+                    curl_options={
+                        CurlOpt.CONNECTTIMEOUT_MS: int(
+                            min(remaining, CONNECT_TIMEOUT_SECONDS) * 1000
+                        ),
+                        CurlOpt.MAXFILESIZE_LARGE: MAX_RESPONSE_BYTES,
+                        CurlOpt.HTTP_CONTENT_DECODING: 0,
+                    },
                     allow_redirects=False,
                 )
                 response.raise_for_status()
@@ -465,6 +479,8 @@ class AIAdvisorService:
                 count("ai." + failure)
                 if failure in ("refusal", "unexpected_output", "unsuccessful_status"):
                     break
+            except response_errors.IncompleteRead:
+                failure = "truncated_transfer"
             except response_errors.HTTPError as exc:
                 response = exc.response
                 status = getattr(response, "status_code", 0)
@@ -507,9 +523,16 @@ class AIAdvisorService:
             except (ValueError, TypeError, AttributeError):
                 failure = "invalid_json"
                 count("ai.invalid_json")
-            except response_errors.RequestException:
-                failure = "transport_error"
-                break
+            except response_errors.RequestException as exc:
+                if exc.code == CurlECode.PARTIAL_FILE:
+                    failure = "truncated_transfer"
+                else:
+                    failure = (
+                        "response_too_large"
+                        if exc.code == CurlECode.FILESIZE_EXCEEDED
+                        else "transport_error"
+                    )
+                    break
             if index == 0 and failure in ("timeout", "conflict", "http_5xx"):
                 delay = random.uniform(0.025, 0.075)
                 if time.monotonic() + delay >= deadline:

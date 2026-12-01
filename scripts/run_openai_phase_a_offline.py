@@ -67,9 +67,40 @@ def block_external_sockets():
             if error.errno != errno.EPERM:
                 raise
 
+    # Exercise libc directly as well as Python. The inherited seccomp BPF
+    # checks syscall arguments before a native library can reach a peer.
+    libc = ctypes.CDLL(None, use_errno=True)
+    for af in (socket.AF_INET, socket.AF_INET6):
+        fd = libc.socket(af, socket.SOCK_STREAM, 0)
+        if fd >= 0:
+            os.close(fd)
+            raise RuntimeError("native external sockets are available")
+        if ctypes.get_errno() != errno.EPERM:
+            raise RuntimeError("unexpected native socket result")
+
+
+def verify_native_http():
+    from curl_cffi import Curl, CurlECode, CurlError, CurlOpt
+
+    for local_address in (b"http://127.0.0.1:1/", b"http://[::1]:1/"):
+        curl = Curl()
+        try:
+            curl.setopt(CurlOpt.URL, local_address)
+            curl.setopt(CurlOpt.PROXY, b"")
+            curl.setopt(CurlOpt.TIMEOUT_MS, 250)
+            curl.perform()
+        except CurlError as exc:
+            if exc.code != CurlECode.COULDNT_CONNECT:
+                raise RuntimeError("unexpected native HTTP isolation result") from None
+        else:
+            raise RuntimeError("native HTTP connected")
+        finally:
+            curl.close()
+
 
 def main():
     block_external_sockets()
+    verify_native_http()
     with tempfile.TemporaryDirectory() as tmp:
         runtime = Path(tmp) / "runtime"
         runtime.mkdir()

@@ -333,6 +333,7 @@ def test_slow_continuous_response_obeys_total_transfer_deadline(tmp_path, monkey
             return real_post(
                 "http://localhost/synthetic",
                 curl_options={
+                    **kwargs.pop("curl_options"),
                     CurlOpt.UNIX_SOCKET_PATH: socket_path.encode(),
                     CurlOpt.PROXY: b"",
                 },
