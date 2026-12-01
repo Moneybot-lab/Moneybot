@@ -1,0 +1,80 @@
+{
+  "implementation_commit": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "audited_main": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+  "proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "attestation_date": "2026-11-24",
+  "source": "Owner-provided Render inspection and screenshot description; the owner confirmed identical saved settings for both web services.",
+  "observed_by_codex_in_running_process": false,
+  "services": [
+    {
+      "name": "Moneybot",
+      "kind": "web",
+      "status": "active",
+      "reported_deployed_commit": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+      "reported_deployment_date": "2026-11-05",
+      "saved_settings": {
+        "AI_ENABLED": "true",
+        "AI_MODEL": "gpt-5-mini",
+        "AI_PROVIDER": "openai",
+        "AI_API_KEY": "present; value undisclosed"
+      },
+      "A01_priority": "critical"
+    },
+    {
+      "name": "Moneybot-Pro",
+      "kind": "web",
+      "status": "active",
+      "reported_deployed_commit": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+      "reported_deployment_date": "2026-11-05",
+      "saved_settings": {
+        "AI_ENABLED": "true",
+        "AI_MODEL": "gpt-5-mini",
+        "AI_PROVIDER": "openai",
+        "AI_API_KEY": "present; value undisclosed"
+      },
+      "A01_priority": "critical"
+    },
+    {
+      "name": "moneybot-market-stream",
+      "kind": "worker",
+      "status": "active",
+      "reported_deployed_commit": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+      "reported_deployment_date": "2026-11-05"
+    },
+    {
+      "name": "Moneybot notifications",
+      "kind": "cron",
+      "status": "active"
+    },
+    {
+      "name": "moneybot-warm-ping",
+      "kind": "cron",
+      "status": "active"
+    },
+    {
+      "name": "moneybot-weekly-refresh",
+      "kind": "cron",
+      "status": "suspended"
+    },
+    {
+      "name": "moneybot-daily-ops",
+      "kind": "cron",
+      "status": "suspended"
+    }
+  ],
+  "owner_reported_auto_deploy_enabled_for_services": 7,
+  "owner_reported_previews_disabled": [
+    "Moneybot",
+    "Moneybot-Pro",
+    "moneybot-market-stream"
+  ],
+  "independently_verified": "Git refs, source behavior, documentation and offline synthetic outputs. No Render inspection performed during implementation.",
+  "unverified": [
+    "linked environment-group values and precedence",
+    "saved settings applied to running processes",
+    "effective worker-specific settings",
+    "external integrations and schedules",
+    "project model entitlements and rate limits",
+    "aggregate tokens and billed costs"
+  ]
+}
