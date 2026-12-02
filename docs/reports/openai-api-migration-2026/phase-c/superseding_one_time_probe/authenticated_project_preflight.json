@@ -1,0 +1,146 @@
+{
+  "checked_at_utc": "2026-12-02T20:04:52.673943+00:00",
+  "prior_evidence_commit": "ec1727cb1dd26a10fdbd1288ec2b1650f500f35b",
+  "authorization_sha256": "7667b39c3e76fd2c9769d3322944fe962e277943de0bea9e1acf2baaf4b94a73",
+  "application": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "fixture_manifest_sha256": "c1bf676006c5214ff48dc0f367dc1e32ffb4a38bb1e2e277dd12d20825227275",
+  "exclusive_execution": {
+    "owner_confirmation_received": true,
+    "prior_tasks_stopped_and_deauthorized": true,
+    "dedicated_credential_exclusive_to_current_campaign": true,
+    "designated_environment": "ccarenv_b64_Y2NhcmVudl9iZDRiYWIzZGI4OTA4MTkxYmM5NTQ1YjhhZjc2M2NlYg",
+    "revision": "4",
+    "one_process_for_authenticated_check": true
+  },
+  "ledger": {
+    "path": "/workspace/moneybot-probe-7667b39c3e76fd2c9769d3322944fe962e277943de0bea9e1acf2baaf4b94a73/ledger.json",
+    "sha256_before_and_after": "96cef980f88cb0e71a66c33ce0282e584e261a43b6176774168f3c48a1a6e47a",
+    "exclusive_writer_lock_acquired": true,
+    "admission": "CLOSED_PENDING_PREFLIGHT",
+    "consumed_inference_attempts": 0,
+    "reserved_usd": "0.00",
+    "campaign_inference_spend_usd": "0.00"
+  },
+  "network": {
+    "restricted_egress_enforced": true,
+    "binding_ready_and_placeholder_present": true,
+    "credential_domain": "api.openai.com",
+    "inherited_https_proxy_used": true,
+    "api_host_proxy_bypass": false,
+    "redirects_followed": 0
+  },
+  "authenticated_preflight": {
+    "endpoint": "GET https://api.openai.com/v1/models",
+    "calls": 1,
+    "http_status": 200,
+    "project_header_sent_and_echoed": "proj_2mBzfjE75oKFmtS1rGBF3YiE",
+    "both_authorized_models_listed": true,
+    "request_id_header_present": true,
+    "rpm_tpm_headers_present": false,
+    "owner_displayed_limits_rpm_tpm": {
+      "gpt-6-luna": [
+        5000,
+        2000000
+      ],
+      "gpt-6.1-terra": [
+        5000,
+        1000000
+      ]
+    },
+    "provider_verified_effective_rpm_tpm": null,
+    "available_billing_quota_usd": null,
+    "aggregate_usage": null,
+    "billing_evidence": "Owner supplied the project cap and initial spending. The model-list response does not establish available credit or current aggregate usage. Billing and usage permissions are outside this credential scope."
+  },
+  "routing_and_cost": {
+    "project_global_standard": "OWNER_ATTESTED",
+    "all_frozen_bodies_verified": true,
+    "service_tier_in_every_full_body": "default",
+    "alternate_tier_selectable_in_frozen_bodies": false,
+    "live_returned_service_tier": null,
+    "pricing_evidence": "../controlled_live_probe_preflight.json",
+    "conditional_matrix_max_usd_at_recorded_rates": "0.01324",
+    "recorded_pricing_retrieved_utc": "2026-12-02T04:27:29+00:00",
+    "current_docs_refresh": "Unavailable through the configured network. The proxy returned CONNECT 403 for the public input-count reference.",
+    "count_calls": 0,
+    "exact_input_counts": null,
+    "input_count_charge_verification": "No verified nonbillable count or exact local count available for the full frozen inputs."
+  },
+  "probe_status": "BLOCKED",
+  "blockers": [
+    "Available billable quota for the designated project has not been established.",
+    "Exact input-token counts have not been established under verified permitted cost conditions."
+  ],
+  "one_shot_generation_sender": "NOT_ADMITTED_OR_EXERCISED",
+  "fixtures": [
+    {
+      "id": "Q1",
+      "model": "gpt-6-luna",
+      "body_sha256": "cb03bdc419c0521abbac71d67f46a8cc1da54bd5e74153343ee7c30908c5fd35",
+      "max_output_tokens": 220,
+      "outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "Q2",
+      "model": "gpt-6-luna",
+      "body_sha256": "0761566723ad579ac0408d0fed45c540800d108b1c57a6f2684297df79176794",
+      "max_output_tokens": 220,
+      "outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "Q3",
+      "model": "gpt-6-luna",
+      "body_sha256": "e3b36e52e7ba7f172eb7674436d5c681acf3dd91cc7947a80d0ac053b97956dd",
+      "max_output_tokens": 220,
+      "outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "Q4",
+      "model": "gpt-6-luna",
+      "body_sha256": "f8739acc5238d87a7a26ae50ed8bad9195f6b01e32a95a78b43763e61c9f7286",
+      "max_output_tokens": 220,
+      "outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "P5",
+      "model": "gpt-6.1-terra",
+      "body_sha256": "7f8ea5c2bcafdb9528378306142fceaa1ab218f912e1f4421e009453e440aa74",
+      "max_output_tokens": 420,
+      "outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "P6",
+      "model": "gpt-6.1-terra",
+      "body_sha256": "9387d8acd5e7591b1dcc17c18eb66ae4bb0c01129a78704c716cf6470277719b",
+      "max_output_tokens": 420,
+      "outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "P7",
+      "model": "gpt-6.1-terra",
+      "body_sha256": "9e46746fe13b8a429642df50f74f8023a02351c952f61fc550b24d112788b759",
+      "max_output_tokens": 420,
+      "outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "P8",
+      "model": "gpt-6.1-terra",
+      "body_sha256": "289c594eeae67fb415d9455c6750a33f913700eb0533d240ecf099c9941caee8",
+      "max_output_tokens": 420,
+      "outcome": "NOT_EXECUTED"
+    }
+  ],
+  "provider_reported_input_output_reasoning_tokens": null,
+  "financial_quality": "NO_LIVE_OBSERVATIONS",
+  "original_campaign": "PERMANENTLY_CLOSED",
+  "original_campaign_potential_exposure_usd": "0.02",
+  "original_campaign_actual_spend_usd": null,
+  "new_campaign_ceiling_usd": "0.02",
+  "combined_potential_exposure_ceiling_usd": "0.04",
+  "historical_performance_and_overall_offline": "FAIL",
+  "risk_disposition": "OWNER_ACCEPTED_FOR_CONTINUITY_REVIEW",
+  "root_cause": "ROOT_CAUSE_PARTIALLY_VERIFIED",
+  "application_source_diff_from_pin": [],
+  "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED",
+  "remaining_release_gates": "../production_release_readiness_checklist.md"
+}
