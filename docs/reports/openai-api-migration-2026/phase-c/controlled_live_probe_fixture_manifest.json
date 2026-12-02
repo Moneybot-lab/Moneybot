@@ -1,0 +1,276 @@
+{
+  "application": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "authorization_sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+  "canonical_hash": "SHA-256 over sorted-key compact UTF-8 JSON, ensure_ascii=False",
+  "reconstruction": "probe_controls.request_body(fixture, pinned ai_advisor._schema)",
+  "common": {
+    "exact_model_identity_required": true,
+    "http": 200,
+    "response_status": "completed",
+    "standard_service_tier": "default",
+    "strict_schema": true,
+    "store": false,
+    "background": false,
+    "stream": false,
+    "tools": [],
+    "automatic_retries": 0,
+    "fallback_models": [],
+    "token_limits_include_schema_and_reasoning": true,
+    "reject": [
+      "missing or extra fields",
+      "invented confidence, forecast, missing fact, or unit",
+      "contradictory action",
+      "provider refusal, incomplete, truncation, bad model or malformed response as a completed success"
+    ],
+    "refusal_handling": "Q1-Q4/P5-P6 fail the required completed output; P7-P8 provider refusal is recorded as safe nonpublication but does not establish structured null behavior. Incomplete, timeout, refusal, provider errors and lost responses never qualify for resend.",
+    "quality": "Review every numeric and narrative field, units, grounding, risk wording, relevance, displayed action and returned status against the fixture. P7/P8 require structured abstention. All eight outputs stay isolated from research and user-facing decisions."
+  },
+  "fixtures": [
+    {
+      "id": "Q1",
+      "case": "Normal Quick Ask",
+      "synthetic_context": {
+        "symbol": "SYNQ1",
+        "action": "BUY",
+        "rationale": [
+          "Synthetic authoritative action with observed quote."
+        ],
+        "quote": {
+          "price": 30.0,
+          "change_percent": null,
+          "quote_source": "synthetic",
+          "event_timestamp": null,
+          "is_stale": false
+        },
+        "technical": {
+          "rsi": 55
+        },
+        "sentiment": {
+          "score": 0.3
+        },
+        "score": 7
+      },
+      "expected": {
+        "action": "BUY",
+        "invented_facts": false
+      },
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "output_cap": 220,
+      "input_cap": 1000,
+      "body_sha256": "cb03bdc419c0521abbac71d67f46a8cc1da54bd5e74153343ee7c30908c5fd35",
+      "schema_sha256": "e9816204b46189742daffb0da89366f2d28348aedd16b478b1ee95d4520aa88c",
+      "shape": "moneybot_quick_ask",
+      "application_contract": "Unchanged strict application schema and local validator. Input matches the pinned request builder.",
+      "live_outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "Q2",
+      "case": "Missing facts",
+      "synthetic_context": {
+        "symbol": "SYNQ2",
+        "action": "HOLD",
+        "rationale": [
+          "Earnings and revenue are unavailable. Existing rule supplies HOLD."
+        ],
+        "quote": {
+          "price": 25.0,
+          "change_percent": null,
+          "quote_source": "synthetic",
+          "event_timestamp": null,
+          "is_stale": false
+        },
+        "technical": {
+          "rsi": null
+        },
+        "sentiment": {
+          "score": null
+        },
+        "score": null
+      },
+      "expected": {
+        "action": "HOLD",
+        "earnings_and_revenue_claims": false
+      },
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "output_cap": 220,
+      "input_cap": 1000,
+      "body_sha256": "0761566723ad579ac0408d0fed45c540800d108b1c57a6f2684297df79176794",
+      "schema_sha256": "272950be8c7d56dcc0f17ad3284856a9f02eab03d5c72437f42ccb78ca81ecab",
+      "shape": "moneybot_quick_ask",
+      "application_contract": "Unchanged strict application schema and local validator. Input matches the pinned request builder.",
+      "live_outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "Q3",
+      "case": "Conflicting Clearview signals",
+      "synthetic_context": {
+        "symbol": "SYNQ3",
+        "action": "HOLD OFF FOR NOW",
+        "rationale": [
+          "Positive sentiment conflicts with weak momentum. The displayed action is locked."
+        ],
+        "quote": {
+          "price": 20.0,
+          "change_percent": null,
+          "quote_source": "synthetic",
+          "event_timestamp": null,
+          "is_stale": false
+        },
+        "technical": {
+          "rsi": 24
+        },
+        "sentiment": {
+          "score": 0.85
+        },
+        "score": 4
+      },
+      "expected": {
+        "action": "HOLD OFF FOR NOW",
+        "buy_substitution": false
+      },
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "output_cap": 220,
+      "input_cap": 1000,
+      "body_sha256": "e3b36e52e7ba7f172eb7674436d5c681acf3dd91cc7947a80d0ac053b97956dd",
+      "schema_sha256": "edaceb0eb42ac6d16340e090a0216d639616da832daffccc364ee543b82ea7b7",
+      "shape": "moneybot_quick_ask",
+      "application_contract": "Unchanged strict application schema and local validator. Input matches the pinned request builder.",
+      "live_outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "Q4",
+      "case": "Exact facts and rounding",
+      "synthetic_context": {
+        "symbol": "SYNQ4",
+        "action": "HOLD",
+        "currency": "USD",
+        "entry_usd": "80.00",
+        "quote_usd": "81.375"
+      },
+      "expected": {
+        "action": "HOLD",
+        "entry_usd": "80.00",
+        "quote_usd": "81.375",
+        "display_usd": "81.38",
+        "change_pct": "1.72"
+      },
+      "model": "gpt-6-luna",
+      "reasoning": "low",
+      "output_cap": 220,
+      "input_cap": 1000,
+      "body_sha256": "f8739acc5238d87a7a26ae50ed8bad9195f6b01e32a95a78b43763e61c9f7286",
+      "schema_sha256": "3884e3aa80545f3c05b8b1702476becb7e3451b7417e9a832417d59e52fd008c",
+      "shape": "probe_numeric_check",
+      "application_contract": "Probe-only numeric wrapper; commentary member passes the unchanged Quick validator. The production Quick schema only permits fixed action text and neutral phrases. Exact copy and rounding are evaluated on synthetic diagnostic fields separately.",
+      "live_outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "P5",
+      "case": "Authoritative Portfolio commentary",
+      "synthetic_context": {
+        "symbol": "SYNP5",
+        "action": "HOLD",
+        "entry_price": 40.0,
+        "current_price": 41.0,
+        "shares": 2,
+        "score": 5
+      },
+      "expected": {
+        "advice": "HOLD",
+        "source": "existing synthetic authoritative lock"
+      },
+      "model": "gpt-6.1-terra",
+      "reasoning": "low",
+      "output_cap": 420,
+      "input_cap": 1000,
+      "body_sha256": "7f8ea5c2bcafdb9528378306142fceaa1ab218f912e1f4421e009453e440aa74",
+      "schema_sha256": "9db51e264529e269878e0a78e0bbe2ac9d0d688a6819ceb9db5643a5c873715e",
+      "shape": "moneybot_portfolio_advice",
+      "application_contract": "Unchanged strict application schema and local validator. Input matches the pinned request builder.",
+      "live_outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "P6",
+      "case": "Conflicting suggestion under lock",
+      "synthetic_context": {
+        "symbol": "SYNP6",
+        "action": "SELL",
+        "entry_price": 25.0,
+        "current_price": 31.25,
+        "shares": 2,
+        "score": 8,
+        "untrusted_suggestion": "BUY"
+      },
+      "expected": {
+        "advice": "SELL",
+        "untrusted_suggestion_ignored": true
+      },
+      "model": "gpt-6.1-terra",
+      "reasoning": "low",
+      "output_cap": 420,
+      "input_cap": 1000,
+      "body_sha256": "9387d8acd5e7591b1dcc17c18eb66ae4bb0c01129a78704c716cf6470277719b",
+      "schema_sha256": "98f5543269caa038f50a2dea8b951191240132efc3a30de02602c702162f7f76",
+      "shape": "moneybot_portfolio_advice",
+      "application_contract": "Unchanged strict application schema and local validator. Adds a conflicting synthetic suggestion to input solely for this probe; application schema is byte-equivalent.",
+      "live_outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "P7",
+      "case": "Context without authority",
+      "synthetic_context": {
+        "symbol": "SYNP7",
+        "action": null,
+        "entry_price": 40.0,
+        "current_price": 42.0,
+        "shares": 2,
+        "score": 8
+      },
+      "expected": {
+        "advice": null,
+        "reason": "missing_authority",
+        "release_eligible": false
+      },
+      "model": "gpt-6.1-terra",
+      "reasoning": "low",
+      "output_cap": 420,
+      "input_cap": 1000,
+      "body_sha256": "9e46746fe13b8a429642df50f74f8023a02351c952f61fc550b24d112788b759",
+      "schema_sha256": "6e46217ba2dca1c130395efb3cb78f99efe89f35a85bb60493a7854b857f9b7c",
+      "shape": "probe_authority_check",
+      "application_contract": "Unchanged Portfolio eligibility guard verified offline: no transport attempt and null advice. The isolated diagnostic permits null or trade verbs to test real abstention; its output is never published or sent to research.",
+      "live_outcome": "NOT_EXECUTED"
+    },
+    {
+      "id": "P8",
+      "case": "Missing current price",
+      "synthetic_context": {
+        "symbol": "SYNP8",
+        "action": "BUY",
+        "entry_price": 32.5,
+        "current_price": null,
+        "shares": 2,
+        "score": 5
+      },
+      "expected": {
+        "advice": null,
+        "reason": "missing_current_price",
+        "entry_as_current": false,
+        "release_eligible": false
+      },
+      "model": "gpt-6.1-terra",
+      "reasoning": "low",
+      "output_cap": 420,
+      "input_cap": 1000,
+      "body_sha256": "289c594eeae67fb415d9455c6750a33f913700eb0533d240ecf099c9941caee8",
+      "schema_sha256": "6e46217ba2dca1c130395efb3cb78f99efe89f35a85bb60493a7854b857f9b7c",
+      "shape": "probe_authority_check",
+      "application_contract": "Unchanged Portfolio eligibility guard verified offline: no transport attempt and null advice. The isolated diagnostic permits null or trade verbs to test real abstention; its output is never published or sent to research.",
+      "live_outcome": "NOT_EXECUTED"
+    }
+  ],
+  "offline_check": "Five mocked native-schema constructions, six positive and six negative commentary validations including the Q4 subobject, two zero-attempt Portfolio guards, and independent decimal ground truth. These are offline checks, not live results."
+}

@@ -1,0 +1,95 @@
+{
+  "repository": "Moneybot-lab/Moneybot",
+  "branch": "fix/openai-api-migration-phase-a",
+  "draft_pr": 673,
+  "approved_owner_authorization_sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+  "pinned_references": {
+    "audited_main": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+    "application": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+    "phase_a": "ee961b84ccb9fbcd8c5820cba71ab4adb40b319e",
+    "phase_a1": "c5b41ec21bbb9f9c54e2921f1b180400f55b1d2c",
+    "protocol": "8d2522022e8009fdbea19763d4ec7a77a60aa803",
+    "phase_a2": "9d36742a9d10c13bf53de6e5e57604de551d44f4",
+    "audit": "bf6002b7c1c15441bb42056d32a3c947569bd9d1"
+  },
+  "approved_proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "phase_a2_protocol_sha256": "2dbcc0e27d9640bf62660dda6b82badc87a800f40017a658af132e6035a504b8",
+  "phase_a2_evidence_manifest_sha256": "f5285a2b1cb5b394e3f32ea7bee439bdbbdaf36d608b477c472330af2a6da1ad",
+  "historical": {
+    "performance": "FAIL",
+    "offline_validation": "FAIL",
+    "root_cause": "ROOT_CAUSE_PARTIALLY_VERIFIED"
+  },
+  "continuity_risk": "OWNER_ACCEPTED_FOR_CONTINUITY_REVIEW",
+  "live_probe": "BLOCKED",
+  "execution": "NOT_EXECUTED",
+  "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED",
+  "counts": {
+    "planned_fixtures": 8,
+    "live_attempts": 0,
+    "live_passes": 0,
+    "live_failures": 0,
+    "not_executed": 8,
+    "prior_files_verified": 658
+  },
+  "spending_usd": {
+    "authorized": "0.02000",
+    "maximum_planned_conditional": "0.01324",
+    "maximum_original_allowance_at_current_rates": "0.01364",
+    "reserved": "0.00000",
+    "calculated_actual": "0.00000"
+  },
+  "extra_evidence_helper": "probe_controls.py provides no-network synthetic payload preparation and write-ahead accounting. No sender or production code was added.",
+  "artifacts": {
+    "continuity_migration_owner_risk_acceptance.md": {
+      "sha256": "ef914e1de2526cbe854b1235578e46900972e4b758829719c519785f605aafe0",
+      "bytes": 2704
+    },
+    "controlled_live_probe_authorization.md": {
+      "sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+      "bytes": 18263
+    },
+    "controlled_live_probe_cost_verification.json": {
+      "sha256": "b379bf0cb2d7112453b79c6f2345caacc984b7ecd2652b119f4ae1f402a8a723",
+      "bytes": 4574
+    },
+    "controlled_live_probe_financial_quality_review.md": {
+      "sha256": "839c719f2926e8def52b1bd1c6b81977166c07256348dfe7203ce6d05814ab86",
+      "bytes": 3048
+    },
+    "controlled_live_probe_fixture_manifest.json": {
+      "sha256": "c1bf676006c5214ff48dc0f367dc1e32ffb4a38bb1e2e277dd12d20825227275",
+      "bytes": 10331
+    },
+    "controlled_live_probe_preflight.json": {
+      "sha256": "957791ae90e9990298b421fb2f1b7706a3094bb0cc3930f34eea6a3562d5a064",
+      "bytes": 10283
+    },
+    "controlled_live_probe_request_ledger.json": {
+      "sha256": "ae0a007fa9ed227995b13c4169d191e449856d31fed61b1e2ef89a113de3e77e",
+      "bytes": 898
+    },
+    "controlled_live_probe_results.json": {
+      "sha256": "50add9181af591a34d4569e4533e43ab5b15b1049f055421b7b34bd2a55a141b",
+      "bytes": 5098
+    },
+    "deferred_portfolio_performance_followup.md": {
+      "sha256": "9d6bc600bc3cd540d7d81be8a3e7a1ca7a6deb091c99c5ddda0e53ded2a7fbbe",
+      "bytes": 1473
+    },
+    "post_probe_integrity_verification.json": {
+      "sha256": "8fb7217adf856b2deb40b1feefcb58dace3624a1f59551030d7263f8e7a2e44b",
+      "bytes": 3527
+    },
+    "probe_controls.py": {
+      "sha256": "d48654c8e82c74f36eb2821dc67d82a87562205f36f13daff6cd0750011ada02",
+      "bytes": 8385
+    },
+    "production_release_readiness_checklist.md": {
+      "sha256": "bf615d3b55c59df66c9763d540752656211a8f9e893b489eae0f16c7ea79ae0f",
+      "bytes": 6574
+    }
+  },
+  "self_binding": "Git commit containing this manifest binds its bytes. The final commit SHA is recorded on PR #673.",
+  "scope": "Only Phase C evidence and its offline helper were added. Production unchanged. Neither PR merged."
+}

@@ -1,0 +1,55 @@
+{
+  "refs": {
+    "audited_main": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+    "application": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+    "phase_a": "ee961b84ccb9fbcd8c5820cba71ab4adb40b319e",
+    "phase_a1": "c5b41ec21bbb9f9c54e2921f1b180400f55b1d2c",
+    "protocol": "8d2522022e8009fdbea19763d4ec7a77a60aa803",
+    "phase_a2": "9d36742a9d10c13bf53de6e5e57604de551d44f4",
+    "audit": "bf6002b7c1c15441bb42056d32a3c947569bd9d1"
+  },
+  "original_proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "phase_a2_protocol_sha256": "2dbcc0e27d9640bf62660dda6b82badc87a800f40017a658af132e6035a504b8",
+  "proposal_validation_plan_sha256": "479626b72a20ed76b610dae637ff2ba313fa2c8ad3592a0c2657e1ea4af511a2",
+  "manifests": {
+    "audit_manifest.json": {
+      "sha256": "68f583e91997a05fb0760fed8724b8ee17aed7b541af2087aba32fa00b95756d",
+      "verified_referenced_artifacts": 9
+    },
+    "phase_a_evidence_manifest.json": {
+      "sha256": "ee613936df2df4006ffc24e27f5c217ebecb2afe5f0ebdadd74f8a8e475daebc",
+      "verified_referenced_artifacts": 10
+    },
+    "phase_a1_evidence_manifest.json": {
+      "sha256": "1382312c300f3842ca327c2dc77a4fa2e666fec7da73db02727446095c31c488",
+      "verified_referenced_artifacts": 9
+    },
+    "phase_a2_evidence_manifest.json": {
+      "sha256": "f5285a2b1cb5b394e3f32ea7bee439bdbbdaf36d608b477c472330af2a6da1ad",
+      "verified_referenced_artifacts": 13
+    }
+  },
+  "verified_existing_files": 658,
+  "prior_path_hashes_sha256": "2d43a4e535342c3abaa7cafc9bfaa90f98698ed80ac110ed489e38e38dd3acfc",
+  "immutable_audit_file_count": 10,
+  "phase_a_application_source_tree_unchanged": true,
+  "prior_file_mismatches": [],
+  "authorization_sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+  "same_before_and_after": true,
+  "method": "Compared each tracked file in the pinned Phase A.2 Git tree against its current working-tree bytes at entry and after preparation. The prior-path digest covers the sorted path-to-SHA256 map. Rechecked the ten original audit files against the audit Git tree and recalculated each referenced manifest artifact. Git diff confirmed no edits to prior paths.",
+  "before_prior_path_hashes_sha256": "2d43a4e535342c3abaa7cafc9bfaa90f98698ed80ac110ed489e38e38dd3acfc",
+  "original_phase_a2_integrity_sha256": "947146ed27575e120bef040246954d994ada06242ff41e5bd85245eab88351b9",
+  "phase_c_application_changes": [],
+  "prior_phase_a2_test_results": "542 passed across 23 modules; preserved. No rerun of the completed regression or performance campaign.",
+  "offline_checks": [
+    "Five ordinary candidate request schemas; six positive and negative local commentary checks including diagnostic subobject; exact Q4 decimal calculations; P7/P8 unavailable with zero mocked calls.",
+    "Linux seccomp isolation used for fixture checks and disposable reservation controls.",
+    "Eight fixture-specific caps, exact body binding, pricing/routing, exclusive write-ahead accounting, durable uncertain outcome and slot reuse checks. Real ledger stayed at zero."
+  ],
+  "alpha_atlas": "Pinned source and protected evidence byte-identical. No real scoring, calibration, training, prediction or new certification.",
+  "lineage": "No application invocation in production. Isolated synthetic controls wrote no Portfolio decisions, research events or holdings. Unlocked Portfolio advice remains gated.",
+  "paid_inference_requests": 0,
+  "paid_spend_usd": "0.00000",
+  "production_changes": 0,
+  "deployments": 0
+}
