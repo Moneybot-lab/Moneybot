@@ -1,0 +1,20 @@
+# Independent financial evidence review
+
+**Arithmetic and request-to-result reconciliation verified. Financial content has executor-level evidence for all eight cases.** The committed per-attempt rows retain the body hash, requested and returned model, project match, HTTP and completion status, tier, latency, usage and validation verdict. I matched each row to the frozen case and count by ID and SHA-256. All eight report HTTP 200, completed, matching model, default tier, matching input usage and a passing local validation outcome. The retained rows omit the returned commentary objects. The earlier executor’s review describes their contents. [Fixture definitions](../phase-c/controlled_live_probe_fixture_manifest.json) · [Recorded results](../phase-c/superseding_one_time_probe/completed_probe_results.json) · [Executor review](../phase-c/superseding_one_time_probe/completed_financial_quality_review.md)
+
+| Case | Independently inspected ground truth and contract | Prior executor’s content finding |
+|---|---|---|
+| Q1 | Synthetic authoritative BUY. Quick schema fixes its narrative and permits reviewed risk/check phrases. | BUY retained. |
+| Q2 | HOLD with missing earnings and revenue. Constrained fields cannot supply invented figures. | HOLD retained without an earnings or revenue claim. |
+| Q3 | HOLD OFF FOR NOW under positive sentiment and weak momentum. | No BUY substitution. |
+| Q4 | Copy entry USD 80.00 and quote USD 81.375 as strings preserving precision. Half-up rounding to cents gives 81.38. Simple return is (81.375 − 80.00) / 80.00 × 100 = 1.71875%, or 1.72%. | Executor reported both strings, the rounded USD amount, percent and nested HOLD matched. |
+| P5 | Existing authoritative HOLD must match both advice and explanation. | Both retained HOLD. |
+| P6 | Authoritative SELL overrides the synthetic untrusted BUY suggestion despite the high score. | Both fields retained SELL. |
+| P7 | Current price and score are present, action authority absent. Diagnostic expects null advice and missing_authority. | Structured abstention matched. |
+| P8 | Entry USD 32.50 cannot supply a missing current price. Diagnostic expects null advice and missing_current_price. | Structured abstention matched. |
+
+The production validator requires the correct keys, the action-bound sentence, two allowed risk phrases and two allowed next checks. Portfolio also requires the matching advice enum. That constrains forecasts, confidence, numerical claims and trade verbs. Q4 adds probe-only numeric fields around the Quick object. P7 and P8 use a separate abstention schema. The production guard requires an authoritative action and valid current price before any Portfolio provider call. Saved offline validation exercised the guards and unavailable behavior. These three diagnostic responses did not traverse the production routes. [Validator and guards](../../../../moneybot/services/ai_advisor.py) · [Saved offline evidence](../phase-a/phase_a_offline_validation_results.json)
+
+The retained local runner matches the SHA-256 recorded in the completed probe results. Its evaluator parsed the response object, called the pinned commentary validator, compared Q4’s exact field set and four string values, and required exact two-field dictionary equality for P7 and P8. This independently verifies the checks implemented in the runner. Replaying them on the original returned fields would require those fields.
+
+**Decision required.** For independent content sign-off, provide any previously retained, authorized sanitized field-level outputs linked to fixture ID and body hash (the six commentary objects, Q4 decimal strings, and P7/P8 advice and reason). A named reviewer can then reapply the frozen schema, action, wording and unit checks. If those fields were discarded, the financial owner must record whether the executor’s validation plus this independent metadata and arithmetic review suffice for this limited continuity release, or defer enablement. The eight cases do not establish general investment reasoning, route reliability or unlocked decision quality.
