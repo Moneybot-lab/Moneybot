@@ -1,0 +1,232 @@
+MoneyBot Labs — Phase C Superseding One-Time Live Probe Authorization
+
+1. Explicit owner decision
+
+The owner terminates the previous eight-request live probe authorization because its canonical runtime ledger cannot be recovered in the current Cloud environment.
+
+Previous authorization SHA-256:
+
+48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950
+
+All recorded executions reported zero API attempts and zero spending. However, cumulative totals across the inaccessible runtime remain unverified.
+
+Do not falsely certify the previous ledger as reconciled.
+
+The previous authorization is permanently closed to further execution. Do not resume, reset, restore or replenish its request allowance.
+
+The owner separately authorizes a new, independent, one-time controlled live probe with a maximum expenditure of $0.02.
+
+Conservatively account for the entire previous $0.02 authorization as potential exposure, not verified actual spending.
+
+Combined authorized financial exposure across both authorizations is $0.04.
+
+This is a new authorization, not a reconstruction of the missing ledger.
+
+2. Repository and evidence
+
+Repository: Moneybot-lab/Moneybot
+
+Branch: fix/openai-api-migration-phase-a
+
+Continue existing draft PR #673.
+
+Latest evidence commit:
+
+b3c7ee3adb22deb3a0bac712472c1ab4696b8cbf
+
+Pinned application implementation:
+
+ad044a5f9367d05084f7e5cfc8e8f50fe746259a
+
+Approved original implementation proposal SHA-256:
+
+0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901
+
+Read and preserve all previous Phase C evidence, including:
+
+* resume_preflight_2026-12-02.json
+* resume_cloud_ledger_check_2026-12-02.json
+* Original authorization.
+* Original fixture manifest.
+* Original request ledger.
+* Cost verification.
+* Continuity-risk acceptance.
+
+Do not overwrite historical artifacts.
+
+3. Exclusive execution requirement
+
+Before opening the new authorization, obtain owner confirmation that previous probe tasks have stopped and cannot dispatch further requests.
+
+Use only the current designated Cloud environment and one execution process.
+
+If exclusive credential use cannot be established, require credential revocation and replacement before dispatch.
+
+Where available, review project-level aggregate usage evidence for unexpected prior activity.
+
+Do not claim that an absence of displayed usage conclusively proves zero prior attempts.
+
+4. Verified owner configuration
+
+* Project: MoneyBot-Migration-Validation
+* Project ID: proj_2mBzfjE75oKFmtS1rGBF3YiE
+* Residency: Global
+* Default service tier: Standard
+* Enforced project spending limit: $1.00
+* Allowed models: gpt-6-luna and gpt-6.1-terra only.
+* Credential binding: PROBE_API_KEY
+* HTTP secret domain: api.openai.com
+
+Displayed rate limits:
+
+* gpt-6-luna: 5,000 RPM, 2,000,000 TPM.
+* gpt-6.1-terra: 5,000 RPM, 1,000,000 TPM.
+
+The latest Cloud checkpoint confirmed that the HTTP secret placeholder is available and that restricted network access and the inherited HTTPS proxy are configured.
+
+Reverify these conditions without exposing credentials.
+
+5. New independent request ledger
+
+Create a new authorization record and unique authorization digest.
+
+Create a new, clearly distinguished ledger exclusively for this superseding authorization.
+
+Do not initialize it as a recovered copy of the previous ledger.
+
+Use:
+
+* Exclusive writer control.
+* Atomic write-ahead request reservation.
+* Durable persistence before dispatch.
+* Unique fixture identifiers.
+* Exact request-body hashes.
+* Worst-case cost reservations.
+* No duplicate fixture execution.
+* No automatic retries.
+
+The new authorization is limited to a single controlled execution campaign in the current runtime.
+
+If runtime state is lost, stop. Do not recreate the ledger or resend uncertain requests. Cancel any remaining allowance that cannot be safely reconciled.
+
+Do not automatically authorize a third probe.
+
+6. Authorized test scope
+
+Use the existing frozen eight-fixture matrix and expected outcomes.
+
+Maximum:
+
+* Eight inference requests total.
+* Four requests per model.
+* 1,000 input tokens per request.
+* 420 billed output tokens per request, retaining the frozen lower Quick Ask budget where applicable.
+* $0.02 total expenditure.
+* Synthetic inputs only.
+* Global Standard processing.
+* No automatic retries.
+* No fallback model substitution.
+* No production data.
+
+Authorized profiles:
+
+* gpt-6-luna, low reasoning effort, Quick Ask/Clearview.
+* gpt-6.1-terra, low reasoning effort, Portfolio.
+
+The original fixture manifest SHA-256 is:
+
+c1bf676006c5214ff48dc0f367dc1e32ffb4a38bb1e2e277dd12d20825227275
+
+Do not change expected outcomes or expand the test matrix.
+
+7. Complete remaining preflight
+
+Verify:
+
+1. Exclusive execution and closure of the previous authorization.
+2. Secure HTTP secret availability.
+3. Correct project identity.
+4. Authenticated model access.
+5. Effective rate limits.
+6. Available billing quota.
+7. Global Standard routing.
+8. Current official pricing.
+9. Exact input-token counts bound to each frozen request body.
+10. Worst-case cumulative cost.
+11. One-shot sender enforcement.
+12. New ledger admission controls.
+
+Use the documented HTTP secret substitution mechanism and HTTPS proxy.
+
+Necessary non-generation authentication and token-count checks are permitted only within the designated project and authorized API host. Verify that these checks do not introduce unbudgeted charges.
+
+Do not access production credentials.
+
+Do not expose the secret or bypass the proxy.
+
+8. Execute and evaluate
+
+If all mandatory preflight checks pass, execute the eight-request probe.
+
+Record:
+
+* Each reserved and consumed attempt.
+* Requested and returned model identity.
+* Service tier.
+* Response status.
+* Schema validity.
+* Financial fact accuracy.
+* Authoritative action consistency.
+* Missing-data behavior.
+* Local validation results.
+* Token usage.
+* Reasoning-token usage where reported.
+* Latency.
+* Actual and reserved spending.
+
+Preserve the existing acceptance criteria.
+
+An ambiguous outbound attempt consumes its reservation permanently.
+
+Do not retry failed or ambiguous requests.
+
+If any mandatory check fails, stop and report the precise blocker.
+
+9. Preserve completed work
+
+Maintain:
+
+* Historical Phase A.2 performance result: FAIL.
+* Historical overall offline validation: FAIL.
+* Root cause: ROOT_CAUSE_PARTIALLY_VERIFIED.
+* Performance risk: OWNER_ACCEPTED_FOR_CONTINUITY_REVIEW.
+
+Preserve all Alpha Atlas code, quantitative evidence, research contracts, deterministic decision-authority safeguards and rollback protections.
+
+Unlocked Portfolio advice remains disabled.
+
+Do not repeat the repository audit, regression campaign or performance investigation.
+
+10. Deliverables and final disposition
+
+Append evidence documenting:
+
+* Retirement of the original authorization.
+* New owner authorization and digest.
+* Exclusive execution verification.
+* New ledger identity.
+* Previous unverified potential exposure.
+* New actual and reserved spending.
+* Authenticated preflight results.
+* Individual fixture outcomes.
+* Financial-quality findings.
+* Remaining production release gates.
+* Updated migration readiness.
+
+Update draft PR #673 without merging it.
+
+Do not modify Render, deploy, access production databases, perform real Alpha Atlas scoring or release unlocked Portfolio advice.
+
+Stop after the controlled probe and evidence review.
+
+No additional inference budget or production release is authorized.
