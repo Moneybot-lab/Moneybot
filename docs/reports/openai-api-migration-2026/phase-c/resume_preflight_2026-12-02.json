@@ -1,0 +1,107 @@
+{
+  "checked_at_utc": "2026-12-02T06:27:03+00:00",
+  "prior_evidence_commit": "cbd076c8831e955c9ecb4e8cb1f832cbb56fca21",
+  "application_commit": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "prior_evidence_manifest_sha256": "94aaa026b31742ab16f3511bae01326e3756ecc94e8c8f43e4cbc4e052bfa059",
+  "owner_attestation": {
+    "source": "Owner-provided project settings in the resume instruction",
+    "project_name": "MoneyBot-Migration-Validation",
+    "project_id": null,
+    "project_id_evidence": "The supplied field contains the instruction to insert the ID.",
+    "residency": "Global",
+    "service_tier": "Standard",
+    "enforced_project_spending_limit_usd": "1.00",
+    "initial_project_spending_usd": "0.00",
+    "alert_percent": 100,
+    "allowed_models_and_displayed_rate_limits": {
+      "gpt-6-luna": {
+        "rpm": 5000,
+        "tpm": 2000000
+      },
+      "gpt-6.1-terra": {
+        "rpm": 5000,
+        "tpm": 1000000
+      }
+    },
+    "credential_permissions": {
+      "list_models": "Read",
+      "model_capabilities": "Request",
+      "other": "None"
+    },
+    "reported_http_binding": {
+      "name": "PROBE_API_KEY",
+      "allowed_domain": "api.openai.com",
+      "scope": "Environment"
+    }
+  },
+  "runtime_observations": {
+    "environment_status_matched_selected_machine": true,
+    "observations_current": true,
+    "observed_revision": "2",
+    "http_network_policy": "enforced; unrestricted",
+    "reported_secret_bindings": 0,
+    "requested_binding_ready": false,
+    "PROBE_API_KEY_placeholder_present": false,
+    "https_proxy_present": true,
+    "api_openai_com_inherited_proxy_bypass": false,
+    "startup_policy_mentions_binding": false,
+    "secret_values_accessed": false,
+    "proxy_settings_changed": false
+  },
+  "ledger_reconciliation": {
+    "ledger_sha256": "ae0a007fa9ed227995b13c4169d191e449856d31fed61b1e2ef89a113de3e77e",
+    "local_and_github_pinned_git_blob": "4cbd6e2c9e18a5ba3365cf12740c2d6ed770ddd1",
+    "consumed_attempts": 0,
+    "reserved_nano_usd": 0,
+    "attempts": [],
+    "admission": "BLOCKED",
+    "fixture_manifest_sha256": "c1bf676006c5214ff48dc0f367dc1e32ffb4a38bb1e2e277dd12d20825227275",
+    "verified_against": [
+      "pinned manifest and authorization/fixture hashes",
+      "clean checkout and matching remote PR head",
+      "GitHub copy of pinned ledger blob",
+      "prior results file, reachable local ledger history and named ledger inventory under /workspace/work"
+    ],
+    "recovery": "Existing records matched. No reservation, reset, replacement or opening of the live ledger. A future dispatch must recheck the canonical durable ledger under exclusive admission."
+  },
+  "pre_dispatch_decision": {
+    "probe_status": "BLOCKED",
+    "all_eight_fixtures": "NOT_EXECUTED",
+    "concrete_blockers": [
+      "Selected environment revision reports zero secret bindings and exposes no designated HTTP placeholder for PROBE_API_KEY.",
+      "No exact owner-designated project ID is available for matching the credential to MoneyBot-Migration-Validation."
+    ],
+    "subsequent_checks_pending": [
+      "Credential authentication through proxy and project-bound effective access, limits, quota and Standard billing route",
+      "Exact input-token counts for the eight previously frozen bodies",
+      "Isolated one-shot sender controls and durable single-ledger admission"
+    ],
+    "network_activity_of_probe": {
+      "openai_api_calls": 0,
+      "inference_attempts": 0,
+      "model_list_calls": 0,
+      "input_count_calls": 0
+    },
+    "reported_input_output_reasoning_usage": null,
+    "calculated_spend_usd": "0.00",
+    "reserved_usd": "0.00",
+    "probe_ceiling_usd": "0.02",
+    "max_calls": 8,
+    "max_calls_per_model": 4
+  },
+  "remediation": "In the running task’s environment settings, attach/apply the existing HTTP secret PROBE_API_KEY with allowed domain api.openai.com, or resume in the published environment containing that binding. Provide the nonsecret proj_ identifier from Project Settings > General. Only the binding name and project ID are needed from the owner. Verify ready state, account evidence, token counts and live admission before any dispatch.",
+  "preservation": {
+    "prior_manifest_artifacts_verified": 12,
+    "prior_tracked_files": 671,
+    "previous_records_modified": 0,
+    "performance_risk": "OWNER_ACCEPTED_FOR_CONTINUITY_REVIEW",
+    "historical_performance_and_offline": "FAIL",
+    "root_cause": "ROOT_CAUSE_PARTIALLY_VERIFIED",
+    "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED",
+    "production_changes": 0,
+    "deployments": 0,
+    "real_scoring_runs": 0,
+    "unlocked_portfolio_released": false
+  }
+}
