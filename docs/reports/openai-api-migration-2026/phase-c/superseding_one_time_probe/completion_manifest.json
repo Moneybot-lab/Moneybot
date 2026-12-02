@@ -1,0 +1,16 @@
+{
+  "prior_evidence_commit": "86f737b6a3f4c088d851d8f3fe3a5cd9538eef58",
+  "authorized_application": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "authorization_sha256": "7667b39c3e76fd2c9769d3322944fe962e277943de0bea9e1acf2baaf4b94a73",
+  "frozen_fixture_manifest_sha256": "c1bf676006c5214ff48dc0f367dc1e32ffb4a38bb1e2e277dd12d20825227275",
+  "prior_phase_c_manifest_sha256": "94aaa026b31742ab16f3511bae01326e3756ecc94e8c8f43e4cbc4e052bfa059",
+  "previous_manifest_artifacts_verified": 12,
+  "canonical_ledger_terminal_sha256": "19016e53546392000801a7ab346f79d14c15570a7826c73f2050aeaf021edb4c",
+  "new_artifact_sha256": {
+    "completed_probe_results.json": "7d092ebfcd2928f8fcd120fe6143e0c8358fba205d73e4384694a9512620d9d9",
+    "completed_financial_quality_review.md": "077ad19eb0c066832844b4e737af8fe1797cd9d206d5f260c6b3b8cfcd38952b"
+  },
+  "probe": "PASS",
+  "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED",
+  "integrity": "Pinned moneybot source tree compared against the branch with no differences. Completion appends evidence only. Prior artifacts retained."
+}
