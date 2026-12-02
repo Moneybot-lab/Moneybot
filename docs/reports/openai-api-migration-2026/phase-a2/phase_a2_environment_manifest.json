@@ -1,0 +1,3543 @@
+{
+  "protocol_commit": "8d2522022e8009fdbea19763d4ec7a77a60aa803",
+  "protocol_sha256": "2dbcc0e27d9640bf62660dda6b82badc87a800f40017a658af132e6035a504b8",
+  "application": {
+    "base": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+    "app": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a"
+  },
+  "prior_head": "c5b41ec21bbb9f9c54e2921f1b180400f55b1d2c",
+  "proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "python": "3.12.14",
+  "kernel": "6.18.64",
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpuset": "0-2",
+  "memory_limit": "8589934592",
+  "dependencies": [
+    "CacheControl==0.14.4",
+    "Flask-Migrate==4.1.0",
+    "Flask-SQLAlchemy==3.1.1",
+    "Flask==3.1.3",
+    "Jinja2==3.1.6",
+    "Mako==1.3.10",
+    "MarkupSafe==3.0.3",
+    "PyJWT==2.12.1",
+    "Pygments==2.19.2",
+    "SQLAlchemy==2.0.48",
+    "Werkzeug==3.1.6",
+    "alembic==1.18.4",
+    "anyio==4.13.0",
+    "beautifulsoup4==4.14.3",
+    "blinker==1.9.0",
+    "boto3==1.43.108",
+    "botocore==1.43.127",
+    "certifi==2026.2.25",
+    "cffi==2.0.0",
+    "charset-normalizer==3.4.5",
+    "click==8.3.1",
+    "cryptography==47.0.0",
+    "curl_cffi==0.13.0",
+    "firebase_admin==7.4.0",
+    "flask-cors==6.0.2",
+    "frozendict==2.4.7",
+    "google-api-core==2.30.3",
+    "google-auth==2.49.2",
+    "google-cloud-core==2.5.1",
+    "google-cloud-firestore==2.27.0",
+    "google-cloud-storage==3.10.1",
+    "google-crc32c==1.8.0",
+    "google-resumable-media==2.8.2",
+    "googleapis-common-protos==1.74.0",
+    "greenlet==3.5.6",
+    "grpcio-status==1.80.0",
+    "grpcio==1.80.0",
+    "gunicorn==23.0.0",
+    "h11==0.16.0",
+    "h2==4.3.0",
+    "hpack==4.1.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "hyperframe==6.1.0",
+    "idna==3.11",
+    "ijson==3.4.0",
+    "iniconfig==2.3.0",
+    "itsdangerous==2.2.0",
+    "jmespath==1.1.0",
+    "msgpack==1.1.2",
+    "multitasking==0.0.12",
+    "numpy==2.4.3",
+    "packaging==26.0",
+    "pandas==3.0.1",
+    "peewee==4.0.1",
+    "platformdirs==4.9.4",
+    "pluggy==1.6.0",
+    "proto-plus==1.27.2",
+    "protobuf==6.33.6",
+    "psycopg-binary==3.3.3",
+    "psycopg2-binary==2.9.11",
+    "psycopg==3.3.3",
+    "pyasn1==0.6.3",
+    "pyasn1_modules==0.4.2",
+    "pycparser==3.0",
+    "pytest==9.0.2",
+    "python-dateutil==2.9.0.post0",
+    "pytz==2026.1.post1",
+    "redis==6.4.0",
+    "requests==2.32.5",
+    "ruff==0.11.13",
+    "s3transfer==0.19.3",
+    "six==1.17.0",
+    "soupsieve==2.8.3",
+    "typing_extensions==4.15.0",
+    "urllib3==2.6.3",
+    "vaderSentiment==3.3.2",
+    "websockets==16.0",
+    "yfinance==1.2.0"
+  ],
+  "pip_freeze_sha256": "724b43801cafb3cfbfca82a4fa1d77860f44d71ca56596ba2480b74eeee6f4dd",
+  "started_utc": "2026-12-02T00:54:39Z",
+  "finished_utc": "2026-12-02T01:22:40Z",
+  "launcher": "Inherited seccomp denies non-Unix sockets and io_uring; each process checked Python and libc v4/v6 and libcurl denial before launch. Test-only reset environment, ephemeral SQLite, synthetic external providers; guarded scoring stays closed.",
+  "metadata_by_revision": {
+    "base": {
+      "checkout": "/workspace/work/a1-base",
+      "commit": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+      "imported_source_sha256": {
+        "moneybot/api.py": "bfea8b60e7b63479b00b48b47c6770edcdb20a6b939a81664db3ec0316c5f6c5",
+        "moneybot/services/ai_advisor.py": "a9f2234a7b8051faeb766fcf35471a019d84bafa6f37f41b5bc8d64c3ed9fec9"
+      },
+      "original_source_sha256": "b70e9fffdd9131a839c27c5cc8279916a08cae048ba18b1bd008debdac647176",
+      "scenario_sha256": "22bf47628fdbf34c2213e53f202ab56e4f6f1c357784272a267829298e5e7cef",
+      "affinity": [
+        0
+      ],
+      "python": "3.12.14",
+      "kernel": "6.18.64",
+      "gc_enabled": true,
+      "gc_thresholds": [
+        700,
+        10,
+        10
+      ],
+      "clock": "clock_gettime(CLOCK_MONOTONIC)",
+      "thread_clock": "clock_gettime(CLOCK_THREAD_CPUTIME_ID)",
+      "fixture": "Temporary Flask app, in-memory SQLite, cold synthetic market data, 0/1 ms market/inference delays",
+      "imported": {
+        "moneybot/__init__.py": "1ff4d3f614a0992ec82b5b1b45b23ce0c06a1d88c5d7908f10e5951eed621b0c",
+        "moneybot/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "moneybot/services/ops_runtime.py": "8be3f9f67ea17fc63ba9525d13576172ce1e1550817db67b06558950e41768ff",
+        "moneybot/services/ops_execution.py": "58e62f2acbce9650f6a6f545098611b5ff8bce217c653f6d855657b27692af6b",
+        "moneybot/services/request_timing.py": "26585be9118e75ac55d6af5c003a4da529073497f1eb0aa1cfe704142a2f8b26",
+        "moneybot/services/portfolio_enrichment.py": "95e03d8eeeae9cf498c233334108094defbc70c8f8dced7c46f8e47b70fec838",
+        "moneybot/extensions.py": "f14991779cde2316bc965e6fe23a6406509780afc5bb565eb75e5f668b6bcd89",
+        "moneybot/models.py": "f9e6ec29f91996f67b54a1d7df77526dc77f3c535429ebb24908ce47e1668820",
+        "moneybot/services/forecast_horizon.py": "faad54eb4bef91af20a75f3ffcc1f513fcbb18437c1d77285b8e9edc8057c9c7",
+        "moneybot/services/prediction_evidence.py": "71f683ee6ea019a0d4dc106ee0e9a75b00542a0ee902c332148440ef88da8a3d",
+        "moneybot/services/decision_log.py": "d763d19fbd3c15f940fbe5557276961986e9534bd6fff2ecdebdb6568b2273f7",
+        "moneybot/services/decision_log_export.py": "03a3f6a3c1704af95c971a3c7f954a71a97f4be267f650123a00d5c390264219",
+        "moneybot/services/investor_profile.py": "b755de4296cc82b147c44422c3526be078574df14fad48ad1e1e80882bddb3b4",
+        "moneybot/services/model_metadata.py": "aa00c49a1d41ec97e98dc19dad59207ad596bfc831616648dcd96c05327a0f14",
+        "moneybot/services/production_servability.py": "378c19abe3a97b5db01c04aae3134478c1f1b3312393c4323eab00c7417e87a2",
+        "moneybot/services/decision_snapshot.py": "2190f6d6bd8f47e09bc3fbee599be3e9526b6ed28a4ab94395873203cc6ee398",
+        "moneybot/services/suitability_policy.py": "d095daaed3b212f397e56c6a2253ff9e6a651394c737f31333dd9f4bb3ce769b",
+        "moneybot/services/market_data_providers.py": "401640672e36dd3f2b9f002caa77810d2cea53f377aac5d403939e1844199aab",
+        "moneybot/services/market_stream.py": "05a3ad4222f320e37002d49de453c31b15971c3e3315066a11828c218407b454",
+        "moneybot/services/live_market.py": "62e310624bb08ac7740037a5137200c714702ec12f2c2d297f0d86ce198b1e7f",
+        "moneybot/services/outcome_tracking.py": "52e6c38493cd037c143dda9d876bc5268a2bf72bcf0fb2f5b89a7aeadc37a013",
+        "moneybot/services/runtime_paths.py": "5bd05c348a28fccce746c35068e867e89370506d55c703e76fa7d877577e95f6",
+        "moneybot/api.py": "bfea8b60e7b63479b00b48b47c6770edcdb20a6b939a81664db3ec0316c5f6c5",
+        "moneybot/services/ai_advisor.py": "a9f2234a7b8051faeb766fcf35471a019d84bafa6f37f41b5bc8d64c3ed9fec9",
+        "moneybot/services/alpha_atlas_feature_contract.py": "bfe30ba4a8441ed4556c8f907a42fb1742a80951e43d2dbb24fd942446cab946",
+        "moneybot/services/deterministic_model.py": "dfa5015d925b94e1c9572f8f801343da040cc9c43a1e93b326458732cadfcb2e",
+        "moneybot/services/alpha_atlas_v3_features.py": "aaf71c5b86ce1bb55e154a688463dbef36e279f0ab0c6726401c88c55f8ba3c9",
+        "moneybot/services/serving_feature_contract.py": "b11ba76fe068db2d71a35bdfc074bcc15b4acec47efc0d767f38d46c2e65857c",
+        "moneybot/services/deterministic_advisor.py": "34fb16c29941f3e62396f2817ff8a031a9821dbc479ca5de35b0b17a686ccd61",
+        "moneybot/services/market_data.py": "8927e7f6a536cec9c1c651e1680ea93a651f6ec0a50583da2cf60a120b9d934d"
+      },
+      "thresholds": [
+        700,
+        10,
+        10
+      ],
+      "cpu_max": "200000 100000"
+    },
+    "app": {
+      "checkout": "/workspace/work/a1-app",
+      "commit": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+      "imported_source_sha256": {
+        "moneybot/api.py": "557579495f3e5a2e59b001e056fddec98903361f304199be2f2cb1e33c3411e3",
+        "moneybot/services/ai_advisor.py": "6533f84002ff0ad99a4357e65efab76f51e5de24074ae609b84b7ce9a7447e85"
+      },
+      "original_source_sha256": "b70e9fffdd9131a839c27c5cc8279916a08cae048ba18b1bd008debdac647176",
+      "scenario_sha256": "22bf47628fdbf34c2213e53f202ab56e4f6f1c357784272a267829298e5e7cef",
+      "affinity": [
+        0
+      ],
+      "python": "3.12.14",
+      "kernel": "6.18.64",
+      "gc_enabled": true,
+      "gc_thresholds": [
+        700,
+        10,
+        10
+      ],
+      "clock": "clock_gettime(CLOCK_MONOTONIC)",
+      "thread_clock": "clock_gettime(CLOCK_THREAD_CPUTIME_ID)",
+      "fixture": "Temporary Flask app, in-memory SQLite, cold synthetic market data, 0/1 ms market/inference delays",
+      "imported": {
+        "moneybot/__init__.py": "1ff4d3f614a0992ec82b5b1b45b23ce0c06a1d88c5d7908f10e5951eed621b0c",
+        "moneybot/services/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "moneybot/services/ops_runtime.py": "8be3f9f67ea17fc63ba9525d13576172ce1e1550817db67b06558950e41768ff",
+        "moneybot/services/ops_execution.py": "58e62f2acbce9650f6a6f545098611b5ff8bce217c653f6d855657b27692af6b",
+        "moneybot/services/request_timing.py": "574d48fc4d18922ebe99401a85e276b7c6d5ff4b87a37f28693bc087f9e8fd8d",
+        "moneybot/services/ai_advisor.py": "6533f84002ff0ad99a4357e65efab76f51e5de24074ae609b84b7ce9a7447e85",
+        "moneybot/services/portfolio_enrichment.py": "95e03d8eeeae9cf498c233334108094defbc70c8f8dced7c46f8e47b70fec838",
+        "moneybot/extensions.py": "f14991779cde2316bc965e6fe23a6406509780afc5bb565eb75e5f668b6bcd89",
+        "moneybot/models.py": "f9e6ec29f91996f67b54a1d7df77526dc77f3c535429ebb24908ce47e1668820",
+        "moneybot/services/forecast_horizon.py": "faad54eb4bef91af20a75f3ffcc1f513fcbb18437c1d77285b8e9edc8057c9c7",
+        "moneybot/services/prediction_evidence.py": "71f683ee6ea019a0d4dc106ee0e9a75b00542a0ee902c332148440ef88da8a3d",
+        "moneybot/services/decision_log.py": "d763d19fbd3c15f940fbe5557276961986e9534bd6fff2ecdebdb6568b2273f7",
+        "moneybot/services/decision_log_export.py": "03a3f6a3c1704af95c971a3c7f954a71a97f4be267f650123a00d5c390264219",
+        "moneybot/services/investor_profile.py": "b755de4296cc82b147c44422c3526be078574df14fad48ad1e1e80882bddb3b4",
+        "moneybot/services/model_metadata.py": "aa00c49a1d41ec97e98dc19dad59207ad596bfc831616648dcd96c05327a0f14",
+        "moneybot/services/production_servability.py": "378c19abe3a97b5db01c04aae3134478c1f1b3312393c4323eab00c7417e87a2",
+        "moneybot/services/decision_snapshot.py": "2190f6d6bd8f47e09bc3fbee599be3e9526b6ed28a4ab94395873203cc6ee398",
+        "moneybot/services/suitability_policy.py": "d095daaed3b212f397e56c6a2253ff9e6a651394c737f31333dd9f4bb3ce769b",
+        "moneybot/services/market_data_providers.py": "401640672e36dd3f2b9f002caa77810d2cea53f377aac5d403939e1844199aab",
+        "moneybot/services/market_stream.py": "05a3ad4222f320e37002d49de453c31b15971c3e3315066a11828c218407b454",
+        "moneybot/services/live_market.py": "62e310624bb08ac7740037a5137200c714702ec12f2c2d297f0d86ce198b1e7f",
+        "moneybot/services/outcome_tracking.py": "52e6c38493cd037c143dda9d876bc5268a2bf72bcf0fb2f5b89a7aeadc37a013",
+        "moneybot/services/runtime_paths.py": "5bd05c348a28fccce746c35068e867e89370506d55c703e76fa7d877577e95f6",
+        "moneybot/api.py": "557579495f3e5a2e59b001e056fddec98903361f304199be2f2cb1e33c3411e3",
+        "moneybot/services/alpha_atlas_feature_contract.py": "bfe30ba4a8441ed4556c8f907a42fb1742a80951e43d2dbb24fd942446cab946",
+        "moneybot/services/deterministic_model.py": "dfa5015d925b94e1c9572f8f801343da040cc9c43a1e93b326458732cadfcb2e",
+        "moneybot/services/alpha_atlas_v3_features.py": "aaf71c5b86ce1bb55e154a688463dbef36e279f0ab0c6726401c88c55f8ba3c9",
+        "moneybot/services/serving_feature_contract.py": "b11ba76fe068db2d71a35bdfc074bcc15b4acec47efc0d767f38d46c2e65857c",
+        "moneybot/services/deterministic_advisor.py": "34fb16c29941f3e62396f2817ff8a031a9821dbc479ca5de35b0b17a686ccd61",
+        "moneybot/services/market_data.py": "8927e7f6a536cec9c1c651e1680ea93a651f6ec0a50583da2cf60a120b9d934d"
+      },
+      "thresholds": [
+        700,
+        10,
+        10
+      ],
+      "cpu_max": "200000 100000"
+    }
+  },
+  "completed_process_order": [
+    {
+      "block": 1,
+      "side": "base",
+      "cells": [
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ]
+      ]
+    },
+    {
+      "block": 1,
+      "side": "app",
+      "cells": [
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ]
+      ]
+    },
+    {
+      "block": 2,
+      "side": "app",
+      "cells": [
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ]
+      ]
+    },
+    {
+      "block": 2,
+      "side": "base",
+      "cells": [
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ]
+      ]
+    },
+    {
+      "block": 3,
+      "side": "base",
+      "cells": [
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 3,
+      "side": "app",
+      "cells": [
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 4,
+      "side": "app",
+      "cells": [
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 4,
+      "side": "base",
+      "cells": [
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 5,
+      "side": "base",
+      "cells": [
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 5,
+      "side": "app",
+      "cells": [
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 6,
+      "side": "app",
+      "cells": [
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 6,
+      "side": "base",
+      "cells": [
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 7,
+      "side": "base",
+      "cells": [
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 7,
+      "side": "app",
+      "cells": [
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 8,
+      "side": "app",
+      "cells": [
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 8,
+      "side": "base",
+      "cells": [
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 9,
+      "side": "base",
+      "cells": [
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ]
+      ]
+    },
+    {
+      "block": 9,
+      "side": "app",
+      "cells": [
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ]
+      ]
+    },
+    {
+      "block": 10,
+      "side": "app",
+      "cells": [
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ]
+      ]
+    },
+    {
+      "block": 10,
+      "side": "base",
+      "cells": [
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ]
+      ]
+    },
+    {
+      "block": 11,
+      "side": "base",
+      "cells": [
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ]
+      ]
+    },
+    {
+      "block": 11,
+      "side": "app",
+      "cells": [
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ]
+      ]
+    },
+    {
+      "block": 12,
+      "side": "app",
+      "cells": [
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ]
+      ]
+    },
+    {
+      "block": 12,
+      "side": "base",
+      "cells": [
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ]
+      ]
+    },
+    {
+      "block": 13,
+      "side": "base",
+      "cells": [
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ]
+      ]
+    },
+    {
+      "block": 13,
+      "side": "app",
+      "cells": [
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ]
+      ]
+    },
+    {
+      "block": 14,
+      "side": "app",
+      "cells": [
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ]
+      ]
+    },
+    {
+      "block": 14,
+      "side": "base",
+      "cells": [
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ]
+      ]
+    },
+    {
+      "block": 15,
+      "side": "base",
+      "cells": [
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 15,
+      "side": "app",
+      "cells": [
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 16,
+      "side": "app",
+      "cells": [
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 16,
+      "side": "base",
+      "cells": [
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 17,
+      "side": "base",
+      "cells": [
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 17,
+      "side": "app",
+      "cells": [
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 18,
+      "side": "app",
+      "cells": [
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 18,
+      "side": "base",
+      "cells": [
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 19,
+      "side": "base",
+      "cells": [
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 19,
+      "side": "app",
+      "cells": [
+        [
+          "A",
+          20
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ]
+      ]
+    },
+    {
+      "block": 20,
+      "side": "app",
+      "cells": [
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ]
+      ]
+    },
+    {
+      "block": 20,
+      "side": "base",
+      "cells": [
+        [
+          "B",
+          1
+        ],
+        [
+          "B",
+          5
+        ],
+        [
+          "B",
+          20
+        ],
+        [
+          "B",
+          28
+        ],
+        [
+          "C",
+          5
+        ],
+        [
+          "C",
+          20
+        ],
+        [
+          "C",
+          28
+        ],
+        [
+          "C",
+          1
+        ],
+        [
+          "A",
+          28
+        ],
+        [
+          "A",
+          1
+        ],
+        [
+          "A",
+          5
+        ],
+        [
+          "A",
+          20
+        ]
+      ]
+    }
+  ],
+  "processes": {
+    "primary-1-base.jsonl": {
+      "sha256": "2203a181742907e03fae4d0dc6c3dc7508040bf6eafecba87a0f93f1aacb197f",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 1 ../a2-runs/primary-1-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 35842011,
+        "user_usec": 25487589,
+        "system_usec": 10354421,
+        "nice_usec": 0,
+        "nr_periods": 11638,
+        "nr_throttled": 1,
+        "throttled_usec": 27785,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 68555365,
+        "user_usec": 57578021,
+        "system_usec": 10977344,
+        "nice_usec": 0,
+        "nr_periods": 12052,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-1-app.jsonl": {
+      "sha256": "5c287f0cac4c734c7f6506f165dc1834447f3b7b7067e2cfa8455d3e178e33d0",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 1 ../a2-runs/primary-1-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 69993911,
+        "user_usec": 58764495,
+        "system_usec": 11229416,
+        "nice_usec": 0,
+        "nr_periods": 12066,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 102510348,
+        "user_usec": 90638347,
+        "system_usec": 11872000,
+        "nice_usec": 0,
+        "nr_periods": 12481,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-2-app.jsonl": {
+      "sha256": "f0b5d57f40cb5cbc93e9f619597f3fdf78652b943aa650c636b7410f5bacbb90",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 2 ../a2-runs/primary-2-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 103711285,
+        "user_usec": 91739251,
+        "system_usec": 11972034,
+        "nice_usec": 0,
+        "nr_periods": 12493,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 136275109,
+        "user_usec": 123605749,
+        "system_usec": 12669360,
+        "nice_usec": 0,
+        "nr_periods": 12904,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-2-base.jsonl": {
+      "sha256": "f8c1b8ba9e3eac33f2c7b791aae06fd57ab7155870c56e94d4438c314f802742",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 2 ../a2-runs/primary-2-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 137471201,
+        "user_usec": 124694094,
+        "system_usec": 12777106,
+        "nice_usec": 0,
+        "nr_periods": 12916,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 169767392,
+        "user_usec": 156226760,
+        "system_usec": 13540631,
+        "nice_usec": 0,
+        "nr_periods": 13328,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-3-base.jsonl": {
+      "sha256": "031b06fb0ec8e2326138d2bb9e6b743413cb7b6c91955151ac864599ae004c5b",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 3 ../a2-runs/primary-3-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 170976246,
+        "user_usec": 157339589,
+        "system_usec": 13636657,
+        "nice_usec": 0,
+        "nr_periods": 13340,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 203192227,
+        "user_usec": 188757638,
+        "system_usec": 14434589,
+        "nice_usec": 0,
+        "nr_periods": 13752,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-3-app.jsonl": {
+      "sha256": "e5f9c77a7c2a21607acb095ad9fbbd5018d16d98c7a0621c308c9e725830700d",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 3 ../a2-runs/primary-3-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 204486819,
+        "user_usec": 189967170,
+        "system_usec": 14519648,
+        "nice_usec": 0,
+        "nr_periods": 13764,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 236146931,
+        "user_usec": 221027345,
+        "system_usec": 15119585,
+        "nice_usec": 0,
+        "nr_periods": 14169,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-4-app.jsonl": {
+      "sha256": "55b8998636897e94c50d04fc1dadee9817a0ce5abfc9d559b281cac1aeff1afb",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 4 ../a2-runs/primary-4-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 237475704,
+        "user_usec": 222186693,
+        "system_usec": 15289010,
+        "nice_usec": 0,
+        "nr_periods": 14182,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 268285296,
+        "user_usec": 252497012,
+        "system_usec": 15788284,
+        "nice_usec": 0,
+        "nr_periods": 14578,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-4-base.jsonl": {
+      "sha256": "410c1ee7b1a0dbb6690760a95dae1d4e16c1e1c54b79f8de608249896074c7dd",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 4 ../a2-runs/primary-4-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 269563974,
+        "user_usec": 253653669,
+        "system_usec": 15910304,
+        "nice_usec": 0,
+        "nr_periods": 14591,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 301661908,
+        "user_usec": 285060476,
+        "system_usec": 16601431,
+        "nice_usec": 0,
+        "nr_periods": 15002,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-5-base.jsonl": {
+      "sha256": "41af91a8b68d9eb315d9c79f588cd61a98a52426363bae5fdd12784f21689747",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 5 ../a2-runs/primary-5-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 302918726,
+        "user_usec": 286247659,
+        "system_usec": 16671067,
+        "nice_usec": 0,
+        "nr_periods": 15015,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 333757884,
+        "user_usec": 316372280,
+        "system_usec": 17385604,
+        "nice_usec": 0,
+        "nr_periods": 15413,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-5-app.jsonl": {
+      "sha256": "abba54104bdb75c3f20beb0a85845fd59bb6c55e5845879b7a84b07a2f6ef7d3",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 5 ../a2-runs/primary-5-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 335039330,
+        "user_usec": 317546397,
+        "system_usec": 17492933,
+        "nice_usec": 0,
+        "nr_periods": 15425,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 366078061,
+        "user_usec": 348095784,
+        "system_usec": 17982276,
+        "nice_usec": 0,
+        "nr_periods": 15826,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-6-app.jsonl": {
+      "sha256": "739af11bbf7ad8fd8d30f345d4505b669cf78b1f3394aae45c53cc0281629008",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 6 ../a2-runs/primary-6-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 367371009,
+        "user_usec": 349302408,
+        "system_usec": 18068600,
+        "nice_usec": 0,
+        "nr_periods": 15839,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 398334303,
+        "user_usec": 379765434,
+        "system_usec": 18568869,
+        "nice_usec": 0,
+        "nr_periods": 16238,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-6-base.jsonl": {
+      "sha256": "0a4d80339a0a4a6390b838221dbeb03278a886e6e1fa13350ce76035b2fde958",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 6 ../a2-runs/primary-6-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 399567619,
+        "user_usec": 380913730,
+        "system_usec": 18653888,
+        "nice_usec": 0,
+        "nr_periods": 16251,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 431756992,
+        "user_usec": 412375837,
+        "system_usec": 19381154,
+        "nice_usec": 0,
+        "nr_periods": 16663,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-7-base.jsonl": {
+      "sha256": "ccc6f72373f156146a9ead0a73f5ecc4145ecd83cc266be4e4c4384cb56d409a",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 7 ../a2-runs/primary-7-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 433090225,
+        "user_usec": 413617728,
+        "system_usec": 19472496,
+        "nice_usec": 0,
+        "nr_periods": 16676,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 465093737,
+        "user_usec": 444908678,
+        "system_usec": 20185059,
+        "nice_usec": 0,
+        "nr_periods": 17086,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-7-app.jsonl": {
+      "sha256": "37b337c1a53f27a72cb3564522709da48c700abcff47d639cdca4788a4206bfc",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 7 ../a2-runs/primary-7-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 466306070,
+        "user_usec": 445998976,
+        "system_usec": 20307094,
+        "nice_usec": 0,
+        "nr_periods": 17098,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 497257373,
+        "user_usec": 476483362,
+        "system_usec": 20774011,
+        "nice_usec": 0,
+        "nr_periods": 17498,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-8-app.jsonl": {
+      "sha256": "ed05d6405f6b96ba1d3da23b35d98eae6c1095c497976a955c2a962a8b2d6615",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 8 ../a2-runs/primary-8-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 498510218,
+        "user_usec": 477638831,
+        "system_usec": 20871386,
+        "nice_usec": 0,
+        "nr_periods": 17510,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 528804260,
+        "user_usec": 507499322,
+        "system_usec": 21304938,
+        "nice_usec": 0,
+        "nr_periods": 17903,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-8-base.jsonl": {
+      "sha256": "67757e05d0a3dc3f12a3b742e76cdd62d6769880359f8783ddaa64f697f500d3",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 8 ../a2-runs/primary-8-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 530048631,
+        "user_usec": 508658077,
+        "system_usec": 21390554,
+        "nice_usec": 0,
+        "nr_periods": 17915,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 561868797,
+        "user_usec": 539841345,
+        "system_usec": 22027452,
+        "nice_usec": 0,
+        "nr_periods": 18324,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-9-base.jsonl": {
+      "sha256": "c792510fb78426d7e4ed0203aec4b7ef2368fff3ef7abc9b36fb4749516224f2",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 9 ../a2-runs/primary-9-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 563105035,
+        "user_usec": 540959124,
+        "system_usec": 22145910,
+        "nice_usec": 0,
+        "nr_periods": 18336,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 596212569,
+        "user_usec": 573235750,
+        "system_usec": 22976818,
+        "nice_usec": 0,
+        "nr_periods": 18756,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-9-app.jsonl": {
+      "sha256": "6121bc78a5adc657dce24b528642734029e91b2413d295d85aa1f6f172028711",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 9 ../a2-runs/primary-9-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 597446521,
+        "user_usec": 574384513,
+        "system_usec": 23062007,
+        "nice_usec": 0,
+        "nr_periods": 18768,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 629586372,
+        "user_usec": 606048919,
+        "system_usec": 23537452,
+        "nice_usec": 0,
+        "nr_periods": 19180,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-10-app.jsonl": {
+      "sha256": "801cb449b08301abca5601ab54883857d4d0eafe80573da3700109da2bc74aab",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 10 ../a2-runs/primary-10-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 631027243,
+        "user_usec": 607363004,
+        "system_usec": 23664238,
+        "nice_usec": 0,
+        "nr_periods": 19194,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 662019905,
+        "user_usec": 638046561,
+        "system_usec": 23973344,
+        "nice_usec": 0,
+        "nr_periods": 19594,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-10-base.jsonl": {
+      "sha256": "0ddb59a33348cc8afcaf3abe8086efb63072f66e5405268dcb79a75876f88c12",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 10 ../a2-runs/primary-10-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 663223378,
+        "user_usec": 639149318,
+        "system_usec": 24074059,
+        "nice_usec": 0,
+        "nr_periods": 19606,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 695790743,
+        "user_usec": 671000204,
+        "system_usec": 24790539,
+        "nice_usec": 0,
+        "nr_periods": 20022,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-11-base.jsonl": {
+      "sha256": "24d9e6f4309d3706497d2df14f675e9b6e7bf75f99d80cc9c85a812485098c8a",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 11 ../a2-runs/primary-11-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 697040864,
+        "user_usec": 672122952,
+        "system_usec": 24917911,
+        "nice_usec": 0,
+        "nr_periods": 20034,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 729412762,
+        "user_usec": 703838555,
+        "system_usec": 25574207,
+        "nice_usec": 0,
+        "nr_periods": 20448,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-11-app.jsonl": {
+      "sha256": "eb8856d3de3722cdf8adfb758d9fb92defacb167cc80883131d5adbe633a21c3",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 11 ../a2-runs/primary-11-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 730609773,
+        "user_usec": 704953655,
+        "system_usec": 25656118,
+        "nice_usec": 0,
+        "nr_periods": 20460,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 762616714,
+        "user_usec": 736524227,
+        "system_usec": 26092486,
+        "nice_usec": 0,
+        "nr_periods": 20871,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-12-app.jsonl": {
+      "sha256": "c808b08e5e6f5e4f7892e14cc322d0c1c6409db088c447792f42cfc465b00501",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 12 ../a2-runs/primary-12-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 763824821,
+        "user_usec": 737654455,
+        "system_usec": 26170365,
+        "nice_usec": 0,
+        "nr_periods": 20883,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 793842336,
+        "user_usec": 767229434,
+        "system_usec": 26612901,
+        "nice_usec": 0,
+        "nr_periods": 21273,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-12-base.jsonl": {
+      "sha256": "0d7399a138ce86f0afc86c93400ed4bb2dea7321092c1e9f5413d05f86912723",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 12 ../a2-runs/primary-12-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 795086834,
+        "user_usec": 768380041,
+        "system_usec": 26706793,
+        "nice_usec": 0,
+        "nr_periods": 21286,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 826842019,
+        "user_usec": 799369891,
+        "system_usec": 27472128,
+        "nice_usec": 0,
+        "nr_periods": 21693,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-13-base.jsonl": {
+      "sha256": "1ddeee28f02f6dbbc8df9eeae95f10d21aa7b2f7b9e5814ee8b204a3c857c1ce",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 13 ../a2-runs/primary-13-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 828121002,
+        "user_usec": 800562969,
+        "system_usec": 27558032,
+        "nice_usec": 0,
+        "nr_periods": 21706,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 860091608,
+        "user_usec": 831925161,
+        "system_usec": 28166446,
+        "nice_usec": 0,
+        "nr_periods": 22116,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-13-app.jsonl": {
+      "sha256": "db900ca3b4a5f1161db2714dc91a78fca41769b97d9c9e0d90cd6c854ebbdeef",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 13 ../a2-runs/primary-13-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 861348376,
+        "user_usec": 833104711,
+        "system_usec": 28243664,
+        "nice_usec": 0,
+        "nr_periods": 22128,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 891726786,
+        "user_usec": 863182193,
+        "system_usec": 28544592,
+        "nice_usec": 0,
+        "nr_periods": 22523,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-14-app.jsonl": {
+      "sha256": "3cc789c9de07a99280a9de81a631d9229920e793579156055c0c57a52b5ad5f0",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 14 ../a2-runs/primary-14-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 892930831,
+        "user_usec": 864272105,
+        "system_usec": 28658725,
+        "nice_usec": 0,
+        "nr_periods": 22535,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 924114794,
+        "user_usec": 895036973,
+        "system_usec": 29077820,
+        "nice_usec": 0,
+        "nr_periods": 22937,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-14-base.jsonl": {
+      "sha256": "2f81c50e0523fe1ed0218d40f5cfba480c921932d0d864d80045c7c085844309",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 14 ../a2-runs/primary-14-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 925549874,
+        "user_usec": 896361022,
+        "system_usec": 29188851,
+        "nice_usec": 0,
+        "nr_periods": 22951,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 957429993,
+        "user_usec": 927584695,
+        "system_usec": 29845297,
+        "nice_usec": 0,
+        "nr_periods": 23360,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-15-base.jsonl": {
+      "sha256": "693c2466b12ce8b8943407e150adb71f93e15552319f3b8f43559bbb1f4b01e7",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 15 ../a2-runs/primary-15-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 958638505,
+        "user_usec": 928711893,
+        "system_usec": 29926611,
+        "nice_usec": 0,
+        "nr_periods": 23372,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 990211389,
+        "user_usec": 959505556,
+        "system_usec": 30705832,
+        "nice_usec": 0,
+        "nr_periods": 23777,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-15-app.jsonl": {
+      "sha256": "560c87eb22553908880776f4d3308e8b9bd28a524c18f416b12d479a5321f1d4",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 15 ../a2-runs/primary-15-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 991482147,
+        "user_usec": 960678307,
+        "system_usec": 30803839,
+        "nice_usec": 0,
+        "nr_periods": 23790,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1022476914,
+        "user_usec": 991304873,
+        "system_usec": 31172040,
+        "nice_usec": 0,
+        "nr_periods": 24190,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-16-app.jsonl": {
+      "sha256": "07016efb71e77a6b2b13c3a057a2e679806b3089152cc4dd63c3ef82b33c0f4c",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 16 ../a2-runs/primary-16-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1023706055,
+        "user_usec": 992456850,
+        "system_usec": 31249204,
+        "nice_usec": 0,
+        "nr_periods": 24203,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1055543299,
+        "user_usec": 1023828730,
+        "system_usec": 31714568,
+        "nice_usec": 0,
+        "nr_periods": 24611,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-16-base.jsonl": {
+      "sha256": "69d1a0e385d91dd0d00d26c0828b48ac5addc29b866b8fb35671d9357f847645",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 16 ../a2-runs/primary-16-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1056831079,
+        "user_usec": 1025005383,
+        "system_usec": 31825695,
+        "nice_usec": 0,
+        "nr_periods": 24624,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1089060483,
+        "user_usec": 1056433526,
+        "system_usec": 32626956,
+        "nice_usec": 0,
+        "nr_periods": 25036,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-17-base.jsonl": {
+      "sha256": "95ff34dc33ef4a7a62cdbcac980301760b5bbbc0e80e21cda1903379b1b5f7f9",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 17 ../a2-runs/primary-17-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1090439899,
+        "user_usec": 1057684955,
+        "system_usec": 32754944,
+        "nice_usec": 0,
+        "nr_periods": 25049,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1122319084,
+        "user_usec": 1088990088,
+        "system_usec": 33328995,
+        "nice_usec": 0,
+        "nr_periods": 25458,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-17-app.jsonl": {
+      "sha256": "6a5065bbd089c2f99112fc8d5d1399742b52f2bfbf13fbae6d5bd80f6aec6d77",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 17 ../a2-runs/primary-17-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1123587930,
+        "user_usec": 1090165501,
+        "system_usec": 33422428,
+        "nice_usec": 0,
+        "nr_periods": 25471,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1155223078,
+        "user_usec": 1121379710,
+        "system_usec": 33843367,
+        "nice_usec": 0,
+        "nr_periods": 25878,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-18-app.jsonl": {
+      "sha256": "6a3871d71091e820579b4a20c33ac4c081c16b475356be48deea44fc75cd9226",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 18 ../a2-runs/primary-18-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1156487849,
+        "user_usec": 1122549244,
+        "system_usec": 33938604,
+        "nice_usec": 0,
+        "nr_periods": 25890,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1187847482,
+        "user_usec": 1153506245,
+        "system_usec": 34341237,
+        "nice_usec": 0,
+        "nr_periods": 26294,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-18-base.jsonl": {
+      "sha256": "d140c7f9fa43b2bde0c98025aacb33e53bbc91b20649f3714426820e6becfa55",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 18 ../a2-runs/primary-18-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1189115550,
+        "user_usec": 1154680613,
+        "system_usec": 34434936,
+        "nice_usec": 0,
+        "nr_periods": 26307,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1223167718,
+        "user_usec": 1188020574,
+        "system_usec": 35147144,
+        "nice_usec": 0,
+        "nr_periods": 26738,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-19-base.jsonl": {
+      "sha256": "128ca81c15785b72b3229215ddbd8b4c3f9bf2ee03af953084adbfeedca5e87f",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 19 ../a2-runs/primary-19-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1224456901,
+        "user_usec": 1189197287,
+        "system_usec": 35259613,
+        "nice_usec": 0,
+        "nr_periods": 26751,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1257479386,
+        "user_usec": 1221450729,
+        "system_usec": 36028656,
+        "nice_usec": 0,
+        "nr_periods": 27171,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-19-app.jsonl": {
+      "sha256": "a35880046f52516c5a8171efff94930f9737caea78b67ee3ddaccdea9c7b1fa8",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 19 ../a2-runs/primary-19-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1258780973,
+        "user_usec": 1222647731,
+        "system_usec": 36133241,
+        "nice_usec": 0,
+        "nr_periods": 27184,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1290448248,
+        "user_usec": 1253777992,
+        "system_usec": 36670256,
+        "nice_usec": 0,
+        "nr_periods": 27589,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-20-app.jsonl": {
+      "sha256": "5cdd4c642806b61bfc2b417114b956c5c4598533cf730e0e35eb5805d0e21c10",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary app 20 ../a2-runs/primary-20-app.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1291745702,
+        "user_usec": 1254972142,
+        "system_usec": 36773559,
+        "nice_usec": 0,
+        "nr_periods": 27602,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1323125189,
+        "user_usec": 1285838086,
+        "system_usec": 37287102,
+        "nice_usec": 0,
+        "nr_periods": 28006,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    "primary-20-base.jsonl": {
+      "sha256": "0c3a217d1661633c2b231ffadfb06296104782aed9ceb711b291382fd2ba63c1",
+      "command": "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary base 20 ../a2-runs/primary-20-base.jsonl",
+      "cgroup_before": {
+        "usage_usec": 1324445284,
+        "user_usec": 1287028397,
+        "system_usec": 37416887,
+        "nice_usec": 0,
+        "nr_periods": 28019,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      },
+      "cgroup_after": {
+        "usage_usec": 1356586740,
+        "user_usec": 1318501010,
+        "system_usec": 38085730,
+        "nice_usec": 0,
+        "nr_periods": 28431,
+        "nr_throttled": 2,
+        "throttled_usec": 61613,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    }
+  },
+  "locked_sources": {
+    "run_openai_phase_a_offline.py": "cb6278818d83a4521efae87b2d70fdb53fdf2fc80fbfb5d7df4d446262650850",
+    "benchmark_openai_phase_a.py": "b70e9fffdd9131a839c27c5cc8279916a08cae048ba18b1bd008debdac647176",
+    "benchmark_openai_phase_a1.py": "bcfe1e38a84a987a0909cc213cb06848b7db1abf4d24de81a952ab7b449a52dc",
+    "benchmark_portfolio_watchlist.py": "22bf47628fdbf34c2213e53f202ab56e4f6f1c357784272a267829298e5e7cef",
+    "benchmark_openai_phase_a2.py": "34c345b45601674f8bdf0195b5ca381c170894eac756aed808c51b8707755c1d",
+    "analyze_openai_phase_a2.py": "edf35d50837aff24e776adec660d450970aa07693cbce7172db39dc6547db874"
+  },
+  "command_working_directory": "/workspace/work/phase-a",
+  "ordered_workflow": [
+    "Verify prior head, audit proposal, worktrees and A.1 artifact and source hashes. Inspect fixture semantics offline; run development and final driver check modes for both revisions (blocks 1 and 2 respectively).",
+    "Commit protocol at 8d2522022e8009fdbea19763d4ec7a77a60aa803 before any primary measurement.",
+    "bash ../a2-runs/campaign.sh; each of 40 protected child commands is recorded above.",
+    "After the complete primary campaign: offline analyze.py; two symmetric diagnostic blocks for all failed cells; regression.sh. Independently check paired statistics and run postcollection integrity/warning/diagnostic summaries."
+  ],
+  "output_units": "Raw durations are integer ns; distributions, differences and diagnostic stage durations are ms. Ratios and counts are dimensionless.",
+  "clean_source_bindings": "Every primary process checked a clean target diff and source/import paths. The integrity verifier also matched every loaded MoneyBot module recorded by the driver against its pinned Git blob. The fixture description inherited from A.1 describes scenario construction; A, B and C have distinct per-request cache behavior as locked.",
+  "reproduction_scripts": {
+    "campaign.sh": {
+      "sha256": "113ec2403b6bec4207513d6dacca325228753b73576baafa16978a5c77f20e6e",
+      "text": "set -eu\nfor block in {1..20}; do\n  if (( block % 2 )); then sides=\"base app\"; else sides=\"app base\"; fi\n  for side in $sides; do\n    file=\"../a2-runs/primary-$block-$side\"\n    taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary \"$side\" \"$block\" \"$file.jsonl\" > \"$file.log\" 2>&1\n  done\ndone\n"
+    },
+    "analyze.py": {
+      "sha256": "b567f4e95b8aa99288aab9e6acbe54cd399e3f86a9a4da2d5dbe0b2c64185fea",
+      "text": "from pathlib import Path\nfrom collections import Counter,defaultdict\nimport json,sys,hashlib,subprocess,platform\nroot=Path.cwd()\nd=root/\"docs/reports/openai-api-migration-2026/phase-a2\"\nwork=root.parent/\"a2-runs\"\nsys.path.insert(0,str(root/\"scripts\"))\nfrom analyze_openai_phase_a2 import distribution, paired_bounds\nfrom benchmark_openai_phase_a2 import schedule, REVISIONS\n\ndef load(p): return json.loads(p.read_bytes())\ndef sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()\ndef out(name, value, compact=False):\n    dest=d/f\"phase_a2_{name}.json\"\n    dest.write_text(json.dumps(value,indent=None if compact else 2,separators=(\",\",\":\") if compact else None,allow_nan=False)+\"\\n\")\ndef stats(rows): return {k:distribution([r[k] for r in rows]) for k in (\"snapshot_ns\",\"first_commentary_ns\",\"last_commentary_ns\")}\ndef cpumap(v): return dict((k,int(n)) for k,n in (line.split() for line in v.splitlines()))\ndef project(rows,fields): return [[row[k] for k in fields] for row in rows]\nfields=['condition','lots','block','revision','index','snapshot_ns','first_commentary_ns','last_commentary_ns','attempts_at_snapshot','attempts','commentary','log_records','independent_lots','cache_hits','cache_misses','provider_fills']\nsetupfields=['condition','lots','block','revision','scenario','setup_ns']\nprotocol='8d2522022e8009fdbea19763d4ec7a77a60aa803'\nhistorical='c5b41ec21bbb9f9c54e2921f1b180400f55b1d2c'\npins=dict(protocol_commit=protocol,protocol_sha256=sha(d/\"phase_a2_locked_benchmark_protocol.md\"),application=REVISIONS,prior_head=historical,proposal_sha256='0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901')\nrows=[];primes=[];setups=[];table_states={};completed=[];metas={};sources={};command_list=[]\nruns=defaultdict(list)\nfor block in range(1,21):\n    for side in ((\"base\",\"app\") if block%2 else (\"app\",\"base\")):\n        p=work/f\"primary-{block}-{side}.jsonl\"\n        data=[json.loads(l) for l in p.open()]\n        assert data[0][\"kind\"]==\"start\" and data[-1][\"kind\"]==\"finish\"\n        meta=data[0][\"meta\"]\n        assert meta['commit']==REVISIONS[side] and meta['affinity']==[0] and meta['gc_enabled']\n        if side in metas: assert metas[side]==meta\n        else: metas[side]=meta\n        command=f'taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py primary {side} {block} ../a2-runs/{p.name}'\n        command_list.append(command)\n        cpu0, cpu1=[cpumap(r['cpu_stat']) for r in [data[0],data[-1]]]\n        sources[p.name]=dict(sha256=sha(p),command=command,cgroup_before=cpu0,cgroup_after=cpu1)\n        done=[]\n        for cond,size in schedule(block):\n            records=[v for v in data if v.get('condition')==cond and v.get('lots')==size]\n            assert all(v['block']==block and v['revision']==side for v in records)\n            measured=[r for r in records if r['kind']=='sample']\n            primed=[r for r in records if r['kind']=='prime']\n            constructed=[r for r in records if r['kind']=='setup']\n            checks=[r for r in records if r['kind']=='scenario_verified']\n            assert [r['index'] for r in measured]==list(range(1,51))\n            assert len(primed)==int(cond=='C') and all(r['index']==0 for r in primed)\n            assert len(constructed)==len(checks)==(50 if cond=='A' else 1)\n            assert records[-1]['kind']=='cell_complete'\n            for row in checks:\n                counts=row['table_counts']\n                assert counts==table_states.setdefault(size,counts)\n            for row in measured+primed:\n                assert 0<row['snapshot_ns']<=row['first_commentary_ns']<=row['last_commentary_ns'] and row['attempts_at_snapshot']==0\n                assert row['attempts']==row['commentary']==row['independent_lots']==size\n            rows+=measured;primes+=primed;setups+=constructed\n            runs[(cond,size,side)].append(measured)\n            done.append((cond,size))\n        assert done==[(r['condition'],r['lots']) for r in data if r['kind']=='cell_complete']\n        completed.append(dict(block=block,side=side,cells=done))\nassert len(rows)==24000 and len(primes)==160 and len(setups)==8320\nout('raw_measurements',dict(**pins,units='integer nanoseconds; each row is a measured request in execution order',columns=fields,rows=project(rows,fields),sources={k:v['sha256'] for k,v in sources.items()}),True)\nout('startup_and_cache_evidence',dict(**pins,setup_columns=setupfields,scenario_setups=project(setups,setupfields),setup_count=len(setups),prime_columns=fields,cold_primes=project(primes,fields),prime_count=len(primes),prime_attempts=sum(x['attempts'] for x in primes),prime_commentary=sum(x['commentary'] for x in primes),cold_start='A: every measured request is the first. B: index 1 is the first; remaining requests also have cold market caches. C: prime index 0, subsequent 50 warm.',database_scenarios_verified=len(setups),final_table_counts_by_lots=table_states,drift='Every stream asserted holdings and stable provenance. Each scenario verified the entire SQLite table row-count vector and both users\u2019 seeded lots. No retained or duplicate candidate enriched research events.',per_request_cache_evidence='Raw measured and priming rows include cache hits, misses and quote/history/sector synthetic provider fills; each was checked against the locked expected counts.'),True)\nboot=[];cells=[];bad=[]\nfor cond in 'ABC':\n    for size in (1,5,20,28):\n        blocks={side:runs[cond,size,side] for side in REVISIONS}\n        pooled={side:sum(v,[]) for side,v in blocks.items()}\n        m={side:[[r['snapshot_ns'] for r in block] for block in v] for side,v in blocks.items()}\n        bound,ratios=paired_bounds(m['base'],m['app'])\n        s={side:stats(rs) for side,rs in pooled.items()}\n        p0,p1=(s[side]['snapshot_ns']['p95'] for side in REVISIONS)\n        # Compare exact pooled integer p95 to the threshold independently of units.\n        n0,n1=(sorted(sum(m[side],[]))[949] for side in REVISIONS)\n        ratio=n1/n0\n        passed=n1*10<=n0*11 and bound<=1.10\n        if not passed: bad.append(f'{cond}{size}')\n        paired=[]\n        for j in range(20):\n            vals={k:stats(v[j]) for k,v in blocks.items()}\n            base,app=(vals[side]['snapshot_ns']['p95'] for side in REVISIONS)\n            paired.append(dict(block=j+1,statistics_ms=vals,ratio=app/base,delta_ms=app-base,requests_each=50,attempts_and_successes_each=50*size))\n        cells.append(dict(condition=cond,lots=size,distributions_ms=s,measured_per_revision=1000,successful_commentary_per_revision=1000*size,attempts_per_revision=1000*size,attempts_at_snapshot=0,cold_primes_per_revision=20 if cond==\"C\" else 0,delta_p95_ms=(n1-n0)/1e6,p95_ratio=ratio,individual_upper_95=bound,status='PASS' if passed else 'FAIL',paired_blocks=paired))\n        boot.append(dict(condition=cond,lots=size,seed=673,pooled_observed_ratio=ratio,individual_upper_95=bound,replicate_ratios=ratios))\nout('bootstrap_results',dict(**pins,rank='zero based int((n-1)*p+0.5); index 949 for 1000, 9499 for 10000',implementation='scripts/analyze_openai_phase_a2.py; CPython Random(673), reset per cell; paired complete matched blocks, numpy int64 partition; individual one-sided bounds',replicates_per_cell=10000,cells=boot),True)\nstatus='FAIL' if bad else 'PASS'\nout('acceptance_results',dict(**pins,gate=status,threshold=1.1,failed_cells=bad,passed_cells=12-len(bad),total_cells=12,primary_requests=len(rows),prime_requests=len(primes),scenario_constructions=len(setups),commentary_completed=sum(r['commentary'] for r in rows),provider_attempts=sum(r['attempts'] for r in rows),actual_paid_requests=0,technical_failures=[],incomplete_runs=[],deviations=[],functional_assertions='Passed on every measured/priming request and scenario.',cells=cells))\n(work/'failed-cells.txt').write_text(\" \".join(bad)+\"\\n\")\nenv=dict(**pins,python=platform.python_version(),kernel=platform.release(),machine=platform.machine(),cpu=next(l.split(':')[1].strip() for l in Path('/proc/cpuinfo').read_text().splitlines() if l.startswith('model name')),cpuset=Path('/sys/fs/cgroup/cpuset.cpus.effective').read_text().strip(),memory_limit=Path('/sys/fs/cgroup/memory.max').read_text().strip(),dependencies=(work/'dependencies.txt').read_text().splitlines(),pip_freeze_sha256=sha(work/'dependencies.txt'),started_utc=(work/'primary-start.txt').read_text().strip(),finished_utc=(work/'primary-end.txt').read_text().strip(),launcher='Inherited seccomp denies non-Unix sockets and io_uring; each process checked Python and libc v4/v6 and libcurl denial before launch. Test-only reset environment, ephemeral SQLite, synthetic external providers; guarded scoring stays closed.',metadata_by_revision=metas,completed_process_order=completed,processes=sources,locked_sources={s:sha(root/'scripts'/s) for s in ['run_openai_phase_a_offline.py','benchmark_openai_phase_a.py','benchmark_openai_phase_a1.py','benchmark_portfolio_watchlist.py','benchmark_openai_phase_a2.py','analyze_openai_phase_a2.py']})\nassert env['pip_freeze_sha256']=='724b43801cafb3cfbfca82a4fa1d77860f44d71ca56596ba2480b74eeee6f4dd'\nout('environment_manifest',env)\nprint('gate:',status,'failures:',bad,flush=True)\n"
+    },
+    "after-campaign.sh": {
+      "sha256": "d57a52535309014450e2df8cad7a8065fa16ea623ffc4ac0173b9b52b805ea94",
+      "text": "set -eu\nwhile [ ! -s ../a2-runs/primary-end.txt ]; do\n  sleep 20\ndone\ntaskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py ../a2-runs/analyze.py\nif [ -n \"$(cat ../a2-runs/failed-cells.txt)\" ]; then\n  for block in 1 2; do\n    if ((block == 1)); then sides=\"base app\"; else sides=\"app base\"; fi\n    for side in $sides; do\n      dest=\"../a2-runs/diagnostic-$block-$side\"\n      taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py diagnostic \"$side\" \"$block\" \"$dest.jsonl\" --cells $(cat ../a2-runs/failed-cells.txt) > \"$dest.log\" 2>&1\n    done\n  done\nfi\nbash ../a2-runs/regression.sh\n"
+    },
+    "regression.sh": {
+      "sha256": "4487bd6f90807cccf364e1e1177207326235664d6104ebc1d7b4f8f79517ae67",
+      "text": "set -eu\nsource_dir=$PWD\narea=/workspace/work/a2-runs/regression\nmkdir -p \"$area/Moneybot\"\ngit archive ad044a5f9367d05084f7e5cfc8e8f50fe746259a | tar -x -C \"$area/Moneybot\"\ncp ../a2-runs/phase_a2_warnings.py \"$area/Moneybot/\"\ncd \"$area/Moneybot\"\n/workspace/work/phase-venv/bin/python scripts/run_openai_phase_a_offline.py -m pytest -p phase_a2_warnings -q --tb=short $(cat /workspace/work/focus.list) --junitxml=/workspace/work/a2-runs/regression.xml > /workspace/work/a2-runs/regression.log 2>&1\n"
+    },
+    "phase_a2_warnings.py": {
+      "sha256": "194449a3c5dd3e81cc4730f24c29954dd2661e2819e96c74ec38f8acffb20faf",
+      "text": "\"\"\"Count pytest-reported warnings without altering filters or captured behavior.\"\"\"\nfrom collections import Counter\nimport json\nfrom pathlib import Path\nimport re\n\ncounts = Counter()\n\ndef pytest_warning_recorded(warning_message, when, nodeid, location):\n    item = warning_message\n    site = Path(item.filename).as_posix()\n    site = re.split(r\"/(?:site-packages|Moneybot)/\", site)[-1]\n    counts[(item.category.__name__, site, item.lineno, str(item.message))] += 1\n\ndef pytest_terminal_summary(terminalreporter):\n    Path(\"/workspace/work/a2-runs/warnings.json\").write_text(json.dumps([\n        dict(category=c, source=s, line=l, message=m, count=n)\n        for (c, s, l, m), n in sorted(counts.items())\n    ], indent=2))\n"
+    },
+    "validate_stats.py": {
+      "sha256": "615d5796a2aa0aac9e6fe27bf0d0c90b569de272b5b75165ba5dc3f352dcfa73",
+      "text": "import sys,json,random\nfrom pathlib import Path\nfrom collections import Counter\np=Path.cwd()\nsys.path.insert(0,str(p/'scripts'))\nimport benchmark_openai_phase_a2 as driver\nimport analyze_openai_phase_a2 as analysis\nassert analysis.rank(1000,.95)==949 and analysis.rank(10000,.95)==9499\nfor c in 'ABC':\n    for i in range(4):\n        counts=Counter([size for condition,size in driver.schedule(b) if condition==c][i] for b in range(1,21))\n        assert set(counts)==set(driver.a1.SIZES) and set(counts.values())=={5}\nlevels=[[10000+300*b+j for j in range(50)] for b in range(20)]\nbound,ratios=analysis.paired_bounds(levels,[[2*x for x in v] for v in levels]); assert bound==2 and set(ratios)=={2.}\nfolder=p/'docs/reports/openai-api-migration-2026/phase-a2'\ndata=json.loads((folder/'phase_a2_raw_measurements.json').read_bytes())\nfrom collections import defaultdict\nby=defaultdict(lambda:defaultdict(list))\nfor r in data['rows']:\n    c,s,b,side,i,v=r[:6]; by[c,s,side][b].append(v)\nbootstrap=json.loads((folder/'phase_a2_bootstrap_results.json').read_bytes())\nfor cell in bootstrap['cells']:\n    c,s=cell['condition'],cell['lots']\n    gen=random.Random(673)\n    for j in range(100):\n        idx=[gen.randrange(20)+1 for k in range(20)]\n        values=[sorted(v for b in idx for v in by[c,s,side][b])[949] for side in ('base','app')]\n        assert values[1]/values[0]==cell['replicate_ratios'][j]\n    assert sorted(cell['replicate_ratios'])[9499]==cell['individual_upper_95']\nprint('PASS: reduced-index boundaries, balanced cohort order, 10000 exact 2x controls, 1200 independent scalar paired bootstrap replicates and 12 upper bounds.')\n"
+    },
+    "integrity.py": {
+      "sha256": "1c92c44b25c9d082de1b99701e42cdb40c449d35a8d95a0066673161cdbc000c",
+      "text": "from pathlib import Path\nimport hashlib, json, subprocess\nroot=Path.cwd()\nreports=root/'docs/reports/openai-api-migration-2026'\nold=\"c5b41ec21bbb9f9c54e2921f1b180400f55b1d2c\"\naudit=\"bf6002b7c1c15441bb42056d32a3c947569bd9d1\"\nphase=\"ee961b84ccb9fbcd8c5820cba71ab4adb40b319e\"\nbaseline=\"a4ea0941f78e57fe27e91e28327a9433eb6ef941\"\nprotocol='8d2522022e8009fdbea19763d4ec7a77a60aa803'\ndef git(*args, cwd=root):return subprocess.check_output(['git',*args],cwd=cwd)\ndef sha(data):return hashlib.sha256(data).hexdigest()\ndef tree(ref, dirname=None):\n    names=git('ls-tree','-r','-z',ref,*(['--',dirname] if dirname else [])).split(b'\\0')\n    result={}\n    entries=[]\n    for v in filter(None,names):\n        meta,path=v.split(b'\\t',1)\n        mode,t,h=meta.split()\n        assert t==b'blob' and mode in (b'100644',b'100755')\n        entries.append((h,path.decode()))\n    batch=subprocess.run(['git','cat-file','--batch'],input=b'\\n'.join(h for h,p in entries)+b'\\n',stdout=subprocess.PIPE,check=True).stdout\n    offset=0\n    for oid,path in entries:\n        end=batch.index(b'\\n',offset)\n        h,t,n=batch[offset:end].split()\n        assert h==oid and t==b'blob'\n        n=int(n); start=end+1\n        result[path]=sha(batch[start:start+n]);offset=start+n+1\n    assert offset==len(batch)\n    return result\nprior=tree(old)\nafter={p:sha((root/p).read_bytes()) for p in prior}\nassert after==prior and len(after)==642\nbase=tree(baseline)\nassert len(base)==616\nprior_evidence=json.loads((reports/'phase-a1/phase_a1_integrity_verification.json').read_bytes())\nfor p,h in base.items():\n    record=prior_evidence['checksums'][p]\n    assert h==record['audited_baseline'] and prior[p]==record['verified_phase_a1']\ndiff=[p for p,h in base.items() if prior[p]!=h]\nassert len(diff)==20\naudit_records=tree(audit,'docs/reports/openai-api-migration-2026')\naudit_root=root.parent/'Moneybot'\nassert all(sha((audit_root/p).read_bytes())==h for p,h in audit_records.items())\nproposal=next(h for p,h in audit_records.items() if p.endswith('implementation_proposal.md'))\nassert proposal=='0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901'\nfor name,ref,count in [('phase-a',phase,11),('phase-a1',old,10)]:\n    docs=tree(ref,'docs/reports/openai-api-migration-2026/'+name)\n    assert len(docs)==count and all(after[p]==h for p,h in docs.items())\nlocked=tree(protocol)\nassert all(sha((root/p).read_bytes())==h for p,h in locked.items())\nenv=json.loads((reports/'phase-a2/phase_a2_environment_manifest.json').read_bytes())\nfor side,meta in env['metadata_by_revision'].items():\n    files=tree(meta['commit'])\n    assert all(files[p]==h for p,h in meta['imported'].items())\nout=dict(historical_phase_a1_head=old,protocol_commit=protocol,application=env['application'],proposal_sha256=proposal,verified_files=len(after),unauthorized_differences=0,baseline_files_reconciled=len(base),original_authorized_phase_a_edits=diff,phase_a2_application_changes=[],phase_a2_protected_changes=[],original_audit_sha256=audit_records,original_audit_files_verified=10,original_phase_a_files_verified=11,original_phase_a1_files_verified=10,import_paths_and_bytes_verified_for_both_revisions=True,historical_tree_before_and_current_worktree_after={p:[h,after[p]] for p,h in prior.items()},table_of_hashes='pairs are SHA-256 before, after; all paths in the previous PR head',scoring_runs=0,retraining_runs=0,production_changes=0)\n(reports/'phase-a2/phase_a2_integrity_verification.json').write_text(json.dumps(out,indent=2)+'\\n')\n"
+    },
+    "diagnostics.py": {
+      "sha256": "7f89a9494c5f291d8997cf59f9980dcb954fa15fb9fa17610cdcdfc72832b144",
+      "text": "from pathlib import Path\nfrom collections import Counter\nimport hashlib,json,statistics,sys\np=Path.cwd();sys.path.insert(0,str(p/'scripts'))\nfrom analyze_openai_phase_a2 import distribution,rank\nd=p/'docs/reports/openai-api-migration-2026/phase-a2'\nw=p.parent/'a2-runs'\ngate=json.loads((d/'phase_a2_acceptance_results.json').read_bytes())\nbad=gate['failed_cells']\nruns=[]; summary=[]; commands=[]\nfor block in (1,2):\n    for side in (('base','app') if block==1 else ('app','base')):\n        path=w/f'diagnostic-{block}-{side}.jsonl'\n        if not bad:\n            assert not path.exists()\n            continue\n        records=[json.loads(l) for l in path.open()]\n        assert records[-1]['kind']=='finish'\n        runs.append(dict(block=block,side=side,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),\n                         cpu_before=records[0]['cpu_stat'],cpu_after=records[-1]['cpu_stat'],\n                         samples=[r for r in records if r['kind'] in ('prime','sample','setup','scenario_verified')]))\n        commands.append(f'taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a2.py diagnostic {side} {block} ../a2-runs/{path.name} --cells '+\" \".join(bad))\nfor case in bad:\n    for side in ('base','app'):\n        selected=[r for run in runs if run['side']==side for r in run['samples'] if r['kind']=='sample' and r['condition']+str(r['lots'])==case]\n        assert len(selected)==20\n        snap=lambda r:r['snapshot_ns']\n        q=sorted(selected,key=snap)[rank(len(selected),.95)]\n        gc_ms=lambda r:sum(g[1] for g in r['gc'])\n        stages={k:{'calls_p50':statistics.median(r['stages'].get(k,[0,0])[0] for r in selected),\n                   'inclusive_ms_p50':statistics.median(r['stages'].get(k,[0,0])[1] for r in selected)}\n                for k in sorted({k for r in selected for k in r['stages']})}\n        summary.append(dict(cell=case,side=side,requests=len(selected),snapshot_ms=distribution([snap(r) for r in selected]),\n                            at_p95=dict(cpu_ms=q['cpu_ns']/1e6,gc_ms=gc_ms(q),voluntary=q['voluntary'],\n                                        involuntary=q['involuntary'],wall_minus_thread_cpu_ms=(snap(q)-q['cpu_ns'])/1e6,\n                                        snapshot_bytes=q['snapshot_reencoded_bytes'],sql_calls=q['stages']['database'][0],\n                                        database_ms=q['stages']['database'][1]),\n                            max_gc_pause_ms=max(gc_ms(r) for r in selected),\n                            samples_containing_full_collection=sum(any(g[0]==2 for g in r['gc']) for r in selected),\n                            median_stage_profile=stages))\n(d/'phase_a2_focused_diagnostics.json').write_text(json.dumps(dict(interpretation='Separate symmetric short diagnostic runs. Overlapping stage timers are inclusive. Callback and CPU observations do not instrument or explain individual primary samples.',commands=commands,summary=summary,runs=runs),separators=(',',':'))+'\\n')\n"
+    },
+    "reg-evidence.py": {
+      "sha256": "37380ec968a72f6b5cdc356a876dd159a7b2a9c10fd3ac2630d782782d49dde7",
+      "text": "import hashlib,json,re,sys,xml.etree.ElementTree as ET\nfrom collections import Counter,defaultdict\nfrom pathlib import Path\nroot=Path.cwd();d=root/'docs/reports/openai-api-migration-2026';e=d/'phase-a2';work=root.parent/'a2-runs'\nhist=json.loads((d/'phase-a1/phase_a1_regression_results.json').read_bytes())\ntree=ET.parse(work/'regression.xml');suite=tree.find('testsuite')\ntotals={k:int(suite.get(k)) for k in ('tests','failures','errors','skipped')}\ncases=defaultdict(list)\nfor case in suite.findall('testcase'):\n    module=case.get('classname').replace('.','/')+'.py'\n    cases[module].append(case.get('name'))\nassert sorted(cases)==sorted(hist['test_ids_by_module'])\nfor module,v in cases.items():\n    assert sorted(v)==sorted(hist['test_ids_by_module'][module]),module\nassert len(cases)==23 and totals['tests']==542\nwarnings=json.loads((work/'warnings.json').read_bytes())\ncounts=Counter()\nfor w in warnings:counts[w['category']]+=w['count']\nlog=(work/'regression.log').read_text()\nassert f\"{sum(counts.values())} warnings in \" in log\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\ncheck=[]\nfor p in sorted(work.glob('*check-*.jsonl')):\n    items=[json.loads(l) for l in p.open()]\n    assert items[-1]['kind']=='finish'\n    check.append(dict(file=p.name,sha256=sha(p),revision=items[0]['revision'],driver='locked' if p.name.startswith('final-') else 'development pre-lock',rows=[r for r in items if r['kind'] in ('sample','prime')]))\nj=dict(totals=totals,passed=totals['tests']-sum(totals[k] for k in ('failures','errors','skipped')),\n       junit_seconds=float(suite.get('time')),pytest_summary=log.strip().splitlines()[-1],\n       modules=23,test_ids_identical_to_phase_a1=True,passed_by_module={m:len(v) for m,v in cases.items()} if not any(totals[k] for k in ('failures','errors','skipped')) else None,\n       differences_in_test_ids=[],junit_sha256=sha(work/'regression.xml'),log_sha256=sha(work/'regression.log'),\n       warning_count=sum(counts.values()),warnings_by_category=counts,warning_sites=warnings,\n       phase_a1_reported_warning_count=hist['warnings'],historical_warning_sites_available=False,\n       warning_assessment='Historical pytest suppressed warning details. Current pinned application, dependencies and module/test IDs can be checked against the prior evidence. The attached locations and messages categorize this run; historical per-site warning identity was not captured.',\n       fixture_validation_runs=check,semantic_preflight='Four separately inspected 28-lot views across two revisions, no acceptance timings; setup/source/cold and warm cache/provenance contracts examined.',\n       independent_untimed_lineage_controls={s:(work/f'lineage-{s}.log').read_text().splitlines()[-1] for s in ('base','app')},\n       statistical_validation=(work/'validate-stats.log').read_text().strip(),\n       command=(work/'regression.sh').read_text(),\n       warning_observer=(work/'phase_a2_warnings.py').read_text(), isolation='Inherited Linux seccomp plus direct denial probes, ephemeral SQLite and no real scoring. Authority, Clearview, provenance, no-inference, native transport and rollback covered by the pinned suite.')\n(e/'phase_a2_regression_results.json').write_text(json.dumps(j,indent=2)+'\\n')\n"
+    },
+    "lineage_check.py": {
+      "sha256": "c8ea5273b3aa0962e1b359c821accc15250e561a166e9e2105e35a3bf60c5356",
+      "text": "\"\"\"Untimed negative controls and independent observation identities across persistent views.\"\"\"\nimport copy\nimport json\nfrom pathlib import Path\nimport sys\nimport tempfile\nfrom unittest.mock import patch\nroot=Path.cwd()\nsys.path.insert(0,str(root/'scripts'))\nimport benchmark_openai_phase_a2 as driver\nside=sys.argv[1]\nrepo=root.parent/f'a1-{side}'\nb,_,meta=driver.a1.setup(repo,root.parent/'a1-app')\nassert meta['commit']==driver.REVISIONS[side]\nwith tempfile.TemporaryDirectory() as tmp,b.scenario(tmp,28,10,'success',0,.001) as scene:\n    views=set()\n    for _ in range(3):\n        calls=[]\n        with patch.object(b.transport,'post',driver.a1.mock_post(b,calls)):\n            with scene.client.get('/api/user-watchlist/stream',buffered=False) as response:\n                events=[json.loads(c) for c in response.response]\n        assert len(calls)==28 and events[-1]['type']=='complete'\n        snapshot=events[0];updates=events[1:-1]\n        view=snapshot['view_id']\n        assert view not in views\n        views.add(view)\n        driver.verify_stream(snapshot,updates,28,side)\n    records=[json.loads(s) for s in scene.log_path.read_bytes().splitlines()]\n    keys=[(r['payload']['portfolio_view_id'],r['payload']['portfolio_observation_index']) for r in records if r['payload']['advice_phase']=='initial']\n    assert len(keys)==len(set(keys))==84 and {v for v,i in keys}==views\n    assert len(records)==(84 if side=='app' else 168)\n    mutated=copy.deepcopy(updates)\n    mutated[0]['item']['ai_portfolio']['advice']='invalid'\n    try:\n        driver.verify_stream(snapshot,mutated,28,side)\n    except AssertionError:\n        pass\n    else:\n        raise AssertionError('mismatched nested advice passed validation')\n    boundary=scene.log_path.stat().st_size\n    last_records=[r for r in records if r['payload']['portfolio_view_id']==view]\n    with scene.log_path.open('a') as file:\n        for r in [*last_records,last_records[0]]:\n            file.write(json.dumps(r)+'\\n')\n    try:\n        driver.verify_logs(scene,boundary,snapshot,side)\n    except AssertionError:\n        pass\n    else:\n        raise AssertionError('duplicate synthetic event passed validation')\nprint(f'PASS {side}: three persistent views, 84 unique initial observation identities; duplicate appended record and contradictory nested action rejected.')\n"
+    },
+    "post.sh": {
+      "sha256": "9c41e6947e8a3c03c653075af988252bfaf63842ebc5e3d864d0cb33d7ce3076",
+      "text": "set -eu\nfor side in base app; do\n  taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py ../a2-runs/lineage_check.py \"$side\" > \"../a2-runs/lineage-$side.log\" 2>&1\ndone\nfor script in validate_stats integrity diagnostics reg-evidence; do\n  if [ \"$script\" = validate_stats ]; then\n    taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py \"../a2-runs/$script.py\" > ../a2-runs/validate-stats.log\n  else\n    taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py \"../a2-runs/$script.py\"\n  fi\ndone\npython ../a2-runs/polish.py\n"
+    },
+    "verify_recovery.py": {
+      "sha256": "5a3d1c2e0685bf729b541913e90b9934c2d332db0221820a761cbbf2965e4f2b",
+      "text": "\"\"\"Read-only reconciliation of retained original streams, exported evidence and bootstrap draws.\"\"\"\nfrom collections import Counter, defaultdict\nfrom hashlib import sha256\nimport json\nfrom pathlib import Path\nimport random\nimport numpy as np\n\nroot = Path.cwd()\nstage = root.parent / \"a2-runs\"\nevidence = root / \"docs/reports/openai-api-migration-2026/phase-a2\"\ndef read(name):\n    return json.loads((evidence / f\"phase_a2_{name}.json\").read_bytes())\n\nraw = read(\"raw_measurements\")\nstartup = read(\"startup_and_cache_evidence\")\nenv = read(\"environment_manifest\")\nexport = {\"sample\": (iter(raw[\"rows\"]), raw[\"columns\"]),\n          \"prime\": (iter(startup[\"cold_primes\"]), startup[\"prime_columns\"]),\n          \"setup\": (iter(startup[\"scenario_setups\"]), startup[\"setup_columns\"])}\ncounts = Counter()\nblocks = defaultdict(lambda: defaultdict(list))\nseen = set()\nfor block in range(1, 21):\n    for rev in ((\"base\",\"app\") if block % 2 else (\"app\",\"base\")):\n        name = f\"primary-{block}-{rev}.jsonl\"\n        original = (stage / name).read_bytes()\n        assert sha256(original).hexdigest() == raw[\"sources\"][name] == env[\"processes\"][name][\"sha256\"]\n        events = [json.loads(line) for line in original.splitlines()]\n        assert events[0][\"kind\"] == \"start\" and events[-1][\"kind\"] == \"finish\"\n        for event in events:\n            kind = event[\"kind\"]\n            counts[kind] += 1\n            if kind not in export: continue\n            records, fields = export[kind]\n            assert next(records) == [event[key] for key in fields]\n            if kind == \"setup\": continue\n            c,n,i = event[\"condition\"], event[\"lots\"], event[\"index\"]\n            key = (c,n,block,rev,i)\n            assert key not in seen\n            seen.add(key)\n            cold = c != \"C\" or i == 0\n            u = min(n,10)\n            assert event['cache_misses'] == (4*u if cold else 0)\n            assert event['cache_hits'] == (3*(n-u) if cold else 3*n)\n            assert event['provider_fills'] == [u if cold else 0]*3\n            assert event['attempts_at_snapshot'] == 0\n            assert event['attempts'] == event['commentary'] == event['independent_lots'] == n\n            assert event['log_records'] == (n if rev == 'app' else 2*n)\n            assert 0 < event['snapshot_ns'] <= event['first_commentary_ns'] <= event['last_commentary_ns']\n            if kind == 'sample': blocks[c,n,rev][block].append(event['snapshot_ns'])\nassert counts == {'start':40,'finish':40,'sample':24000,'prime':160,'setup':8320,'scenario_verified':8320,'cell_complete':480}\nassert all(next(it,None) is None for it,_ in export.values())\ngate=read('acceptance_results')\nboot=read('bootstrap_results')\n# Independently find each resampled percentile by weighting the globally sorted\n# observations by block multiplicity, without reusing the locked partition routine.\nrng=random.Random(673)\nweights=np.array([np.bincount([rng.randrange(20) for _ in range(20)],minlength=20) for _ in range(10000)],dtype=np.int16)\nfor saved, cell in zip(boot['cells'],gate['cells'],strict=True):\n    c,n=saved['condition'],saved['lots']\n    assert (c,n)==(cell['condition'],cell['lots'])\n    replicate_p95=[]; pooled=[]\n    for rev in ('base','app'):\n        assert all(len(blocks[c,n,rev][b])==50 for b in range(1,21))\n        arr=sorted((v,b-1) for b in range(1,21) for v in blocks[c,n,rev][b])\n        values, ids = np.array(arr).T\n        pooled.append(int(values[949]))\n        batch=[]\n        for j in range(0,len(weights),100):\n            cumulative=np.cumsum(weights[j:j+100,ids],axis=1,dtype=np.int16)\n            batch.extend(values[np.argmax(cumulative>=950,axis=1)].tolist())\n        replicate_p95.append(batch)\n    ratios=[a/b for b,a in zip(*replicate_p95,strict=True)]\n    assert ratios == saved['replicate_ratios']\n    bound=sorted(ratios)[9499]\n    observed=pooled[1]/pooled[0]\n    assert observed==cell['p95_ratio'] and bound==cell['individual_upper_95']\n    assert cell['status']==('PASS' if max(observed,bound)<=1.10 else 'FAIL')\nprint('Verified every exported measured, priming and setup row against the 40 original process streams and their saved digests. All 24,160 timed request identities are distinct. Cache, source-event counts and attempt counters matched for each. Independently reproduced all 120,000 bootstrap ratios, twelve upper bounds, twelve pooled ratios and twelve gate decisions by weighted order statistics.')\n"
+    }
+  },
+  "focus_list": [
+    "tests/test_ai_advisor_service.py",
+    "tests/test_app_factory.py",
+    "tests/test_portfolio_ai_response_contract.py",
+    "tests/test_portfolio_ai_cooldown.py",
+    "tests/test_portfolio_advice_explanations.py",
+    "tests/test_portfolio_explanation_integrity.py",
+    "tests/test_portfolio_modal_guidance.py",
+    "tests/test_portfolio_progressive.py",
+    "tests/test_portfolio_progressive_ui.py",
+    "tests/test_dashboard_api.py",
+    "tests/test_portfolio_watchlist_latency.py",
+    "tests/test_live_market_api.py",
+    "tests/test_portfolio_request_timing.py",
+    "tests/test_historical_evidence.py",
+    "tests/test_push_notifications_api.py",
+    "tests/test_decision_log.py",
+    "tests/test_phase_a_authority_and_lineage.py",
+    "tests/test_suitability_policy.py",
+    "tests/test_trade_signal.py",
+    "tests/test_alpha_atlas_feature_contract.py",
+    "tests/test_portfolio_lot_migration.py",
+    "tests/test_portfolio_stream_gunicorn.py",
+    "tests/test_phase_a_native_transport.py"
+  ],
+  "offline_postcollection_commands": [
+    "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py ../a2-runs/validate_stats.py > ../a2-runs/validate-stats.log",
+    "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py ../a2-runs/integrity.py",
+    "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py ../a2-runs/diagnostics.py",
+    "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py ../a2-runs/reg-evidence.py",
+    "taskset -c 0 ../phase-venv/bin/python scripts/run_openai_phase_a_offline.py ../a2-runs/verify_recovery.py"
+  ],
+  "recovery_inspection": {
+    "last_progress_report": {
+      "measured": 19156,
+      "priming": 128
+    },
+    "original_collection_completed_before_resumption": true,
+    "original_regression_completed_before_resumption": true,
+    "original_diagnostics_completed_before_resumption": true,
+    "processes_restarted": 0,
+    "primary_rows_replaced": 0,
+    "duplicated_timed_requests": 0,
+    "independent_verification": "Verified every exported measured, priming and setup row against the 40 original process streams and their saved digests. All 24,160 timed request identities are distinct. Cache, source-event counts and attempt counters matched for each. Independently reproduced all 120,000 bootstrap ratios, twelve upper bounds, twelve pooled ratios and twelve gate decisions by weighted order statistics."
+  }
+}

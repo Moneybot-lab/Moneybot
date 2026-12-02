@@ -1,0 +1,2626 @@
+{
+  "historical_phase_a1_head": "c5b41ec21bbb9f9c54e2921f1b180400f55b1d2c",
+  "protocol_commit": "8d2522022e8009fdbea19763d4ec7a77a60aa803",
+  "application": {
+    "base": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+    "app": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a"
+  },
+  "proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "verified_files": 642,
+  "unauthorized_differences": 0,
+  "baseline_files_reconciled": 616,
+  "original_authorized_phase_a_edits": [
+    "moneybot/api.py",
+    "moneybot/app_factory.py",
+    "moneybot/services/ai_advisor.py",
+    "moneybot/services/request_timing.py",
+    "moneybot/static/js/home.js",
+    "scripts/benchmark_portfolio_ai_latency.py",
+    "scripts/benchmark_portfolio_watchlist.py",
+    "tests/test_ai_advisor_service.py",
+    "tests/test_app_factory.py",
+    "tests/test_dashboard_api.py",
+    "tests/test_live_market_api.py",
+    "tests/test_portfolio_advice_explanations.py",
+    "tests/test_portfolio_ai_cooldown.py",
+    "tests/test_portfolio_ai_response_contract.py",
+    "tests/test_portfolio_explanation_integrity.py",
+    "tests/test_portfolio_modal_guidance.py",
+    "tests/test_portfolio_progressive.py",
+    "tests/test_portfolio_request_timing.py",
+    "tests/test_portfolio_stream_gunicorn.py",
+    "tests/test_portfolio_watchlist_latency.py"
+  ],
+  "phase_a2_application_changes": [],
+  "phase_a2_protected_changes": [],
+  "original_audit_sha256": {
+    "docs/reports/openai-api-migration-2026/OPENAI_API_DEPENDENCY_AUDIT.md": "3a45dc143c22da49f91228fd0e7d0cd170fcf2c050558d9d508a9c8854b607e0",
+    "docs/reports/openai-api-migration-2026/alpha_atlas_integrity_assessment.md": "30aff2691392fbc78bb15950a58e8b40aa4897e67c79a44eece3605544e9aeb4",
+    "docs/reports/openai-api-migration-2026/audit_manifest.json": "68f583e91997a05fb0760fed8724b8ee17aed7b541af2087aba32fa00b95756d",
+    "docs/reports/openai-api-migration-2026/implementation_proposal.sha256": "ae3ec274925952ff7d4fdfffe80844cd48c5ae983e7982f05d7d266170a25779",
+    "docs/reports/openai-api-migration-2026/openai_cost_analysis.md": "de7cc02d4a7b40b0ae953eb0bef1eebbe6e7996297932045a5d4847ebfa4f01c",
+    "docs/reports/openai-api-migration-2026/openai_dependency_inventory.json": "0a80558dba8fe7302cada3dc24d0eb2640190299eaba1bfd3d8ec894081cd3d7",
+    "docs/reports/openai-api-migration-2026/openai_migration_checklist.md": "85cf37bebfd28170805479d92ada479fd7e9de7b3735f290da0a2cce23feae31",
+    "docs/reports/openai-api-migration-2026/openai_migration_implementation_proposal.md": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+    "docs/reports/openai-api-migration-2026/openai_migration_validation_plan.md": "479626b72a20ed76b610dae637ff2ba313fa2c8ad3592a0c2657e1ea4af511a2",
+    "docs/reports/openai-api-migration-2026/openai_model_replacement_matrix.md": "5e50365c8bc9cf53a37d888499f4291c3f10f25f1ce4d79a6dbf9ba62caf315a"
+  },
+  "original_audit_files_verified": 10,
+  "original_phase_a_files_verified": 11,
+  "original_phase_a1_files_verified": 10,
+  "import_paths_and_bytes_verified_for_both_revisions": true,
+  "historical_tree_before_and_current_worktree_after": {
+    ".github/workflows/alpha-atlas-v4-delisted-coverage-verification.yml": [
+      "f1e3e780a4e51df1c08523aff5b13b6a86b93637b4091b5d85d6e6dc4674d5ab",
+      "f1e3e780a4e51df1c08523aff5b13b6a86b93637b4091b5d85d6e6dc4674d5ab"
+    ],
+    ".github/workflows/alpha-atlas-v4-historical-coverage-diagnostics.yml": [
+      "dc1e0b04eb0bfe2bfc4f437fa68c7901fe51907d4b9b7c357f220b19e8ae98ec",
+      "dc1e0b04eb0bfe2bfc4f437fa68c7901fe51907d4b9b7c357f220b19e8ae98ec"
+    ],
+    ".github/workflows/alpha-atlas-v4-phase1-coverage-discovery.yml": [
+      "c41f717dbbcec81437965c209c3e9e12440dc18f2a8c25a4559842ab34170ad1",
+      "c41f717dbbcec81437965c209c3e9e12440dc18f2a8c25a4559842ab34170ad1"
+    ],
+    ".github/workflows/alpha-atlas-v4-phase1-preflight.yml": [
+      "db39bdda9008068f88c3dc27af5dfa63b83539ebbc31f81b15e06e96cc773c71",
+      "db39bdda9008068f88c3dc27af5dfa63b83539ebbc31f81b15e06e96cc773c71"
+    ],
+    ".github/workflows/alpha-atlas-v4-stage-a-synthetic-acquisition.yml": [
+      "5869bfd500056989f99a1e9c7cf4ac69112fcdaece9b12e41754f3a6742daf0f",
+      "5869bfd500056989f99a1e9c7cf4ac69112fcdaece9b12e41754f3a6742daf0f"
+    ],
+    ".github/workflows/alpha-atlas-v4-synthetic-snapshot-validation.yml": [
+      "dcb5e57753645008a37439780e49cae286154587fadebfc5d4455c004c11a4b5",
+      "dcb5e57753645008a37439780e49cae286154587fadebfc5d4455c004c11a4b5"
+    ],
+    ".github/workflows/evaluate-kaii-trade-conditions.yml": [
+      "9164149f05d29bc827b5c87cef79b8117726a3705cbc7d8b01e234d28acf8f1c",
+      "9164149f05d29bc827b5c87cef79b8117726a3705cbc7d8b01e234d28acf8f1c"
+    ],
+    ".github/workflows/freeze-v4-hosted-portfolio-verification.yml": [
+      "1a741fa6f49cb15e5347e80ef5aa7303b24ceaae35ca5e289ea95ee17f0d08d1",
+      "1a741fa6f49cb15e5347e80ef5aa7303b24ceaae35ca5e289ea95ee17f0d08d1"
+    ],
+    ".github/workflows/freeze-v4-weighting-model-certification.yml": [
+      "c08c7dda97ba0fe6e39f465cee474985e65115691099c3b2e8d944d1979abbcc",
+      "c08c7dda97ba0fe6e39f465cee474985e65115691099c3b2e8d944d1979abbcc"
+    ],
+    ".github/workflows/inspect-historical-coverage-evidence.yml": [
+      "c28c8b45ed29221634716509b82160724b6c7e5dbee570700dfb26a801c4a56a",
+      "c28c8b45ed29221634716509b82160724b6c7e5dbee570700dfb26a801c4a56a"
+    ],
+    ".github/workflows/moneybot-daily-ops.yml": [
+      "d5117f0ec0b9b047fe84a1b57e9429c552f3caa7e411c9e75ad7d0e39ae8dc71",
+      "d5117f0ec0b9b047fe84a1b57e9429c552f3caa7e411c9e75ad7d0e39ae8dc71"
+    ],
+    ".github/workflows/moneybot-weekly-refresh.yml": [
+      "b88d524c45a0f28eb8fe9c19500ffe8fa56e2677931857bcf6a2d8e0077649b1",
+      "b88d524c45a0f28eb8fe9c19500ffe8fa56e2677931857bcf6a2d8e0077649b1"
+    ],
+    ".github/workflows/promote-track-b-candidate.yml": [
+      "96e60a3f348e8f24ccd0cefc020112d25a9b0c7a78f6cc48f8cd68bab7238b4c",
+      "96e60a3f348e8f24ccd0cefc020112d25a9b0c7a78f6cc48f8cd68bab7238b4c"
+    ],
+    ".github/workflows/record-kaii-condition-findings.yml": [
+      "35908f2b2b307a6f250a1722bc206657778bf4dec1e31a93f452be71b36a25c2",
+      "35908f2b2b307a6f250a1722bc206657778bf4dec1e31a93f452be71b36a25c2"
+    ],
+    ".github/workflows/recover-v31-benchmark-evidence.yml": [
+      "1b9d7a4847d409ffded1a4cc6125513d178c95881d0870862b3afc4f38038b07",
+      "1b9d7a4847d409ffded1a4cc6125513d178c95881d0870862b3afc4f38038b07"
+    ],
+    ".github/workflows/track-b-offline.yml": [
+      "0e9bcfdc31a4a99564476abdb26eec7bee163d5dbfbdadfa239c1d93ea0c815c",
+      "0e9bcfdc31a4a99564476abdb26eec7bee163d5dbfbdadfa239c1d93ea0c815c"
+    ],
+    ".github/workflows/track-b-valuation-recovery.yml": [
+      "3d119b7263885984cf08e0bb91903b9b7fef003c550a0e8f3d6c7fa0ad811688",
+      "3d119b7263885984cf08e0bb91903b9b7fef003c550a0e8f3d6c7fa0ad811688"
+    ],
+    ".github/workflows/track-b-valuation-source-download.yml": [
+      "cf48df80e55a4a6d547197129ad3d7c95cc99ac64079823187c7d0f45c28db48",
+      "cf48df80e55a4a6d547197129ad3d7c95cc99ac64079823187c7d0f45c28db48"
+    ],
+    ".github/workflows/v4-cohort-relative-ranking.yml": [
+      "6868563a0882b31e9a8994b15f9dc41fd87737a418d99362b8ad44da486e2b67",
+      "6868563a0882b31e9a8994b15f9dc41fd87737a418d99362b8ad44da486e2b67"
+    ],
+    ".github/workflows/v4-development-diagnostics.yml": [
+      "89958ee5690f8a2c930c062b197dfac1a7346f8dfb40c16d84ed1478d2fa33da",
+      "89958ee5690f8a2c930c062b197dfac1a7346f8dfb40c16d84ed1478d2fa33da"
+    ],
+    ".github/workflows/v4-execute-cohort-relative-ranking.yml": [
+      "dc7f57792e85897582c4e23d94b727715d94c5529de9a3355207d590447e10f5",
+      "dc7f57792e85897582c4e23d94b727715d94c5529de9a3355207d590447e10f5"
+    ],
+    ".github/workflows/v4-execute-group-return-regression.yml": [
+      "298d563e3da8a55eccd85b8385adc7ed1f12d5b4ff9045e11fab1617fc4bf49e",
+      "298d563e3da8a55eccd85b8385adc7ed1f12d5b4ff9045e11fab1617fc4bf49e"
+    ],
+    ".github/workflows/v4-execute-narrow-frozen-sample-diagnostic.yml": [
+      "6c7401763ac25587fbee2c26a207a7a792e7a5545417a0ffa90ef36482a5c1a9",
+      "6c7401763ac25587fbee2c26a207a7a792e7a5545417a0ffa90ef36482a5c1a9"
+    ],
+    ".github/workflows/v4-execute-weighting-experiment.yml": [
+      "58902598472e9180590e0c095274e60ac9fdee67af7d3ec2f8508d55646f61ec",
+      "58902598472e9180590e0c095274e60ac9fdee67af7d3ec2f8508d55646f61ec"
+    ],
+    ".github/workflows/v4-investigate-ranking-zero-selection.yml": [
+      "40c3d5daf91ab5f5a457a5f22a6d704d7cc745077ddd8aa5531e0548061a2795",
+      "40c3d5daf91ab5f5a457a5f22a6d704d7cc745077ddd8aa5531e0548061a2795"
+    ],
+    ".github/workflows/v4-register-development-baseline-comparison.yml": [
+      "aaae3d51e1c06d7d04fc30e1d0ae727a770057dfddd04092ac4fac12657073fc",
+      "aaae3d51e1c06d7d04fc30e1d0ae727a770057dfddd04092ac4fac12657073fc"
+    ],
+    ".github/workflows/v4-register-weighting-experiment.yml": [
+      "0506491516d74eb3f60b71b6fa1290421b7fef05f451cc7c334d221c082aa296",
+      "0506491516d74eb3f60b71b6fa1290421b7fef05f451cc7c334d221c082aa296"
+    ],
+    ".github/workflows/v4-shared-decision-cohort-feasibility.yml": [
+      "f414ed830582112b9ddf71a40ffffe2ad8c3e8c7d34507a719b4ea566764b8f1",
+      "f414ed830582112b9ddf71a40ffffe2ad8c3e8c7d34507a719b4ea566764b8f1"
+    ],
+    ".github/workflows/v4-verify-hosted-portfolio-evidence.yml": [
+      "dcc3e3c2102261c908f92dc9684a65488c01c39dc00fc55d8905af6c4829c46b",
+      "dcc3e3c2102261c908f92dc9684a65488c01c39dc00fc55d8905af6c4829c46b"
+    ],
+    ".github/workflows/v4-verify-weighting-model-reload.yml": [
+      "0347b804095db1022ad79e18e0984e45c4127f01647854b1259605e85530b58b",
+      "0347b804095db1022ad79e18e0984e45c4127f01647854b1259605e85530b58b"
+    ],
+    ".gitignore": [
+      "b47f9aba0ba604ac96ce3e0d542809df65aa694a17fb649cede2dd3710c60cb3",
+      "b47f9aba0ba604ac96ce3e0d542809df65aa694a17fb649cede2dd3710c60cb3"
+    ],
+    "DEPLOY_RENDER.md": [
+      "878a79b7711860e4a484fcb0607cc36ab7f4c1dbcbecb470c7428ab921630c2c",
+      "878a79b7711860e4a484fcb0607cc36ab7f4c1dbcbecb470c7428ab921630c2c"
+    ],
+    "Moneybot-logo.png.png": [
+      "4867bc0367cd965d785abcb4da2c2831bf48c1c47005ccfc6fddd84e5b3b80fd",
+      "4867bc0367cd965d785abcb4da2c2831bf48c1c47005ccfc6fddd84e5b3b80fd"
+    ],
+    "__pycache__/advice_engine.cpython-311.pyc": [
+      "d6aabe54f26d24bd871ede615793c9ff40ae9e7e940798dfc62f8e45fa34cfc9",
+      "d6aabe54f26d24bd871ede615793c9ff40ae9e7e940798dfc62f8e45fa34cfc9"
+    ],
+    "__pycache__/trade_signal.cpython-311.pyc": [
+      "a46651705f22102956a524afac06f211b93c420b8ff87fdfdfbdcc21cecaa1e7",
+      "a46651705f22102956a524afac06f211b93c420b8ff87fdfdfbdcc21cecaa1e7"
+    ],
+    "advice_engine.py": [
+      "aafc326c00a31ec0b12e4579b6a536ee469005af987c29507b32c4fd38be257e",
+      "aafc326c00a31ec0b12e4579b6a536ee469005af987c29507b32c4fd38be257e"
+    ],
+    "app.py": [
+      "a500da7ad4b420ac6e746e074c580a1e4bfa64d8c87032b39606c0eb9bf727da",
+      "a500da7ad4b420ac6e746e074c580a1e4bfa64d8c87032b39606c0eb9bf727da"
+    ],
+    "data/day13_calibration_report.json": [
+      "e16f4b4b45cfafc720e4f7025e614a86a9d5625e5a1e421fbeeaa9e36c9f890e",
+      "e16f4b4b45cfafc720e4f7025e614a86a9d5625e5a1e421fbeeaa9e36c9f890e"
+    ],
+    "data/day13_recalibration_plan.json": [
+      "10c5ed23e6a6c29310e4090de88a5a9157ec9139a8a3951fa884f737a9b2970d",
+      "10c5ed23e6a6c29310e4090de88a5a9157ec9139a8a3951fa884f737a9b2970d"
+    ],
+    "data/day1_baseline_model.json": [
+      "1cd9b76c378bdd0d9c5c81f9f9a9739dee8c4e0e96829cd46235981f50467852",
+      "1cd9b76c378bdd0d9c5c81f9f9a9739dee8c4e0e96829cd46235981f50467852"
+    ],
+    "data/day1_baseline_model.json.history.json": [
+      "5c58f635d7fb03479e654eff586f1e5a1e96aaa3f10d82af793a821c5cb35099",
+      "5c58f635d7fb03479e654eff586f1e5a1e96aaa3f10d82af793a821c5cb35099"
+    ],
+    "data/day1_baseline_model.json.meta.json": [
+      "529815e064cc2492290132212a26674c5b78e7a6514891bf654c4d90470f7f0c",
+      "529815e064cc2492290132212a26674c5b78e7a6514891bf654c4d90470f7f0c"
+    ],
+    "data/decision-log-archive/decision_events_20260314.jsonl": [
+      "e75f4bc71a67225430eef42fef045234e13f93bd5b4a0992a02d622e3886ae7b",
+      "e75f4bc71a67225430eef42fef045234e13f93bd5b4a0992a02d622e3886ae7b"
+    ],
+    "data/decision_outcomes_snapshot.json": [
+      "38e79b55b022cb828a8fd5625fad8b915b63c92bae7c98b823b9301b40ddd612",
+      "38e79b55b022cb828a8fd5625fad8b915b63c92bae7c98b823b9301b40ddd612"
+    ],
+    "docs/alpha_atlas_v3.md": [
+      "cdfd35bac271661542da42f227734f0674729803a2fa8c378124e461029a8cbe",
+      "cdfd35bac271661542da42f227734f0674729803a2fa8c378124e461029a8cbe"
+    ],
+    "docs/alpha_atlas_v4_canonical_observation_contract.md": [
+      "e9eaeeff5342162e10d0e10b240ea4efcae2ccec31062d72d987f15c118d10c1",
+      "e9eaeeff5342162e10d0e10b240ea4efcae2ccec31062d72d987f15c118d10c1"
+    ],
+    "docs/alpha_atlas_v4_implementation_checklist.md": [
+      "67fba45f56b7b6309b4f4fd130416be14d57bd2b73fc6af9d29fb58bf2110927",
+      "67fba45f56b7b6309b4f4fd130416be14d57bd2b73fc6af9d29fb58bf2110927"
+    ],
+    "docs/alpha_atlas_v4_implementation_map.md": [
+      "652086f4d80d74a843f04f4d5240167288c6e7f8570adb8ab489bdd438b91f4c",
+      "652086f4d80d74a843f04f4d5240167288c6e7f8570adb8ab489bdd438b91f4c"
+    ],
+    "docs/alpha_atlas_v4_prediction_execution_contract.md": [
+      "0d25cdb584678452ef5df35b095802c48f5c0c3702e29d18355ec72d92ffdcb6",
+      "0d25cdb584678452ef5df35b095802c48f5c0c3702e29d18355ec72d92ffdcb6"
+    ],
+    "docs/alpha_atlas_v4_purged_temporal_split_contract.md": [
+      "f0e0cf072554605733979769469ee2dd6af4d856eb4d63241b93352697285f41",
+      "f0e0cf072554605733979769469ee2dd6af4d856eb4d63241b93352697285f41"
+    ],
+    "docs/alpha_atlas_v4_reconstruction_lineage_contract.md": [
+      "13f7ae718175346aeccc03129faa7ccfc28def720bb8933b6ffa27b642c602f1",
+      "13f7ae718175346aeccc03129faa7ccfc28def720bb8933b6ffa27b642c602f1"
+    ],
+    "docs/alpha_atlas_v4_weighting_experiment.md": [
+      "dc59e281147e04acc8b511505e1503322fa476937c92c1cdab98a465aa17ac39",
+      "dc59e281147e04acc8b511505e1503322fa476937c92c1cdab98a465aa17ac39"
+    ],
+    "docs/daily_report_template.md": [
+      "3b6a3cbb095cd6adfd0d678dafa571f0b476f49f13e3c228a022e0eb7dadff34",
+      "3b6a3cbb095cd6adfd0d678dafa571f0b476f49f13e3c228a022e0eb7dadff34"
+    ],
+    "docs/day1_ai_foundation.md": [
+      "69a7642ded03ac22dcfe2727a0c4646de11ac099d2eb2c2e14cbc4b75d75212f",
+      "69a7642ded03ac22dcfe2727a0c4646de11ac099d2eb2c2e14cbc4b75d75212f"
+    ],
+    "docs/decision_log_export_contract.md": [
+      "82223020c016b3b6cb6ec1a01a24368a495c5f2a1096e2670380fb7504e6c4a4",
+      "82223020c016b3b6cb6ec1a01a24368a495c5f2a1096e2670380fb7504e6c4a4"
+    ],
+    "docs/flat_feature_store.md": [
+      "fd4a4514fa7999fc15089828820f1fb77be71642db9c4ec7f81d584598d6275b",
+      "fd4a4514fa7999fc15089828820f1fb77be71642db9c4ec7f81d584598d6275b"
+    ],
+    "docs/historical_validation_contract.md": [
+      "bf4abf1acad813cd085f0ddefe1759bac02da5e18e69460a384c4b99e2440281",
+      "bf4abf1acad813cd085f0ddefe1759bac02da5e18e69460a384c4b99e2440281"
+    ],
+    "docs/historical_validation_evidence_integrity.md": [
+      "83817c11effbff4396bff73c49f4240685960c77ad67f45a5370d80df2d5a1bf",
+      "83817c11effbff4396bff73c49f4240685960c77ad67f45a5370d80df2d5a1bf"
+    ],
+    "docs/load_testing.md": [
+      "1f674e6abd12de9565985cf844dd18a5cc4a00f90a20a17d2a9c355848704dd7",
+      "1f674e6abd12de9565985cf844dd18a5cc4a00f90a20a17d2a9c355848704dd7"
+    ],
+    "docs/massive_flatfiles_env.md": [
+      "6d5d53f64f71b4571b07c9adc999efe1d7a9e67bdf1b5d5f5c28a757508ebc88",
+      "6d5d53f64f71b4571b07c9adc999efe1d7a9e67bdf1b5d5f5c28a757508ebc88"
+    ],
+    "docs/massive_rest_contract.md": [
+      "c134e7d3be9ef2923c12ebdc770b7ad52da1709be4d5ea17c37d44af471dc065",
+      "c134e7d3be9ef2923c12ebdc770b7ad52da1709be4d5ea17c37d44af471dc065"
+    ],
+    "docs/massive_stream_shadow_worker.md": [
+      "fcc1eb5188c151c6e0d8b8bf8463030a91caa218f6432e7e602346ec5bc47ea9",
+      "fcc1eb5188c151c6e0d8b8bf8463030a91caa218f6432e7e602346ec5bc47ea9"
+    ],
+    "docs/model_naming_tree.md": [
+      "b745a83858f26a7a4f4458795a31307e6dc04c05922dfa79b5bd3bda75c4761b",
+      "b745a83858f26a7a4f4458795a31307e6dc04c05922dfa79b5bd3bda75c4761b"
+    ],
+    "docs/moneybot_labs_world_class_ai_plan.md": [
+      "6fc21ec31a464e71fe849f8e9e372fad9f72abce949936479f2c70a0813ab769",
+      "6fc21ec31a464e71fe849f8e9e372fad9f72abce949936479f2c70a0813ab769"
+    ],
+    "docs/notification_cron_schedule.md": [
+      "b12e1b682f47c673ce40e01d4e91843f557ba9ea1007ed190483f883add441bd",
+      "b12e1b682f47c673ce40e01d4e91843f557ba9ea1007ed190483f883add441bd"
+    ],
+    "docs/offline_research_pipeline.md": [
+      "2a7ab56ba7c655394b4287409f28f1e5c683460b94134a94e2f07f7640a0f29f",
+      "2a7ab56ba7c655394b4287409f28f1e5c683460b94134a94e2f07f7640a0f29f"
+    ],
+    "docs/ops_reliability_repair.md": [
+      "8b4d28b851a0c4690ab1b883be61f244be61f9c365560015ac0823dade3c6a72",
+      "8b4d28b851a0c4690ab1b883be61f244be61f9c365560015ac0823dade3c6a72"
+    ],
+    "docs/reports/alpha_atlas_fail_closed_serving.md": [
+      "4b480d8298ab498749b685a5151a57603b4a48190a18fc14cfee8929dd06b069",
+      "4b480d8298ab498749b685a5151a57603b4a48190a18fc14cfee8929dd06b069"
+    ],
+    "docs/reports/alpha_atlas_v31_frozen_benchmark.json": [
+      "d1547f51bc53adc2ad2ff7f2a0b98edc2291d3d514b552b531fc28dde3ab5a9f",
+      "d1547f51bc53adc2ad2ff7f2a0b98edc2291d3d514b552b531fc28dde3ab5a9f"
+    ],
+    "docs/reports/alpha_atlas_v31_frozen_benchmark.md": [
+      "a5cd36e337b5458fcfb564c9dd593a693ea580114e499309571b277bb6bc3e44",
+      "a5cd36e337b5458fcfb564c9dd593a693ea580114e499309571b277bb6bc3e44"
+    ],
+    "docs/reports/alpha_atlas_v31_runs_156_157_comparison.json": [
+      "6a9bd06d73a4f094509e80a67f6fe1a4ee7ffe58ae06bda226474fae8be51b41",
+      "6a9bd06d73a4f094509e80a67f6fe1a4ee7ffe58ae06bda226474fae8be51b41"
+    ],
+    "docs/reports/alpha_atlas_v31_runs_156_157_comparison.md": [
+      "c7de4e561dd562f6ff6e1e7c067c18100dcc81c2eca8d48f92b12a6739978500",
+      "c7de4e561dd562f6ff6e1e7c067c18100dcc81c2eca8d48f92b12a6739978500"
+    ],
+    "docs/reports/alpha_atlas_v4_builder_performance.json": [
+      "f127491639313cb7b218c8301ec863c19c3641f19969e7652e60614baba441bf",
+      "f127491639313cb7b218c8301ec863c19c3641f19969e7652e60614baba441bf"
+    ],
+    "docs/reports/alpha_atlas_v4_builder_performance.md": [
+      "efe8dcef7d53015c43bfb80ef7cb69ae88b6e207ea227bc2d5775d4592805032",
+      "efe8dcef7d53015c43bfb80ef7cb69ae88b6e207ea227bc2d5775d4592805032"
+    ],
+    "docs/reports/alpha_atlas_v4_canonicalization_diagnostics.md": [
+      "7a139cdeedab2987165b236be0d1da596ea608e950c473d80675a50c8bc8b5b9",
+      "7a139cdeedab2987165b236be0d1da596ea608e950c473d80675a50c8bc8b5b9"
+    ],
+    "docs/reports/alpha_atlas_v4_cohort_relative_ranking_clarification.v1.SHA256SUMS": [
+      "e054e3ff38de86bc9c9c5fbba14a9ed1f99af0bba73764edd1eda5dc95491c01",
+      "e054e3ff38de86bc9c9c5fbba14a9ed1f99af0bba73764edd1eda5dc95491c01"
+    ],
+    "docs/reports/alpha_atlas_v4_cohort_relative_ranking_clarification.v1.json": [
+      "d439d2148ef00318db0c8daad7a64c65c23a3970c02dd7030a13d96d112c847f",
+      "d439d2148ef00318db0c8daad7a64c65c23a3970c02dd7030a13d96d112c847f"
+    ],
+    "docs/reports/alpha_atlas_v4_cohort_relative_ranking_clarification.v1.md": [
+      "d81d02e4c8f949b3d613c1c63e2c490504df4d2ad237e44d307907ca30942a2c",
+      "d81d02e4c8f949b3d613c1c63e2c490504df4d2ad237e44d307907ca30942a2c"
+    ],
+    "docs/reports/alpha_atlas_v4_cohort_relative_ranking_execution_authorization.v1.SHA256SUMS": [
+      "690ae933b4a44df1c571cbca725c469a55dceffc001f4ca633ef02234d120b08",
+      "690ae933b4a44df1c571cbca725c469a55dceffc001f4ca633ef02234d120b08"
+    ],
+    "docs/reports/alpha_atlas_v4_cohort_relative_ranking_execution_authorization.v1.json": [
+      "4cbd956cf69ed4077ebbbb21f8ce44a7ade5afaa45ebe9ad894e3d0d62fcc252",
+      "4cbd956cf69ed4077ebbbb21f8ce44a7ade5afaa45ebe9ad894e3d0d62fcc252"
+    ],
+    "docs/reports/alpha_atlas_v4_cohort_relative_ranking_execution_authorization.v1.md": [
+      "7bc87c49f09a2b6350f4f84d06daed6ff9ef08417f0e9633d1831a4e61a4cd7a",
+      "7bc87c49f09a2b6350f4f84d06daed6ff9ef08417f0e9633d1831a4e61a4cd7a"
+    ],
+    "docs/reports/alpha_atlas_v4_cohort_relative_ranking_results.v1.SHA256SUMS": [
+      "8999dd39db82a133805386f637ac7c8522c9bf3604209fb592b6ef144ed250d9",
+      "8999dd39db82a133805386f637ac7c8522c9bf3604209fb592b6ef144ed250d9"
+    ],
+    "docs/reports/alpha_atlas_v4_cohort_relative_ranking_results.v1.json": [
+      "ad73d14b5dfb11b00bc6df3978b2bfdcb015314413f67e2eae32493bb8a116e9",
+      "ad73d14b5dfb11b00bc6df3978b2bfdcb015314413f67e2eae32493bb8a116e9"
+    ],
+    "docs/reports/alpha_atlas_v4_cohort_relative_ranking_results.v1.md": [
+      "177a86a65dfa4faf9949d52de623a7d26db32515dbd351956472adaf4e6d14e0",
+      "177a86a65dfa4faf9949d52de623a7d26db32515dbd351956472adaf4e6d14e0"
+    ],
+    "docs/reports/alpha_atlas_v4_development_semantics_source_trace.SHA256SUMS": [
+      "c0914744bb0c8d2665cd8dba4efa740b70a80849ee33d2490793252f9e0ba563",
+      "c0914744bb0c8d2665cd8dba4efa740b70a80849ee33d2490793252f9e0ba563"
+    ],
+    "docs/reports/alpha_atlas_v4_development_semantics_source_trace.json": [
+      "9337c5b2b9e1fdaf78e47f098175d030d172dcd8bd48c21d690206797d618a30",
+      "9337c5b2b9e1fdaf78e47f098175d030d172dcd8bd48c21d690206797d618a30"
+    ],
+    "docs/reports/alpha_atlas_v4_evidence_partition_repair.md": [
+      "543967a6e63514b25e04f9868b5afbf165ac988903b6b5018a227b30727f2d5c",
+      "543967a6e63514b25e04f9868b5afbf165ac988903b6b5018a227b30727f2d5c"
+    ],
+    "docs/reports/alpha_atlas_v4_feature_registry.json": [
+      "dc55ad0c1ba55735c24562c3d3750fccafece678fc19a7946cf35b0bd970f33e",
+      "dc55ad0c1ba55735c24562c3d3750fccafece678fc19a7946cf35b0bd970f33e"
+    ],
+    "docs/reports/alpha_atlas_v4_feature_registry.md": [
+      "1dc543af6ed30b3d25e8c576ad01f0d6b49a656d0f0b99873e86d07b60ea72c6",
+      "1dc543af6ed30b3d25e8c576ad01f0d6b49a656d0f0b99873e86d07b60ea72c6"
+    ],
+    "docs/reports/alpha_atlas_v4_group_return_regression_execution_authorization.v1.json": [
+      "b067db4d5ea8367d8a0817c04d0314c1e1b30cb1c6e753128c9b37e3b0ceca79",
+      "b067db4d5ea8367d8a0817c04d0314c1e1b30cb1c6e753128c9b37e3b0ceca79"
+    ],
+    "docs/reports/alpha_atlas_v4_group_return_regression_registration.v1.SHA256SUMS": [
+      "e37c9f6a0eae3397b561f3ce720801c8032b1a52fbf6c2419c902b9cf5371583",
+      "e37c9f6a0eae3397b561f3ce720801c8032b1a52fbf6c2419c902b9cf5371583"
+    ],
+    "docs/reports/alpha_atlas_v4_group_return_regression_registration.v1.json": [
+      "c3f58f47354f07a5c0aa536344b97fb542fdde0bee1651f86852d3dd69a6469a",
+      "c3f58f47354f07a5c0aa536344b97fb542fdde0bee1651f86852d3dd69a6469a"
+    ],
+    "docs/reports/alpha_atlas_v4_group_return_regression_registration.v1.md": [
+      "3c817fcffc3393523be33ebb65553e663e8fef6ad88ae28a5267540c16e9b0e9",
+      "3c817fcffc3393523be33ebb65553e663e8fef6ad88ae28a5267540c16e9b0e9"
+    ],
+    "docs/reports/alpha_atlas_v4_group_return_regression_timing_amendment.v1.json": [
+      "9fcd8850071c1127ea9fb976a2068a4b5a8483b1d477a37eb8a19d4781964e4f",
+      "9fcd8850071c1127ea9fb976a2068a4b5a8483b1d477a37eb8a19d4781964e4f"
+    ],
+    "docs/reports/alpha_atlas_v4_group_return_regression_timing_investigation.v1.SHA256SUMS": [
+      "a52a1055fc515454a8ab077c351692cfb69d765c672097b345ea94da3b74a448",
+      "a52a1055fc515454a8ab077c351692cfb69d765c672097b345ea94da3b74a448"
+    ],
+    "docs/reports/alpha_atlas_v4_group_return_regression_timing_investigation.v1.json": [
+      "d42eb648c49d14264bc98f8edcd5ad7343ac7d2eddfd6b737cc4b08eabf2fcd3",
+      "d42eb648c49d14264bc98f8edcd5ad7343ac7d2eddfd6b737cc4b08eabf2fcd3"
+    ],
+    "docs/reports/alpha_atlas_v4_group_return_regression_timing_investigation.v1.md": [
+      "1bc9756473a8b5ab0610910e0592ff0a11338cc9c25706c02e0c99c01bb7d86a",
+      "1bc9756473a8b5ab0610910e0592ff0a11338cc9c25706c02e0c99c01bb7d86a"
+    ],
+    "docs/reports/alpha_atlas_v4_identity_scope_decision.SHA256SUMS": [
+      "96cf2574ce9a5f8869e6837b1ffc8ba399adf416abd6a46b94f07109b24c0867",
+      "96cf2574ce9a5f8869e6837b1ffc8ba399adf416abd6a46b94f07109b24c0867"
+    ],
+    "docs/reports/alpha_atlas_v4_identity_scope_decision.json": [
+      "e88b9bb38f3d5968b39629b9343d7e8a14c06761320a000e16d13f1f2b83fc86",
+      "e88b9bb38f3d5968b39629b9343d7e8a14c06761320a000e16d13f1f2b83fc86"
+    ],
+    "docs/reports/alpha_atlas_v4_identity_scope_decision.md": [
+      "9a9314c951e666c3c150d89f724d5e32ddce2af2b1565c08f06585011855d720",
+      "9a9314c951e666c3c150d89f724d5e32ddce2af2b1565c08f06585011855d720"
+    ],
+    "docs/reports/alpha_atlas_v4_kaii_massive_human_support_supplement.SHA256SUMS": [
+      "2f130cea53a07c8dd5a24dcb89afffa8c59f3e4bfd9b6de56904e558bfe8c3a6",
+      "2f130cea53a07c8dd5a24dcb89afffa8c59f3e4bfd9b6de56904e558bfe8c3a6"
+    ],
+    "docs/reports/alpha_atlas_v4_kaii_massive_human_support_supplement.json": [
+      "f4789354205239ca88790befba0a3e4aa7e9643e6b8834e9e9ed0ab3d02ea151",
+      "f4789354205239ca88790befba0a3e4aa7e9643e6b8834e9e9ed0ab3d02ea151"
+    ],
+    "docs/reports/alpha_atlas_v4_kaii_massive_human_support_supplement.md": [
+      "cffb6406289eb728790f246e229f8b42b079333f4fdfe51aa35fe66699cda64d",
+      "cffb6406289eb728790f246e229f8b42b079333f4fdfe51aa35fe66699cda64d"
+    ],
+    "docs/reports/alpha_atlas_v4_massive_historical_inventory.json": [
+      "6b8dd836876934aa55f6d6a7b81c7d65e0d4fc940c0bb5e29daa0fb95b3cc346",
+      "6b8dd836876934aa55f6d6a7b81c7d65e0d4fc940c0bb5e29daa0fb95b3cc346"
+    ],
+    "docs/reports/alpha_atlas_v4_massive_historical_inventory.md": [
+      "98718fc04fa8c427f542e0e962771d456fffbe66b2567acf04800a5ce93d34c3",
+      "98718fc04fa8c427f542e0e962771d456fffbe66b2567acf04800a5ce93d34c3"
+    ],
+    "docs/reports/alpha_atlas_v4_narrow_frozen_sample_diagnostic.v1.1.SHA256SUMS": [
+      "90a55943a73b043a592f59e01ea0a9dc23514a774edfa37141b4c8724bd17f9f",
+      "90a55943a73b043a592f59e01ea0a9dc23514a774edfa37141b4c8724bd17f9f"
+    ],
+    "docs/reports/alpha_atlas_v4_narrow_frozen_sample_diagnostic.v1.1.json": [
+      "206e86dcfd2fa25edfbb8b3201e84e342da55ace668b4e0c6d4d31a4132912b2",
+      "206e86dcfd2fa25edfbb8b3201e84e342da55ace668b4e0c6d4d31a4132912b2"
+    ],
+    "docs/reports/alpha_atlas_v4_narrow_frozen_sample_diagnostic.v1.1.md": [
+      "225b87df9134eff3eacad1fa4c29eb0da10670c56253b2cfa0a99013174f86c1",
+      "225b87df9134eff3eacad1fa4c29eb0da10670c56253b2cfa0a99013174f86c1"
+    ],
+    "docs/reports/alpha_atlas_v4_narrow_frozen_sample_diagnostic.v1.SHA256SUMS": [
+      "6ede008c36ae272c599c6d802fc23461e20d0023f9ed4cef183719c3dab4cf37",
+      "6ede008c36ae272c599c6d802fc23461e20d0023f9ed4cef183719c3dab4cf37"
+    ],
+    "docs/reports/alpha_atlas_v4_narrow_frozen_sample_diagnostic.v1.json": [
+      "f55e749a6616506b1e227ddebb96dad569b33cd3c56599fe189803dc68173e0f",
+      "f55e749a6616506b1e227ddebb96dad569b33cd3c56599fe189803dc68173e0f"
+    ],
+    "docs/reports/alpha_atlas_v4_narrow_frozen_sample_diagnostic.v1.md": [
+      "f7452cee7eb57cc8bd1bca1785c594d770616381f90ad50ec968f897db66559a",
+      "f7452cee7eb57cc8bd1bca1785c594d770616381f90ad50ec968f897db66559a"
+    ],
+    "docs/reports/alpha_atlas_v4_phase0_closeout.json": [
+      "e71003cd65d77cb9f81a4523449081c7a0c32256d5e1b4a3b071a71ffb5d28e3",
+      "e71003cd65d77cb9f81a4523449081c7a0c32256d5e1b4a3b071a71ffb5d28e3"
+    ],
+    "docs/reports/alpha_atlas_v4_phase0_closeout.md": [
+      "1933eae15a4e246b2ef9317fe112019adf121155f36e0feecf4e9aa2779494e7",
+      "1933eae15a4e246b2ef9317fe112019adf121155f36e0feecf4e9aa2779494e7"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_adjustment_parity.md": [
+      "8d75c6d0b75034abab42b865b782e21604434f8ccbedfdec3a0582f044e8fa6d",
+      "8d75c6d0b75034abab42b865b782e21604434f8ccbedfdec3a0582f044e8fa6d"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_backfill_estimate.json": [
+      "687a361ed2cf8cfa5ff21306eacda108c1910203dccc91e135968cf1ff4b251f",
+      "687a361ed2cf8cfa5ff21306eacda108c1910203dccc91e135968cf1ff4b251f"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_backfill_plan.json": [
+      "2ac0f2a7b1892e5b101b50a69fa00c5493afe1951f6a68d844acd8918e7d61e9",
+      "2ac0f2a7b1892e5b101b50a69fa00c5493afe1951f6a68d844acd8918e7d61e9"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_common_interval.json": [
+      "4ee04e2803cd06d15841e5c92f308d25ae05050a73c2572d7b1d53b7c7b6c146",
+      "4ee04e2803cd06d15841e5c92f308d25ae05050a73c2572d7b1d53b7c7b6c146"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_coverage_discovery.json": [
+      "5f9db511e96de820413c58511e5767cb172e996d70081c8435998223a5eff835",
+      "5f9db511e96de820413c58511e5767cb172e996d70081c8435998223a5eff835"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_coverage_discovery.md": [
+      "02914a06974cae99ce256efa2e2846a8dc422f45b1c57fed90cfc1d6c0a48cdc",
+      "02914a06974cae99ce256efa2e2846a8dc422f45b1c57fed90cfc1d6c0a48cdc"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_coverage_discovery_workflow_summary.md": [
+      "02914a06974cae99ce256efa2e2846a8dc422f45b1c57fed90cfc1d6c0a48cdc",
+      "02914a06974cae99ce256efa2e2846a8dc422f45b1c57fed90cfc1d6c0a48cdc"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_feature_mapping.json": [
+      "4cf77da629bd2435c67d8e4a1b6aac64011d5218a1a092a0648064264abcaa23",
+      "4cf77da629bd2435c67d8e4a1b6aac64011d5218a1a092a0648064264abcaa23"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_final_audit.md": [
+      "fe5d3f4404ab0a8235c723c044ef7f813919622ce0fa9e629f6cc8cbc60cc4b9",
+      "fe5d3f4404ab0a8235c723c044ef7f813919622ce0fa9e629f6cc8cbc60cc4b9"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_identity_coverage.json": [
+      "abe90a8ebc05fd6227a5602f405222027c64288a195fe8a3b37df417dac0a981",
+      "abe90a8ebc05fd6227a5602f405222027c64288a195fe8a3b37df417dac0a981"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_preflight.json": [
+      "558e754a6a9b9ab28cdaf593083ba7706de88762e466660880804e146506db91",
+      "558e754a6a9b9ab28cdaf593083ba7706de88762e466660880804e146506db91"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_readiness.json": [
+      "def4b3098672226153651a1e48a2e999d9cc9ab60a93bdedf85542bd8689866a",
+      "def4b3098672226153651a1e48a2e999d9cc9ab60a93bdedf85542bd8689866a"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_readiness.md": [
+      "50082a0b4c0d1c4f5ccd676a90cecede11a8eb665282cd257899fb923acfaa01",
+      "50082a0b4c0d1c4f5ccd676a90cecede11a8eb665282cd257899fb923acfaa01"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_report_consistency_repair.md": [
+      "7c45f264bc77f6d7dc2129e81f57ed25b19e4d51d7545a859e9e1a9b702640c7",
+      "7c45f264bc77f6d7dc2129e81f57ed25b19e4d51d7545a859e9e1a9b702640c7"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_sector_coverage.json": [
+      "383156a7d27d5e94fba6769be81a7c3fd5e43944f8512b019549aef27d9977e8",
+      "383156a7d27d5e94fba6769be81a7c3fd5e43944f8512b019549aef27d9977e8"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_source_inventory.json": [
+      "d98b90eb1080518c39bdf1df03974e23e460e1840e64d7f88475f958a854a48f",
+      "d98b90eb1080518c39bdf1df03974e23e460e1840e64d7f88475f958a854a48f"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_source_inventory.md": [
+      "a845a820781a6aee4a97a6a0ffe1907a7f39c18bceecd705e3275ed508718728",
+      "a845a820781a6aee4a97a6a0ffe1907a7f39c18bceecd705e3275ed508718728"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_terminal_price_discovery.json": [
+      "4fd4b41dcf339719b5c95f014960d1d741abc97c21908df0c8332ed4a1e4a78f",
+      "4fd4b41dcf339719b5c95f014960d1d741abc97c21908df0c8332ed4a1e4a78f"
+    ],
+    "docs/reports/alpha_atlas_v4_phase1_workflow_summary.md": [
+      "9a1848c9921b56f7f1fbd603fd6d1aaf0b07c23b7f8e1197883b691891b7f037",
+      "9a1848c9921b56f7f1fbd603fd6d1aaf0b07c23b7f8e1197883b691891b7f037"
+    ],
+    "docs/reports/alpha_atlas_v4_prior_state_feature_classification.md": [
+      "117054a0966356ef3f15e8a71d84045d17d658322b4ac31f2b3ef38f5335deb1",
+      "117054a0966356ef3f15e8a71d84045d17d658322b4ac31f2b3ef38f5335deb1"
+    ],
+    "docs/reports/alpha_atlas_v4_proposed_pilot_universe.v1.json": [
+      "94cd647e0691318fb8169d0ea41ec7460529bf6c7b779fe18a4eafb34ce7c97b",
+      "94cd647e0691318fb8169d0ea41ec7460529bf6c7b779fe18a4eafb34ce7c97b"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_data_acquisition_amendment.v1.SHA256SUMS": [
+      "7803557a8a7b6e30698d95305e173c4d7f8c26177af4dea24ce324b23269ba13",
+      "7803557a8a7b6e30698d95305e173c4d7f8c26177af4dea24ce324b23269ba13"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_data_acquisition_amendment.v1.json": [
+      "70b7f2fd7f89b20f323b39095ea570259755db7f71b20a93c28332b8cc5fabf5",
+      "70b7f2fd7f89b20f323b39095ea570259755db7f71b20a93c28332b8cc5fabf5"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_data_acquisition_amendment.v1.md": [
+      "347ae456e7840469450daf354fe8dd8f17de57c5e27cb65229eb7c5ce62adb8a",
+      "347ae456e7840469450daf354fe8dd8f17de57c5e27cb65229eb7c5ce62adb8a"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_data_acquisition_amendment.v2.SHA256SUMS": [
+      "b73e82740adbf08c01cb3f1829c9e1bff4c8d7cb2de3d7db1cf259dfe5f16312",
+      "b73e82740adbf08c01cb3f1829c9e1bff4c8d7cb2de3d7db1cf259dfe5f16312"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_data_acquisition_amendment.v2.json": [
+      "35290cfa2338b4a82605fc8904ceea4fae11e4dd0ef56fe78d45f2c3d5122237",
+      "35290cfa2338b4a82605fc8904ceea4fae11e4dd0ef56fe78d45f2c3d5122237"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_data_acquisition_amendment.v2.md": [
+      "a6025297a78111894a0a360b178592d44ff570c42ad31f359c230e436c3dbda1",
+      "a6025297a78111894a0a360b178592d44ff570c42ad31f359c230e436c3dbda1"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_data_acquisition_amendment.v3.SHA256SUMS": [
+      "5bc69768bd6cfcf0efad0d7cd8cdbf4b798903d33a45da4ee237eb9c930a8774",
+      "5bc69768bd6cfcf0efad0d7cd8cdbf4b798903d33a45da4ee237eb9c930a8774"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_data_acquisition_amendment.v3.json": [
+      "767edcee6cb234302af0339187aaa49c25af6b2a6fd21b99f6a2342f42f929f9",
+      "767edcee6cb234302af0339187aaa49c25af6b2a6fd21b99f6a2342f42f929f9"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_data_acquisition_amendment.v3.md": [
+      "9eeba39b02d46a81f41f6f1bc137e4c290bf14790291d27922684fc2098a5761",
+      "9eeba39b02d46a81f41f6f1bc137e4c290bf14790291d27922684fc2098a5761"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_feature_snapshot_schema.v1.json": [
+      "39726b86e5964130ba714cc1075a8c10c67b01b64e29b1b87386e8857fd8774d",
+      "39726b86e5964130ba714cc1075a8c10c67b01b64e29b1b87386e8857fd8774d"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_pilot_readiness.v1.SHA256SUMS": [
+      "39788370ae7da3e64f441e2a6df28c5b314e9c6c2a01f411d55ecaff600fa6f8",
+      "39788370ae7da3e64f441e2a6df28c5b314e9c6c2a01f411d55ecaff600fa6f8"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_pilot_readiness.v1.json": [
+      "84a3ca2b3c94e9cd107cbb8ebae9af44ab9f481cd641506c716feca10fc3b1f2",
+      "84a3ca2b3c94e9cd107cbb8ebae9af44ab9f481cd641506c716feca10fc3b1f2"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_pilot_readiness.v1.md": [
+      "a642048df9fe2bcdb970dad428022abd823b3c15125d280daceb7c528594a2b4",
+      "a642048df9fe2bcdb970dad428022abd823b3c15125d280daceb7c528594a2b4"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_snapshot_capture_contract.v1.SHA256SUMS": [
+      "a1000539431e0c6ed8445193b2d8e26774f557c6bd9a3bc3562ac6542b28bada",
+      "a1000539431e0c6ed8445193b2d8e26774f557c6bd9a3bc3562ac6542b28bada"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_snapshot_capture_contract.v1.json": [
+      "09bf4a7308533195df5a0be4277cba7a5a3bbcd15b5a6fd28abc4321380ad692",
+      "09bf4a7308533195df5a0be4277cba7a5a3bbcd15b5a6fd28abc4321380ad692"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_snapshot_capture_contract.v1.md": [
+      "f44d6e11c89fbcf95d38e0585ad0e62641dd88272d6baba65de1bcd79a0edd9d",
+      "f44d6e11c89fbcf95d38e0585ad0e62641dd88272d6baba65de1bcd79a0edd9d"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_snapshot_implementation.v1.SHA256SUMS": [
+      "32d3afcaffa7ab5cb2d49275a6cf501d94b5856654ba2970ab0c169aa2cec690",
+      "32d3afcaffa7ab5cb2d49275a6cf501d94b5856654ba2970ab0c169aa2cec690"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_snapshot_synthetic_validation.v1.json": [
+      "7cb11d7d811bf1b3248dae0919a18620d45fc61f0059a7637c52a1957616c9b4",
+      "7cb11d7d811bf1b3248dae0919a18620d45fc61f0059a7637c52a1957616c9b4"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_snapshot_synthetic_validation.v1.md": [
+      "d73ce54564e923a75fb6ca93c49a06627c53aaabc9bebef99d8db724514c645c",
+      "d73ce54564e923a75fb6ca93c49a06627c53aaabc9bebef99d8db724514c645c"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_snapshot_timing_clarification.v1.json": [
+      "f92a1d99856a35556abe2b89f6b7923fbcfaf3cd1bcdb05166125935a6efc66a",
+      "f92a1d99856a35556abe2b89f6b7923fbcfaf3cd1bcdb05166125935a6efc66a"
+    ],
+    "docs/reports/alpha_atlas_v4_prospective_snapshot_timing_clarification.v1.md": [
+      "c6da2a82857529eda2649d8a018b45b9af7023533683314c31db009c9b29d4ba",
+      "c6da2a82857529eda2649d8a018b45b9af7023533683314c31db009c9b29d4ba"
+    ],
+    "docs/reports/alpha_atlas_v4_ranking_cohort_relative_experiment_proposal.v1.SHA256SUMS": [
+      "a579c8e4b681791518c758bae9831f8d53febf84434efd8d6df71a8494df960b",
+      "a579c8e4b681791518c758bae9831f8d53febf84434efd8d6df71a8494df960b"
+    ],
+    "docs/reports/alpha_atlas_v4_ranking_cohort_relative_experiment_proposal.v1.json": [
+      "000a0f8e2ba0fbaf563eb64dc3589fe4b2ae0695fd6c63fa8c536675d9b26f4d",
+      "000a0f8e2ba0fbaf563eb64dc3589fe4b2ae0695fd6c63fa8c536675d9b26f4d"
+    ],
+    "docs/reports/alpha_atlas_v4_ranking_cohort_relative_experiment_proposal.v1.md": [
+      "c1e948ca693dd50a8245f58384d40ca846a4dc2f635c9ecfec0fb2144f3f590f",
+      "c1e948ca693dd50a8245f58384d40ca846a4dc2f635c9ecfec0fb2144f3f590f"
+    ],
+    "docs/reports/alpha_atlas_v4_ranking_cohort_relative_experiment_proposal.v1.provenance.json": [
+      "feee773631926a9cf1beef5f05edce52b24a63b3902344c17fed4fd454157b28",
+      "feee773631926a9cf1beef5f05edce52b24a63b3902344c17fed4fd454157b28"
+    ],
+    "docs/reports/alpha_atlas_v4_ranking_zero_selection_closure.v1.json": [
+      "a6a85a1cffb4a7ac938686003aa0256b8d178baba2c9d3aac4dcda32ac1d4581",
+      "a6a85a1cffb4a7ac938686003aa0256b8d178baba2c9d3aac4dcda32ac1d4581"
+    ],
+    "docs/reports/alpha_atlas_v4_ranking_zero_selection_closure.v1.md": [
+      "42af821e22a36b6285743aa55d0ea11642cc38bdb33e116c235f27168a57d606",
+      "42af821e22a36b6285743aa55d0ea11642cc38bdb33e116c235f27168a57d606"
+    ],
+    "docs/reports/alpha_atlas_v4_shared_decision_cohort_feasibility.SHA256SUMS": [
+      "43d4958cf125535d4a7d71bf5c21d357de16e7cb145a5c594eeacf559f23c6ee",
+      "43d4958cf125535d4a7d71bf5c21d357de16e7cb145a5c594eeacf559f23c6ee"
+    ],
+    "docs/reports/alpha_atlas_v4_shared_decision_cohort_feasibility.json": [
+      "2c808015fd89997792b682a38135b7dedadb70a4459bd9c9e8689d3d5921d94e",
+      "2c808015fd89997792b682a38135b7dedadb70a4459bd9c9e8689d3d5921d94e"
+    ],
+    "docs/reports/alpha_atlas_v4_shared_decision_cohort_feasibility.md": [
+      "4edfd9eaa6ca7c02c9091e9ca588c5831ad64b440a8131b4d92255743deae408",
+      "4edfd9eaa6ca7c02c9091e9ca588c5831ad64b440a8131b4d92255743deae408"
+    ],
+    "docs/reports/alpha_atlas_v4_shared_decision_cohort_feasibility.provenance.json": [
+      "31b072f8068d83ae82cb22054af3edd049025c199cb2c1c9b580e79ed4fd846b",
+      "31b072f8068d83ae82cb22054af3edd049025c199cb2c1c9b580e79ed4fd846b"
+    ],
+    "docs/reports/alpha_atlas_v4_shared_decision_cohort_feasibility_closure.v1.SHA256SUMS": [
+      "f3eb35deca6614fdfec23d1aeb164a764ae70c6dca855753b750e633d4e3bed6",
+      "f3eb35deca6614fdfec23d1aeb164a764ae70c6dca855753b750e633d4e3bed6"
+    ],
+    "docs/reports/alpha_atlas_v4_shared_decision_cohort_feasibility_closure.v1.json": [
+      "d4b084bb8d377b13391ef934b4d191f5fdcfcb77a34f51a01afda34679bd1b39",
+      "d4b084bb8d377b13391ef934b4d191f5fdcfcb77a34f51a01afda34679bd1b39"
+    ],
+    "docs/reports/alpha_atlas_v4_shared_decision_cohort_feasibility_closure.v1.md": [
+      "97e76626feb90709db8519478e18936f9b23af25798baa04789a9ba35f781542",
+      "97e76626feb90709db8519478e18936f9b23af25798baa04789a9ba35f781542"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_a_implementation.v1.SHA256SUMS": [
+      "d169a18ffe603bf8356bbbbc9156440eed06d11b27ff48630e4fceebd29b0150",
+      "d169a18ffe603bf8356bbbbc9156440eed06d11b27ff48630e4fceebd29b0150"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_a_implementation.v1.json": [
+      "4c97ef7118f97e6b54f2c788e580b59c25f58bb2afb314044d2d2b125c13593e",
+      "4c97ef7118f97e6b54f2c788e580b59c25f58bb2afb314044d2d2b125c13593e"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_a_implementation.v1.md": [
+      "452bee74ed6b623dc10a7f4affac4de9c09dcd7566f711413dc249151d364649",
+      "452bee74ed6b623dc10a7f4affac4de9c09dcd7566f711413dc249151d364649"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_binder_repair.v1.SHA256SUMS": [
+      "5ba70ad316558963718b2c69a15e055685e295999f23a9a3a6cfdef7d8af6fb8",
+      "5ba70ad316558963718b2c69a15e055685e295999f23a9a3a6cfdef7d8af6fb8"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_binder_repair.v1.json": [
+      "ed44114a543ae844f4cc035a4403920d136c03d452d40ce967671b330aec3b59",
+      "ed44114a543ae844f4cc035a4403920d136c03d452d40ce967671b330aec3b59"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_binder_repair.v1.md": [
+      "8b6aa2d3a4abe3a0f96abeeca58d6808be826f5a0661b000a7a85c8d5edfa4c0",
+      "8b6aa2d3a4abe3a0f96abeeca58d6808be826f5a0661b000a7a85c8d5edfa4c0"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_continuation_owner_approval.v1.SHA256SUMS": [
+      "9b6618df6f39f94b0d04f9e35db7f43aedc439849ead37d69ba1ed0c0e65fd7e",
+      "9b6618df6f39f94b0d04f9e35db7f43aedc439849ead37d69ba1ed0c0e65fd7e"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_continuation_owner_approval.v1.json": [
+      "0c555c9e5b3273f449e1b12cf03d495a4fdd04c64755ecdb56a1e9bf959eda64",
+      "0c555c9e5b3273f449e1b12cf03d495a4fdd04c64755ecdb56a1e9bf959eda64"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_continuation_owner_approval.v1.md": [
+      "c5bd5d0e7f328acc74a594f0511c9007f9d1f5d8f6df989b8ca18c4d7976d187",
+      "c5bd5d0e7f328acc74a594f0511c9007f9d1f5d8f6df989b8ca18c4d7976d187"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_execution_authorization.proposed.v1.json": [
+      "bfabf5fb340dfa06e3d5ba38d05afc27988597abc191c2c9d5c51799ef2c06e9",
+      "bfabf5fb340dfa06e3d5ba38d05afc27988597abc191c2c9d5c51799ef2c06e9"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_execution_authorization.proposed.v2.json": [
+      "d2c64306e3d1531f01ab0b63d39553ca6082727041f76ca081619a68f56b1297",
+      "d2c64306e3d1531f01ab0b63d39553ca6082727041f76ca081619a68f56b1297"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_implementation.v1.SHA256SUMS": [
+      "1d4950f539329b281fb80b8f84340530ec60f7c0b76b60a649982c54726a4fab",
+      "1d4950f539329b281fb80b8f84340530ec60f7c0b76b60a649982c54726a4fab"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_implementation.v1.json": [
+      "ad243b417143a54c21e4c07c7d076018e2b480c6b746ca5a5936b8fa38e3d5d8",
+      "ad243b417143a54c21e4c07c7d076018e2b480c6b746ca5a5936b8fa38e3d5d8"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_implementation.v1.md": [
+      "e3f0ac12fe83188ed6f17776882e6c03bba1a3c8d65d36b72667112042ce4dc4",
+      "e3f0ac12fe83188ed6f17776882e6c03bba1a3c8d65d36b72667112042ce4dc4"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_monitor_synthetic.v1/SHA256SUMS": [
+      "07f444c42dba366e799c080906eb1ef7478654687139bcf22f1c097f19a32d1b",
+      "07f444c42dba366e799c080906eb1ef7478654687139bcf22f1c097f19a32d1b"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_monitor_synthetic.v1/observations.jsonl": [
+      "0b783c7cf985b6b3d3218137b8d65e1d9b9546bcb0401d91df86cb40fea961b8",
+      "0b783c7cf985b6b3d3218137b8d65e1d9b9546bcb0401d91df86cb40fea961b8"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_monitor_synthetic.v1/report.md": [
+      "a81cfbaa802a28da268b60a736280f981f0172116975d031f92af863a8c6594c",
+      "a81cfbaa802a28da268b60a736280f981f0172116975d031f92af863a8c6594c"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_monitor_synthetic.v1/summary.json": [
+      "9dee6782815c6bee4124612958dbb422ab5322a4797e2a03db2f1548e8b46f90",
+      "9dee6782815c6bee4124612958dbb422ab5322a4797e2a03db2f1548e8b46f90"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_monitoring_implementation.v1.md": [
+      "c935e505e9c1155556f979ced235a1fa509880f5bc3a67ec509b2d02dfa89c4c",
+      "c935e505e9c1155556f979ced235a1fa509880f5bc3a67ec509b2d02dfa89c4c"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_narrow_guidance_execution_package.v1.SHA256SUMS": [
+      "50c5744a40c8e82f94736920e4c0d799f804aaeb2f50a1ddf2a71efd64cd3832",
+      "50c5744a40c8e82f94736920e4c0d799f804aaeb2f50a1ddf2a71efd64cd3832"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_narrow_guidance_execution_package.v1.json": [
+      "984b214ffd4c49fb2efbc5393f6db7d8ab1ef53ba07e12e2a70898f3c7d369e8",
+      "984b214ffd4c49fb2efbc5393f6db7d8ab1ef53ba07e12e2a70898f3c7d369e8"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_narrow_guidance_execution_package.v1.md": [
+      "bde25c94a1582e6d476915c16e091d49619ed105f20f4753793ba952d95bc92c",
+      "bde25c94a1582e6d476915c16e091d49619ed105f20f4753793ba952d95bc92c"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_completion.v1.SHA256SUMS": [
+      "0ed7b5393cf3145fec38ba89f92c5ba764285563b0e8bbab8bbcc469a5457778",
+      "0ed7b5393cf3145fec38ba89f92c5ba764285563b0e8bbab8bbcc469a5457778"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_completion.v1.json": [
+      "78c7e18002f684ba364074e307fc8c83d2f36967e5d5b286fcf1c257aecd3f41",
+      "78c7e18002f684ba364074e307fc8c83d2f36967e5d5b286fcf1c257aecd3f41"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_completion.v1.md": [
+      "d45ac7164b3e4d422ea97f097f1b9388dc37abf385bd9e1c31d61a91a293942c",
+      "d45ac7164b3e4d422ea97f097f1b9388dc37abf385bd9e1c31d61a91a293942c"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_execution_authorization.proposed.v1.json": [
+      "cdaa0f323f36a32bc100320a93abda5dc99b5ffea3ff7b721d32edef4c88d021",
+      "cdaa0f323f36a32bc100320a93abda5dc99b5ffea3ff7b721d32edef4c88d021"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_proxy_acceptance.v1.json": [
+      "9bef7795c582e40ce17f48963fd513a5a46b2ea0a6d25af656fb3da00aaee2e1",
+      "9bef7795c582e40ce17f48963fd513a5a46b2ea0a6d25af656fb3da00aaee2e1"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_purpose_clarification.v1.json": [
+      "6bb84d9acfae889ee2be6ec3c9d202e079256b361f0d05f24dff5d92399361ef",
+      "6bb84d9acfae889ee2be6ec3c9d202e079256b361f0d05f24dff5d92399361ef"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_sector_proxy_binding.accepted.v1.json": [
+      "9613f67239d0297cc148fbeb1260eed28bfd1b625ccc58c74061b156df5b84bf",
+      "9613f67239d0297cc148fbeb1260eed28bfd1b625ccc58c74061b156df5b84bf"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_verification_manifest.v1.json": [
+      "de6c1b13f978421947eb93ed64439fd50780ca20faa1741a10af4786b99dbb4e",
+      "de6c1b13f978421947eb93ed64439fd50780ca20faa1741a10af4786b99dbb4e"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_verification_review_package.v1.SHA256SUMS": [
+      "e7e6d8794c2bf26135dabebf1d04d8d29843bb8b2fbdc1beb9a6bf6616a5a045",
+      "e7e6d8794c2bf26135dabebf1d04d8d29843bb8b2fbdc1beb9a6bf6616a5a045"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_verification_review_package.v1.json": [
+      "8c63c900801dd9e32dfd918f0417bd3ad48e6ef8d1a38c8e720b225468e7c853",
+      "8c63c900801dd9e32dfd918f0417bd3ad48e6ef8d1a38c8e720b225468e7c853"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_operational_verification_review_package.v1.md": [
+      "37b91e583a3b23250d6c1667d6a4b98aec23895cc08b5ca6a413a4abefb091b6",
+      "37b91e583a3b23250d6c1667d6a4b98aec23895cc08b5ca6a413a4abefb091b6"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_binding.v1.SHA256SUMS": [
+      "e5f3bfe698d10fe36a7f8c71c6289183e6637f3df759ecaa13bee6e0fa27e808",
+      "e5f3bfe698d10fe36a7f8c71c6289183e6637f3df759ecaa13bee6e0fa27e808"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_binding.v1.json": [
+      "878e2b3738e9a1eb1606e09eea8707bbca523b8302f35716a8c6581c947eb845",
+      "878e2b3738e9a1eb1606e09eea8707bbca523b8302f35716a8c6581c947eb845"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_binding.v1.md": [
+      "7aabe8e48b04322db7d14cb3f6e0553144b531f3bae4908bcdf7bfafce53db7b",
+      "7aabe8e48b04322db7d14cb3f6e0553144b531f3bae4908bcdf7bfafce53db7b"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_execution_approval.v1.SHA256SUMS": [
+      "6afeba39f1343504e3d0be702f0a8714df413668b01d0e992d146c55e7f44ca4",
+      "6afeba39f1343504e3d0be702f0a8714df413668b01d0e992d146c55e7f44ca4"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_execution_approval.v1.json": [
+      "358845d064c34ad21d51523648b52be10f9cff6e7ee6352a0d71ee198d88428d",
+      "358845d064c34ad21d51523648b52be10f9cff6e7ee6352a0d71ee198d88428d"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_execution_approval.v1.md": [
+      "ad00365815d326e8b520daf12c6a7efe360a45a7523a12614cb4bea03f2d960f",
+      "ad00365815d326e8b520daf12c6a7efe360a45a7523a12614cb4bea03f2d960f"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_proxy_acceptance.v1.SHA256SUMS": [
+      "6ed0771e7956b56bf770bb7e211e4f2ee3a1c6b615cfcada7bf43fc44091af99",
+      "6ed0771e7956b56bf770bb7e211e4f2ee3a1c6b615cfcada7bf43fc44091af99"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_proxy_acceptance.v1.json": [
+      "b4f12c0187617f5565d952321f4514d5fb7b54c477e2f482469af8259535de29",
+      "b4f12c0187617f5565d952321f4514d5fb7b54c477e2f482469af8259535de29"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_proxy_acceptance.v1.md": [
+      "25b3172092436f1cb813e51668870dce39cb17c7c6f5cef180b27c9de16f1e8a",
+      "25b3172092436f1cb813e51668870dce39cb17c7c6f5cef180b27c9de16f1e8a"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_review_package.v1.SHA256SUMS": [
+      "be0f037177284bda93544ca4cef37b925a36c97f15ef341e7bc08f0fc624e37f",
+      "be0f037177284bda93544ca4cef37b925a36c97f15ef341e7bc08f0fc624e37f"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_review_package.v1.json": [
+      "125e03b7a848352059888f04afd68e9224e2a4bb9c1c334e4b6fd8c6fc1bf4e8",
+      "125e03b7a848352059888f04afd68e9224e2a4bb9c1c334e4b6fd8c6fc1bf4e8"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_owner_review_package.v1.md": [
+      "cb927e9f5619b55137765be962457f25fc84e054cb1d6af4b96a5c1d64067782",
+      "cb927e9f5619b55137765be962457f25fc84e054cb1d6af4b96a5c1d64067782"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_provider_normalization_repair.v1.SHA256SUMS": [
+      "2a356c2a4eeb6673b98c425992940595ac62ae3df01bf6e91a657162e34c8052",
+      "2a356c2a4eeb6673b98c425992940595ac62ae3df01bf6e91a657162e34c8052"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_provider_normalization_repair.v1.json": [
+      "3cda042fcfe62d1880bc09cd709f38bfe1cecf9125414f264934958638d86f6d",
+      "3cda042fcfe62d1880bc09cd709f38bfe1cecf9125414f264934958638d86f6d"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_provider_normalization_repair.v1.md": [
+      "b51735824fa7cf804aca40530fccc8278162bab65abbac95a0259294241d78dd",
+      "b51735824fa7cf804aca40530fccc8278162bab65abbac95a0259294241d78dd"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_replay_closure.v1.md": [
+      "73f0bbf3815539d263b7503b3d06ed1de74dd40c744f22814852fb2b4457717a",
+      "73f0bbf3815539d263b7503b3d06ed1de74dd40c744f22814852fb2b4457717a"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_resource_interference_reconciliation.v1.md": [
+      "d48dccb2e4b39277d708e69a1f615cc165d05397bde6503cb1a72925bab978ae",
+      "d48dccb2e4b39277d708e69a1f615cc165d05397bde6503cb1a72925bab978ae"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_runtime_config.owner-bound.v1.SHA256SUMS": [
+      "18645e3ad298fe75708b04a0720e86c77dd05cd6f80e1ca3ee62a6cfb53fa9b8",
+      "18645e3ad298fe75708b04a0720e86c77dd05cd6f80e1ca3ee62a6cfb53fa9b8"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_runtime_config.owner-bound.v1.json": [
+      "0b7ef94a1a3ff023f01466a94e1b53d321608ff6c5e968e4a802d246b03c0f28",
+      "0b7ef94a1a3ff023f01466a94e1b53d321608ff6c5e968e4a802d246b03c0f28"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_runtime_config.v1.json": [
+      "860e916a0d2152c603f26f0f0438308539aa4b7ede704639bd731755c9ff9463",
+      "860e916a0d2152c603f26f0f0438308539aa4b7ede704639bd731755c9ff9463"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_sector_proxy_binding.accepted.v2.json": [
+      "a6cf01746642cbc956a5f6affd0c4e425536bf2e84ed89614adc121a80b1454d",
+      "a6cf01746642cbc956a5f6affd0c4e425536bf2e84ed89614adc121a80b1454d"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_sector_proxy_binding.proposed.v1.json": [
+      "9e6937103bfbec524536047d83b16fbd8f42c79c7843e5f7c05d97d36a92d079",
+      "9e6937103bfbec524536047d83b16fbd8f42c79c7843e5f7c05d97d36a92d079"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_sector_proxy_clarification.v1.json": [
+      "35109bd3b4836bf73cd39f785b0142c587f61fd5295a2fdf8295d62c6ba6c2e6",
+      "35109bd3b4836bf73cd39f785b0142c587f61fd5295a2fdf8295d62c6ba6c2e6"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_sector_terms_evidence.v1.SHA256SUMS": [
+      "58b050bfd7e534c97507a504fb04d8efa60be4b949a0f80053ed2cd015fbd884",
+      "58b050bfd7e534c97507a504fb04d8efa60be4b949a0f80053ed2cd015fbd884"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_sector_terms_evidence.v1.json": [
+      "7bcddca0ee4ef95e91fa38f1b4abdba94ba5aac28c192ca9011fe3ed93d9c284",
+      "7bcddca0ee4ef95e91fa38f1b4abdba94ba5aac28c192ca9011fe3ed93d9c284"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_sector_terms_evidence.v1.md": [
+      "82691ce30a8ce63422a4a9c82bed010f4ca33df1cadb43187c2490ec6d109378",
+      "82691ce30a8ce63422a4a9c82bed010f4ca33df1cadb43187c2490ec6d109378"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_setup_package.v1.SHA256SUMS": [
+      "e847331a9b6ec6c1a85987cdb411886710f799295471025d657a4390aff1cf77",
+      "e847331a9b6ec6c1a85987cdb411886710f799295471025d657a4390aff1cf77"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_setup_package.v1.json": [
+      "3524360467fbd47a3eeb7dfbd4252d82dfda9b407354a2807268d6acb5ba5a79",
+      "3524360467fbd47a3eeb7dfbd4252d82dfda9b407354a2807268d6acb5ba5a79"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_setup_package.v1.md": [
+      "b9529dd962b9c4cc92341907840d6d0b8eff66e6f54722a9f24251f21da87dcf",
+      "b9529dd962b9c4cc92341907840d6d0b8eff66e6f54722a9f24251f21da87dcf"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_startup_recovery_repair.v1.SHA256SUMS": [
+      "dc84a0fb313c1ac33214c49c25a861367369bd90fbc96ce9c07f5d0f3f337906",
+      "dc84a0fb313c1ac33214c49c25a861367369bd90fbc96ce9c07f5d0f3f337906"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_startup_recovery_repair.v1.json": [
+      "846a484d67a88631c39262f8529af74e1ed8b9a54cdda00c175a7c5695a1e771",
+      "846a484d67a88631c39262f8529af74e1ed8b9a54cdda00c175a7c5695a1e771"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_startup_recovery_repair.v1.md": [
+      "ec39b801115237c03aebf7343f14f7ca1ebf626ad826f75c8ecac447936794f0",
+      "ec39b801115237c03aebf7343f14f7ca1ebf626ad826f75c8ecac447936794f0"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_synthetic_validation.v1.json": [
+      "3873e91448d9e676a2afa3fc5fccd729c886906df96821f3a6e6a9586fa5e911",
+      "3873e91448d9e676a2afa3fc5fccd729c886906df96821f3a6e6a9586fa5e911"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_synthetic_validation.v1.md": [
+      "d1d5190ff442cf8381f4b9a7065c0a5fe4d925ebfbf673db3600f0c993c7bea3",
+      "d1d5190ff442cf8381f4b9a7065c0a5fe4d925ebfbf673db3600f0c993c7bea3"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_verification_manifest.v1.json": [
+      "ef391a01d97a3f170b434ea04022dff16922b13be677ba68996fad229a219996",
+      "ef391a01d97a3f170b434ea04022dff16922b13be677ba68996fad229a219996"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_verification_manifest.v2.json": [
+      "f2d1ed7817123656930a4d36560f5e2c6f9d9a87e70cd22d4aeaabeca045ef88",
+      "f2d1ed7817123656930a4d36560f5e2c6f9d9a87e70cd22d4aeaabeca045ef88"
+    ],
+    "docs/reports/alpha_atlas_v4_stage_b_verification_manifest.v3.json": [
+      "c7d06f54aa18d4c3bd52c29e9c7423605e6919a076f29ba24dcfa7e61eecf113",
+      "c7d06f54aa18d4c3bd52c29e9c7423605e6919a076f29ba24dcfa7e61eecf113"
+    ],
+    "docs/reports/alpha_atlas_v4_temporal_split_diagnostics.md": [
+      "75f27f40effcb188ce7dbc2efa06d8ca38d416820d328ed906c5f4dac99074de",
+      "75f27f40effcb188ce7dbc2efa06d8ca38d416820d328ed906c5f4dac99074de"
+    ],
+    "docs/reports/alpha_atlas_v4_track_b_timestamp_leakage_diagnostics.md": [
+      "198b14b0ed9dae76ec6bb4522d3d1c07f3c6c0214c9686009513b600501f7a4f",
+      "198b14b0ed9dae76ec6bb4522d3d1c07f3c6c0214c9686009513b600501f7a4f"
+    ],
+    "docs/reports/alpha_atlas_v4_track_b_workflow_integration.md": [
+      "eb1b9f56136c1a6684252c26a41e6399a6f6327b2cad012764b1fc27dfd090ca",
+      "eb1b9f56136c1a6684252c26a41e6399a6f6327b2cad012764b1fc27dfd090ca"
+    ],
+    "docs/reports/daily_report_2026-04-01.md": [
+      "858624fcc3822c602d93dc0e8cddcf501e115afe5fd68e62a78e829b0b778681",
+      "858624fcc3822c602d93dc0e8cddcf501e115afe5fd68e62a78e829b0b778681"
+    ],
+    "docs/reports/daily_report_2026-04-02.md": [
+      "b36207850ee43b69b360bf728058f4d93976feb2b29bb9d1aebcaa851b6ba752",
+      "b36207850ee43b69b360bf728058f4d93976feb2b29bb9d1aebcaa851b6ba752"
+    ],
+    "docs/reports/moneybot_stream_portfolio_offline_investigation_2026-10-09.md": [
+      "47da3c9dacbfa388ab61b5637805d3f9cb7126d6d528c283ba9489d25c794b49",
+      "47da3c9dacbfa388ab61b5637805d3f9cb7126d6d528c283ba9489d25c794b49"
+    ],
+    "docs/reports/moneybot_stream_portfolio_reliability_repairs_2026-10-09.md": [
+      "e923b675c671549d824337f225f64f17107f7e834e0c5931d1a0090f7d18af35",
+      "e923b675c671549d824337f225f64f17107f7e834e0c5931d1a0090f7d18af35"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_alpha_atlas_integrity_verification.json": [
+      "f1ae97a6b40efa4928e0cefb66424b957dcf059271c8f39563f26d3010fcb4e6",
+      "f1ae97a6b40efa4928e0cefb66424b957dcf059271c8f39563f26d3010fcb4e6"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_authority_and_lineage_assessment.md": [
+      "1e0950ff3852279a7fb4eb37d3bdcf69385d48dd1c816fb8f31cb58710ad8030",
+      "1e0950ff3852279a7fb4eb37d3bdcf69385d48dd1c816fb8f31cb58710ad8030"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_change_manifest.json": [
+      "9f0b63b179a6f579da90b6b95f5285bd81d80b60c3da51b45dbfa3a40d580e94",
+      "9f0b63b179a6f579da90b6b95f5285bd81d80b60c3da51b45dbfa3a40d580e94"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_evidence_manifest.json": [
+      "ee613936df2df4006ffc24e27f5c217ebecb2afe5f0ebdadd74f8a8e475daebc",
+      "ee613936df2df4006ffc24e27f5c217ebecb2afe5f0ebdadd74f8a8e475daebc"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_implementation_report.md": [
+      "00b55cea0f061e4a2d92370b47afde20e27f0bfdb24700514370b9e0016b0e27",
+      "00b55cea0f061e4a2d92370b47afde20e27f0bfdb24700514370b9e0016b0e27"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_model_profiles.json": [
+      "3bf0fa68751049eaa7cac18dd19cbc855bcf22044458ca93d5049402398cce1f",
+      "3bf0fa68751049eaa7cac18dd19cbc855bcf22044458ca93d5049402398cce1f"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_offline_validation_results.json": [
+      "45ba30fdbcbdaeab229bd7dcee4394d8e7fc6697cab001e266b954e0f5b3663e",
+      "45ba30fdbcbdaeab229bd7dcee4394d8e7fc6697cab001e266b954e0f5b3663e"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_owner_configuration_evidence.json": [
+      "6e6cc33ee187ccda2aac2d12126caf691e78b34a0636836635897339e67f5c5a",
+      "6e6cc33ee187ccda2aac2d12126caf691e78b34a0636836635897339e67f5c5a"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_remaining_gates.md": [
+      "b1c66f8ecdca12b67695d61141ead3359efa6040483852b56797b5d35f534531",
+      "b1c66f8ecdca12b67695d61141ead3359efa6040483852b56797b5d35f534531"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_render_cutover_plan.md": [
+      "5f5e79525ab161a2366177966a37e4e1b7fa3e760456fce86328ab0335b43a10",
+      "5f5e79525ab161a2366177966a37e4e1b7fa3e760456fce86328ab0335b43a10"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_rollback_verification.md": [
+      "0104c6577bb8b2b132ddd4f6e131de5e759f3128f6903e1d0a675ce666cb414a",
+      "0104c6577bb8b2b132ddd4f6e131de5e759f3128f6903e1d0a675ce666cb414a"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_benchmark_protocol.md": [
+      "393bd0969f4de41f49837aa1cd630b0341f47adbd11b593391ce46b7752cf317",
+      "393bd0969f4de41f49837aa1cd630b0341f47adbd11b593391ce46b7752cf317"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_evidence_manifest.json": [
+      "1382312c300f3842ca327c2dc77a4fa2e666fec7da73db02727446095c31c488",
+      "1382312c300f3842ca327c2dc77a4fa2e666fec7da73db02727446095c31c488"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_gc_and_timing_diagnostics.json": [
+      "c6e272fcb190936c53d05cf5963623cdd08b568bfff3157da349fb0cd6e7ff0c",
+      "c6e272fcb190936c53d05cf5963623cdd08b568bfff3157da349fb0cd6e7ff0c"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_integrity_verification.json": [
+      "0bbf727b62b7c75062e2473c3bd553fc96cdfe3ca00ef7c5dcbe28aa8653b11f",
+      "0bbf727b62b7c75062e2473c3bd553fc96cdfe3ca00ef7c5dcbe28aa8653b11f"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_matched_benchmark_raw_samples.json": [
+      "08d63e07448087d0e55d381a338fce4d39ae1ef4a1527e4701807f2a9a5587f4",
+      "08d63e07448087d0e55d381a338fce4d39ae1ef4a1527e4701807f2a9a5587f4"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_original_gate_results.json": [
+      "d607a83214e1f2bc1918a1525e08680e49bb27a3a16a24866ec52166fbc714d3",
+      "d607a83214e1f2bc1918a1525e08680e49bb27a3a16a24866ec52166fbc714d3"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_performance_investigation.md": [
+      "ea5f77648253ea05c3b471f68cdb5ed3dc7ae4f3ce6d01dbda614696b1872f09",
+      "ea5f77648253ea05c3b471f68cdb5ed3dc7ae4f3ce6d01dbda614696b1872f09"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_regression_results.json": [
+      "ce7dbc9960f8a01f5e8b9a2e059c13193af79bbacd7d95dad48337f4faf0f03e",
+      "ce7dbc9960f8a01f5e8b9a2e059c13193af79bbacd7d95dad48337f4faf0f03e"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_remaining_gates.md": [
+      "3657d5647779ae7e42f5766b5e4a6b1efd045be9f9c504385e232a0eea431a21",
+      "3657d5647779ae7e42f5766b5e4a6b1efd045be9f9c504385e232a0eea431a21"
+    ],
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_root_cause_assessment.md": [
+      "76a7632cbdc45f372a71e5f61c4da2be8bbfd0235314610e8fbd827385156aaa",
+      "76a7632cbdc45f372a71e5f61c4da2be8bbfd0235314610e8fbd827385156aaa"
+    ],
+    "docs/reports/portfolio_ai_benchmark_baseline.json": [
+      "c5470148180e75ca2e7fb4ab7ca6b6f4e54031db4763946c8aa895fa5fa920bf",
+      "c5470148180e75ca2e7fb4ab7ca6b6f4e54031db4763946c8aa895fa5fa920bf"
+    ],
+    "docs/reports/portfolio_ai_benchmark_realistic_baseline.json": [
+      "3f31a5c0f06b75d8baa3c151865af24c7bec5247512ab98f901f3ed3ea37bdab",
+      "3f31a5c0f06b75d8baa3c151865af24c7bec5247512ab98f901f3ed3ea37bdab"
+    ],
+    "docs/reports/portfolio_ai_benchmark_realistic_repair.json": [
+      "aa9de8b9333d5e2a0a9e28de8916444e23f8d1a690fa145fb07cddcafd8bd89e",
+      "aa9de8b9333d5e2a0a9e28de8916444e23f8d1a690fa145fb07cddcafd8bd89e"
+    ],
+    "docs/reports/portfolio_ai_benchmark_repair.json": [
+      "e89b364af00667ce57a60c270ae1297bbe47523c5a82767a8f3fcc3f81cab720",
+      "e89b364af00667ce57a60c270ae1297bbe47523c5a82767a8f3fcc3f81cab720"
+    ],
+    "docs/reports/portfolio_ai_latency_repair.md": [
+      "6725bfb166c2da0d9213564af6f6d45d91404fcc6a765ce64a4accec842c34ac",
+      "6725bfb166c2da0d9213564af6f6d45d91404fcc6a765ce64a4accec842c34ac"
+    ],
+    "docs/reports/portfolio_ai_validation.json": [
+      "18c05f32e0ef6ba2e7a8b10607302aa00d6e95ebb340817af9a33c4463a854d7",
+      "18c05f32e0ef6ba2e7a8b10607302aa00d6e95ebb340817af9a33c4463a854d7"
+    ],
+    "docs/reports/portfolio_latency_after_pr667.md": [
+      "cd2849449b66f72a328f5546419d4c923ddf41f58e77180a66b3cbadcbecda72",
+      "cd2849449b66f72a328f5546419d4c923ddf41f58e77180a66b3cbadcbecda72"
+    ],
+    "docs/reports/portfolio_timing_validation.json": [
+      "39a6158bfb5327bb69c14e769e071136e1521ff03529a5ba1565224d14c09d8a",
+      "39a6158bfb5327bb69c14e769e071136e1521ff03529a5ba1565224d14c09d8a"
+    ],
+    "docs/reports/portfolio_watchlist_latency_benchmarks.json": [
+      "80aebc81829a8367b4195e61e5229238f8847e0b5cfb6fc59adf1ee2a3398e15",
+      "80aebc81829a8367b4195e61e5229238f8847e0b5cfb6fc59adf1ee2a3398e15"
+    ],
+    "docs/reports/portfolio_watchlist_latency_investigation.md": [
+      "615207a4b25c6328df8f7f3d06545710ecdbcc570e73f87df36438c3e0bc26fc",
+      "615207a4b25c6328df8f7f3d06545710ecdbcc570e73f87df36438c3e0bc26fc"
+    ],
+    "docs/reports/target_score_alignment_review.SHA256SUMS": [
+      "b898a9d7a567599291ea1fcf1aa2b91cd7f02b31b47b20521ad59d3cce951c85",
+      "b898a9d7a567599291ea1fcf1aa2b91cd7f02b31b47b20521ad59d3cce951c85"
+    ],
+    "docs/reports/target_score_alignment_review.json": [
+      "c8d3138c95ff9b5f84e7aafda1b08c8587605699a61e927426e362289b21274b",
+      "c8d3138c95ff9b5f84e7aafda1b08c8587605699a61e927426e362289b21274b"
+    ],
+    "docs/reports/target_score_alignment_review.md": [
+      "8682ca8a17219fe0f815f0e899bb048f2bf2ee3ccfedb4d30d4e22ec9da39e8d",
+      "8682ca8a17219fe0f815f0e899bb048f2bf2ee3ccfedb4d30d4e22ec9da39e8d"
+    ],
+    "docs/track_b_rollout_notes.md": [
+      "8f410f683dcf543fd32222b3ddee820cdc1f33ac5d2e9746d75ac106997289d3",
+      "8f410f683dcf543fd32222b3ddee820cdc1f33ac5d2e9746d75ac106997289d3"
+    ],
+    "docs/user-profile-realtime/01-current-state.md": [
+      "ccc79541d1cd9ae4652c9994a6f5359a134d6bc15ce58b9fdacfa2d8c5646b68",
+      "ccc79541d1cd9ae4652c9994a6f5359a134d6bc15ce58b9fdacfa2d8c5646b68"
+    ],
+    "docs/user-profile-realtime/02-profile-closeout.md": [
+      "5f47f51dc691f46d59695c124ebd55d0cf04c3b1c0f1770d57cb006381851243",
+      "5f47f51dc691f46d59695c124ebd55d0cf04c3b1c0f1770d57cb006381851243"
+    ],
+    "docs/user-profile-realtime/03-massive-rest-foundation.md": [
+      "9ec3f0f59ba0cf09383960eece4709af0e79a2e1bbc9e402a7ea5fc3ad6470a6",
+      "9ec3f0f59ba0cf09383960eece4709af0e79a2e1bbc9e402a7ea5fc3ad6470a6"
+    ],
+    "docs/user-profile-realtime/04-realtime-stream-worker.md": [
+      "90c35ead58e0351a1097d4ff00eea994b39bdb49f04fd6433f3c5035254e0348",
+      "90c35ead58e0351a1097d4ff00eea994b39bdb49f04fd6433f3c5035254e0348"
+    ],
+    "docs/user-profile-realtime/05-live-ui-and-alerts.md": [
+      "76aa7b1bad4067a5698a2bf39dafd7d80ca09a42a5271918d26126b0808d744d",
+      "76aa7b1bad4067a5698a2bf39dafd7d80ca09a42a5271918d26126b0808d744d"
+    ],
+    "docs/user-profile-realtime/06-history-validation-rollout.md": [
+      "bc04b652fa349f65173c13493273389c9e4bbf4b97adbc19b4281cdaf2276d89",
+      "bc04b652fa349f65173c13493273389c9e4bbf4b97adbc19b4281cdaf2276d89"
+    ],
+    "docs/user-profile-realtime/README.md": [
+      "29dbeb026900eb1ecd9b69e30dc31b2a4f916dd76f01c910275af4906ccfd8ac",
+      "29dbeb026900eb1ecd9b69e30dc31b2a4f916dd76f01c910275af4906ccfd8ac"
+    ],
+    "docs/user_profile_realtime_roadmap.md": [
+      "2e95b7a75f12fc38306bb0679fca8516c5eb1ec0e9b2c559d65a1ae6b8425e62",
+      "2e95b7a75f12fc38306bb0679fca8516c5eb1ec0e9b2c559d65a1ae6b8425e62"
+    ],
+    "instance/moneybot.db": [
+      "0b1a133e69620f1c394127c8a27d53c204ff9758188b2fa08efcd4198e4cf512",
+      "0b1a133e69620f1c394127c8a27d53c204ff9758188b2fa08efcd4198e4cf512"
+    ],
+    "migrations/README": [
+      "7454f01d7d533e24456c5a2bb9912c9de6ee09aed757d35a6dd9564566cddfef",
+      "7454f01d7d533e24456c5a2bb9912c9de6ee09aed757d35a6dd9564566cddfef"
+    ],
+    "migrations/alembic.ini": [
+      "1bb4b18a1dbf40526d41e30faa98076e068b14bc868d8a9fcc6e3fb0548547d0",
+      "1bb4b18a1dbf40526d41e30faa98076e068b14bc868d8a9fcc6e3fb0548547d0"
+    ],
+    "migrations/env.py": [
+      "f70b01d13b021b94aeaf3fd78b38e2e08b60b2ad291efc905a9f3aa9e11d5d28",
+      "f70b01d13b021b94aeaf3fd78b38e2e08b60b2ad291efc905a9f3aa9e11d5d28"
+    ],
+    "migrations/script.py.mako": [
+      "7c745dce614891045783ba197cc925074547c8fc0d629098eb2e1dd818e6f19d",
+      "7c745dce614891045783ba197cc925074547c8fc0d629098eb2e1dd818e6f19d"
+    ],
+    "migrations/versions/.gitkeep": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "migrations/versions/20260607_01_add_investor_profiles.py": [
+      "994566325945a9d761f1ac6ac54b1c33b82ba90dd2fa4e36b65f1cb62b655b9d",
+      "994566325945a9d761f1ac6ac54b1c33b82ba90dd2fa4e36b65f1cb62b655b9d"
+    ],
+    "migrations/versions/20260908_01_portfolio_lot_ledger.py": [
+      "f05cfc3f130fe26724380eb06bdec3b11292f55c058d1d9808fd703daf02b7d3",
+      "f05cfc3f130fe26724380eb06bdec3b11292f55c058d1d9808fd703daf02b7d3"
+    ],
+    "migrations/versions/20260909_01_remove_legacy_lot_unique.py": [
+      "7c65ce56550f918098bab2f74e578d6d52a4436d86545fcb83e194bea9a7b008",
+      "7c65ce56550f918098bab2f74e578d6d52a4436d86545fcb83e194bea9a7b008"
+    ],
+    "migrations/versions/20260910_01_force_remove_lot_unique.py": [
+      "d74ddab130b7c7283d3e5c35a08a74e5aff23b24bb43d85faf939677e3674082",
+      "d74ddab130b7c7283d3e5c35a08a74e5aff23b24bb43d85faf939677e3674082"
+    ],
+    "moneybot/__init__.py": [
+      "1ff4d3f614a0992ec82b5b1b45b23ce0c06a1d88c5d7908f10e5951eed621b0c",
+      "1ff4d3f614a0992ec82b5b1b45b23ce0c06a1d88c5d7908f10e5951eed621b0c"
+    ],
+    "moneybot/__pycache__/__init__.cpython-311.pyc": [
+      "41bdfb7aaa0d9a39309b265038a81d116925cb2e471014057f7f7bd34530cada",
+      "41bdfb7aaa0d9a39309b265038a81d116925cb2e471014057f7f7bd34530cada"
+    ],
+    "moneybot/__pycache__/extensions.cpython-311.pyc": [
+      "33e1125ec77044f797411069b0dc937f4f211fcb9f48b33a99d6e66d67c702e3",
+      "33e1125ec77044f797411069b0dc937f4f211fcb9f48b33a99d6e66d67c702e3"
+    ],
+    "moneybot/__pycache__/models.cpython-311.pyc": [
+      "7eeffb8072889a48ee0f76baf85144d94a86d8d68b006d3fafe0dd19c16c2b0a",
+      "7eeffb8072889a48ee0f76baf85144d94a86d8d68b006d3fafe0dd19c16c2b0a"
+    ],
+    "moneybot/api.py": [
+      "557579495f3e5a2e59b001e056fddec98903361f304199be2f2cb1e33c3411e3",
+      "557579495f3e5a2e59b001e056fddec98903361f304199be2f2cb1e33c3411e3"
+    ],
+    "moneybot/app_factory.py": [
+      "6c548526171c0e12c9036da0b184d8bcce93c9716badbaa2950fba77f1785d6d",
+      "6c548526171c0e12c9036da0b184d8bcce93c9716badbaa2950fba77f1785d6d"
+    ],
+    "moneybot/extensions.py": [
+      "f14991779cde2316bc965e6fe23a6406509780afc5bb565eb75e5f668b6bcd89",
+      "f14991779cde2316bc965e6fe23a6406509780afc5bb565eb75e5f668b6bcd89"
+    ],
+    "moneybot/models.py": [
+      "f9e6ec29f91996f67b54a1d7df77526dc77f3c535429ebb24908ce47e1668820",
+      "f9e6ec29f91996f67b54a1d7df77526dc77f3c535429ebb24908ce47e1668820"
+    ],
+    "moneybot/services/__init__.py": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "moneybot/services/__pycache__/__init__.cpython-311.pyc": [
+      "1a626142f25a663f9a2742bd9ffd15696d953899dcfb54d46620abb31c849985",
+      "1a626142f25a663f9a2742bd9ffd15696d953899dcfb54d46620abb31c849985"
+    ],
+    "moneybot/services/__pycache__/ai_advisor.cpython-311.pyc": [
+      "656470bafb68b1c25c23bdf8a9322c996184cb126f15c49d8f4aa94337033769",
+      "656470bafb68b1c25c23bdf8a9322c996184cb126f15c49d8f4aa94337033769"
+    ],
+    "moneybot/services/__pycache__/model_metadata.cpython-311.pyc": [
+      "31efb50ef835e84ae1de8e39044abe665fe1c4beea9cec81f33b66c21ada87a2",
+      "31efb50ef835e84ae1de8e39044abe665fe1c4beea9cec81f33b66c21ada87a2"
+    ],
+    "moneybot/services/__pycache__/outcome_tracking.cpython-311.pyc": [
+      "1a7aa50f9ad93062b5527ac1ff27d442a310b7bd85a03bd1fd03c01cbed5b927",
+      "1a7aa50f9ad93062b5527ac1ff27d442a310b7bd85a03bd1fd03c01cbed5b927"
+    ],
+    "moneybot/services/ai_advisor.py": [
+      "6533f84002ff0ad99a4357e65efab76f51e5de24074ae609b84b7ce9a7447e85",
+      "6533f84002ff0ad99a4357e65efab76f51e5de24074ae609b84b7ce9a7447e85"
+    ],
+    "moneybot/services/alpha_atlas_feature_contract.py": [
+      "bfe30ba4a8441ed4556c8f907a42fb1742a80951e43d2dbb24fd942446cab946",
+      "bfe30ba4a8441ed4556c8f907a42fb1742a80951e43d2dbb24fd942446cab946"
+    ],
+    "moneybot/services/alpha_atlas_v31_quantitative.py": [
+      "51005fa69032504da37049fef49c6f35bde87e988925fba5d94f8044ef8afef8",
+      "51005fa69032504da37049fef49c6f35bde87e988925fba5d94f8044ef8afef8"
+    ],
+    "moneybot/services/alpha_atlas_v3_features.py": [
+      "aaf71c5b86ce1bb55e154a688463dbef36e279f0ab0c6726401c88c55f8ba3c9",
+      "aaf71c5b86ce1bb55e154a688463dbef36e279f0ab0c6726401c88c55f8ba3c9"
+    ],
+    "moneybot/services/alpha_atlas_v4_acquisition.py": [
+      "81292b4a7a177a0a1cc31ae137ed567d1ab9f8c9a7b49076e2177a44628604d1",
+      "81292b4a7a177a0a1cc31ae137ed567d1ab9f8c9a7b49076e2177a44628604d1"
+    ],
+    "moneybot/services/alpha_atlas_v4_baseline_registration.py": [
+      "f15cbc42d50db716d424d88e1fac2b2a8077f9352fab19fcadaec08fc98d07d8",
+      "f15cbc42d50db716d424d88e1fac2b2a8077f9352fab19fcadaec08fc98d07d8"
+    ],
+    "moneybot/services/alpha_atlas_v4_canonical_observations.py": [
+      "213b07d9cc8badf1913d15ebcd61d17065b4a9d0a13213b8362874db50eb2ed3",
+      "213b07d9cc8badf1913d15ebcd61d17065b4a9d0a13213b8362874db50eb2ed3"
+    ],
+    "moneybot/services/alpha_atlas_v4_cohort_ranking.py": [
+      "b52cc19a238ff21b67aa7bec0db34b1fe65124853721917d16aa57db23e7b7c5",
+      "b52cc19a238ff21b67aa7bec0db34b1fe65124853721917d16aa57db23e7b7c5"
+    ],
+    "moneybot/services/alpha_atlas_v4_concentration_diagnostics.py": [
+      "9ce8c4e25dfb5f5c643cb2925aea015ae53994b91e9bf01825f3af9392d04606",
+      "9ce8c4e25dfb5f5c643cb2925aea015ae53994b91e9bf01825f3af9392d04606"
+    ],
+    "moneybot/services/alpha_atlas_v4_delisted_coverage.py": [
+      "78ec042db241e66f61136dca10dd7714bd8df7f80dd07518ffbd5600ffd806f5",
+      "78ec042db241e66f61136dca10dd7714bd8df7f80dd07518ffbd5600ffd806f5"
+    ],
+    "moneybot/services/alpha_atlas_v4_development_diagnostics.py": [
+      "6df07f763e08e10d904db4d42a35a585ca640a1971314017ff486975e8cfa3db",
+      "6df07f763e08e10d904db4d42a35a585ca640a1971314017ff486975e8cfa3db"
+    ],
+    "moneybot/services/alpha_atlas_v4_group_return_regression.py": [
+      "18802ab484d6f86122379ae4a7bf7f49008d764b7bb2836b0d86bf74aae0611d",
+      "18802ab484d6f86122379ae4a7bf7f49008d764b7bb2836b0d86bf74aae0611d"
+    ],
+    "moneybot/services/alpha_atlas_v4_historical_coverage_diagnostics.py": [
+      "57ca358231d4f577d70c1f6384cf89e54d4e7de72383d98d19c9a7ca2bd7670a",
+      "57ca358231d4f577d70c1f6384cf89e54d4e7de72383d98d19c9a7ca2bd7670a"
+    ],
+    "moneybot/services/alpha_atlas_v4_narrow_diagnostic.py": [
+      "f85aa3601c21bef11b49c86f2762630f45836fbd344c4c9b5befe04f7bd43052",
+      "f85aa3601c21bef11b49c86f2762630f45836fbd344c4c9b5befe04f7bd43052"
+    ],
+    "moneybot/services/alpha_atlas_v4_phase0.py": [
+      "4739f081db29f079cae1c3285c33145cf6b455b011eca58da36883554d7516e1",
+      "4739f081db29f079cae1c3285c33145cf6b455b011eca58da36883554d7516e1"
+    ],
+    "moneybot/services/alpha_atlas_v4_phase1.py": [
+      "fd66fe6fff38bbe8cbe524c21de09072fd5615095ef820054c398a596bc0f725",
+      "fd66fe6fff38bbe8cbe524c21de09072fd5615095ef820054c398a596bc0f725"
+    ],
+    "moneybot/services/alpha_atlas_v4_phase1_discovery.py": [
+      "ddf6f369da8e0ffc0a49bff938bf952ab695794c58cb8d088bebba90f12014cb",
+      "ddf6f369da8e0ffc0a49bff938bf952ab695794c58cb8d088bebba90f12014cb"
+    ],
+    "moneybot/services/alpha_atlas_v4_prospective_snapshot.py": [
+      "aa3018a1016c9d4a508e7abbf7aba73f419670cb2d3e9cba94d8cec0dbb19c83",
+      "aa3018a1016c9d4a508e7abbf7aba73f419670cb2d3e9cba94d8cec0dbb19c83"
+    ],
+    "moneybot/services/alpha_atlas_v4_shared_decision_feasibility.py": [
+      "1b1aeee8f04e781542e27d84bf011aeb2fee3cc2723fb3598ddc429781952612",
+      "1b1aeee8f04e781542e27d84bf011aeb2fee3cc2723fb3598ddc429781952612"
+    ],
+    "moneybot/services/alpha_atlas_v4_stage_b.py": [
+      "0014cd4f4c5eeacc8ef7f470d6f783d21e5e887bde5cb6dd052b7d3b8c767549",
+      "0014cd4f4c5eeacc8ef7f470d6f783d21e5e887bde5cb6dd052b7d3b8c767549"
+    ],
+    "moneybot/services/alpha_atlas_v4_stage_b_monitor.py": [
+      "5c5334c1b65440ff5f11c819e4b2b488e5f63b07d4aa19f8666dc836da0d4d8e",
+      "5c5334c1b65440ff5f11c819e4b2b488e5f63b07d4aa19f8666dc836da0d4d8e"
+    ],
+    "moneybot/services/alpha_atlas_v4_stage_b_recovery.py": [
+      "b653a23aa469e773cee4afa1dd15c86c35dd346b7a9ba5ebca888efecfabb6c5",
+      "b653a23aa469e773cee4afa1dd15c86c35dd346b7a9ba5ebca888efecfabb6c5"
+    ],
+    "moneybot/services/alpha_atlas_v4_stage_b_replay.py": [
+      "f18662ddafb333874d8e61a05ba99a3fb5ac91b0042e4504b742fd79c910c82c",
+      "f18662ddafb333874d8e61a05ba99a3fb5ac91b0042e4504b742fd79c910c82c"
+    ],
+    "moneybot/services/alpha_atlas_v4_temporal_split.py": [
+      "e8d1aa1538a3b2ece355e1941e902894fd971fd84516e3c6a39c8dd5093b6cac",
+      "e8d1aa1538a3b2ece355e1941e902894fd971fd84516e3c6a39c8dd5093b6cac"
+    ],
+    "moneybot/services/alpha_atlas_v4_timing_contract.py": [
+      "32e7c0ea84c0c7f77a2845699fc14647081cc49f648f8b6d28b405adc5db9366",
+      "32e7c0ea84c0c7f77a2845699fc14647081cc49f648f8b6d28b405adc5db9366"
+    ],
+    "moneybot/services/alpha_atlas_v4_valuation_coverage.py": [
+      "ac11f9e616c9ff75db636484edf853e63b3d2dcc69ee469f690a9304f9bdff0b",
+      "ac11f9e616c9ff75db636484edf853e63b3d2dcc69ee469f690a9304f9bdff0b"
+    ],
+    "moneybot/services/alpha_atlas_v4_weighting_experiment.py": [
+      "023e378b2cfaf77768d62f2ad37c49340b9b750823cc29c2f267b3202b5eb85b",
+      "023e378b2cfaf77768d62f2ad37c49340b9b750823cc29c2f267b3202b5eb85b"
+    ],
+    "moneybot/services/alpha_atlas_v4_weighting_fill_evidence.py": [
+      "ddeb0db94ef872ce021f38a71d879e679c9d070bd9e74b11a054c10b0029e72e",
+      "ddeb0db94ef872ce021f38a71d879e679c9d070bd9e74b11a054c10b0029e72e"
+    ],
+    "moneybot/services/alpha_atlas_v4_weighting_model_reload.py": [
+      "d1433fb3d22357edde350e0d5b069b2a08aaf220db91c607a98125f472d512b7",
+      "d1433fb3d22357edde350e0d5b069b2a08aaf220db91c607a98125f472d512b7"
+    ],
+    "moneybot/services/challenger_shadow.py": [
+      "3f2fa93d3fbb6fb0260e2e59d670395caa439b4444faaf2158dea4f2b891b084",
+      "3f2fa93d3fbb6fb0260e2e59d670395caa439b4444faaf2158dea4f2b891b084"
+    ],
+    "moneybot/services/corporate_actions.py": [
+      "7e37742157356a9907fcb8ed1a41bc7a0bad4d6422aacd9fd9549103ed60d741",
+      "7e37742157356a9907fcb8ed1a41bc7a0bad4d6422aacd9fd9549103ed60d741"
+    ],
+    "moneybot/services/decision_log.py": [
+      "d763d19fbd3c15f940fbe5557276961986e9534bd6fff2ecdebdb6568b2273f7",
+      "d763d19fbd3c15f940fbe5557276961986e9534bd6fff2ecdebdb6568b2273f7"
+    ],
+    "moneybot/services/decision_log_export.py": [
+      "03a3f6a3c1704af95c971a3c7f954a71a97f4be267f650123a00d5c390264219",
+      "03a3f6a3c1704af95c971a3c7f954a71a97f4be267f650123a00d5c390264219"
+    ],
+    "moneybot/services/decision_snapshot.py": [
+      "2190f6d6bd8f47e09bc3fbee599be3e9526b6ed28a4ab94395873203cc6ee398",
+      "2190f6d6bd8f47e09bc3fbee599be3e9526b6ed28a4ab94395873203cc6ee398"
+    ],
+    "moneybot/services/decision_target.py": [
+      "4e4df9f715a6fb28ffe1cdacc26baf32e973b4881c9f62da9859e278afc40ce7",
+      "4e4df9f715a6fb28ffe1cdacc26baf32e973b4881c9f62da9859e278afc40ce7"
+    ],
+    "moneybot/services/deterministic_advisor.py": [
+      "34fb16c29941f3e62396f2817ff8a031a9821dbc479ca5de35b0b17a686ccd61",
+      "34fb16c29941f3e62396f2817ff8a031a9821dbc479ca5de35b0b17a686ccd61"
+    ],
+    "moneybot/services/deterministic_model.py": [
+      "dfa5015d925b94e1c9572f8f801343da040cc9c43a1e93b326458732cadfcb2e",
+      "dfa5015d925b94e1c9572f8f801343da040cc9c43a1e93b326458732cadfcb2e"
+    ],
+    "moneybot/services/forecast_horizon.py": [
+      "faad54eb4bef91af20a75f3ffcc1f513fcbb18437c1d77285b8e9edc8057c9c7",
+      "faad54eb4bef91af20a75f3ffcc1f513fcbb18437c1d77285b8e9edc8057c9c7"
+    ],
+    "moneybot/services/historical_evidence.py": [
+      "bf453667549f9882ea486b32c4fb015c3cfe43cc1c2b9947bbb650bfb50c061e",
+      "bf453667549f9882ea486b32c4fb015c3cfe43cc1c2b9947bbb650bfb50c061e"
+    ],
+    "moneybot/services/historical_validation.py": [
+      "800d4edf2603d63107a645cda641a74bd510695f5d52a5902547cf57eed6b75d",
+      "800d4edf2603d63107a645cda641a74bd510695f5d52a5902547cf57eed6b75d"
+    ],
+    "moneybot/services/investor_profile.py": [
+      "b755de4296cc82b147c44422c3526be078574df14fad48ad1e1e80882bddb3b4",
+      "b755de4296cc82b147c44422c3526be078574df14fad48ad1e1e80882bddb3b4"
+    ],
+    "moneybot/services/live_market.py": [
+      "62e310624bb08ac7740037a5137200c714702ec12f2c2d297f0d86ce198b1e7f",
+      "62e310624bb08ac7740037a5137200c714702ec12f2c2d297f0d86ce198b1e7f"
+    ],
+    "moneybot/services/market_data.py": [
+      "8927e7f6a536cec9c1c651e1680ea93a651f6ec0a50583da2cf60a120b9d934d",
+      "8927e7f6a536cec9c1c651e1680ea93a651f6ec0a50583da2cf60a120b9d934d"
+    ],
+    "moneybot/services/market_data_providers.py": [
+      "401640672e36dd3f2b9f002caa77810d2cea53f377aac5d403939e1844199aab",
+      "401640672e36dd3f2b9f002caa77810d2cea53f377aac5d403939e1844199aab"
+    ],
+    "moneybot/services/market_stream.py": [
+      "05a3ad4222f320e37002d49de453c31b15971c3e3315066a11828c218407b454",
+      "05a3ad4222f320e37002d49de453c31b15971c3e3315066a11828c218407b454"
+    ],
+    "moneybot/services/model_metadata.py": [
+      "aa00c49a1d41ec97e98dc19dad59207ad596bfc831616648dcd96c05327a0f14",
+      "aa00c49a1d41ec97e98dc19dad59207ad596bfc831616648dcd96c05327a0f14"
+    ],
+    "moneybot/services/ops_execution.py": [
+      "58e62f2acbce9650f6a6f545098611b5ff8bce217c653f6d855657b27692af6b",
+      "58e62f2acbce9650f6a6f545098611b5ff8bce217c653f6d855657b27692af6b"
+    ],
+    "moneybot/services/ops_runtime.py": [
+      "8be3f9f67ea17fc63ba9525d13576172ce1e1550817db67b06558950e41768ff",
+      "8be3f9f67ea17fc63ba9525d13576172ce1e1550817db67b06558950e41768ff"
+    ],
+    "moneybot/services/ops_supervisor.py": [
+      "6dd292890b0602ea455ee197b2fc4b3c6bfba82f1128815cb77d6a06231f13ea",
+      "6dd292890b0602ea455ee197b2fc4b3c6bfba82f1128815cb77d6a06231f13ea"
+    ],
+    "moneybot/services/outcome_history_provider.py": [
+      "6ab963e6dafe026b79e0f0accafd3e2ae8774d71de086894457ced1341df7f9e",
+      "6ab963e6dafe026b79e0f0accafd3e2ae8774d71de086894457ced1341df7f9e"
+    ],
+    "moneybot/services/outcome_tracking.py": [
+      "52e6c38493cd037c143dda9d876bc5268a2bf72bcf0fb2f5b89a7aeadc37a013",
+      "52e6c38493cd037c143dda9d876bc5268a2bf72bcf0fb2f5b89a7aeadc37a013"
+    ],
+    "moneybot/services/portfolio_enrichment.py": [
+      "95e03d8eeeae9cf498c233334108094defbc70c8f8dced7c46f8e47b70fec838",
+      "95e03d8eeeae9cf498c233334108094defbc70c8f8dced7c46f8e47b70fec838"
+    ],
+    "moneybot/services/prediction_evidence.py": [
+      "71f683ee6ea019a0d4dc106ee0e9a75b00542a0ee902c332148440ef88da8a3d",
+      "71f683ee6ea019a0d4dc106ee0e9a75b00542a0ee902c332148440ef88da8a3d"
+    ],
+    "moneybot/services/production_servability.py": [
+      "378c19abe3a97b5db01c04aae3134478c1f1b3312393c4323eab00c7417e87a2",
+      "378c19abe3a97b5db01c04aae3134478c1f1b3312393c4323eab00c7417e87a2"
+    ],
+    "moneybot/services/request_timing.py": [
+      "574d48fc4d18922ebe99401a85e276b7c6d5ff4b87a37f28693bc087f9e8fd8d",
+      "574d48fc4d18922ebe99401a85e276b7c6d5ff4b87a37f28693bc087f9e8fd8d"
+    ],
+    "moneybot/services/runtime_paths.py": [
+      "5bd05c348a28fccce746c35068e867e89370506d55c703e76fa7d877577e95f6",
+      "5bd05c348a28fccce746c35068e867e89370506d55c703e76fa7d877577e95f6"
+    ],
+    "moneybot/services/serving_feature_contract.py": [
+      "b11ba76fe068db2d71a35bdfc074bcc15b4acec47efc0d767f38d46c2e65857c",
+      "b11ba76fe068db2d71a35bdfc074bcc15b4acec47efc0d767f38d46c2e65857c"
+    ],
+    "moneybot/services/suitability_policy.py": [
+      "d095daaed3b212f397e56c6a2253ff9e6a651394c737f31333dd9f4bb3ce769b",
+      "d095daaed3b212f397e56c6a2253ff9e6a651394c737f31333dd9f4bb3ce769b"
+    ],
+    "moneybot/services/temporal_validation.py": [
+      "283a0810242be649ede0ae600f12a92592c8e03299bfa2b7f8922fe6f6becb68",
+      "283a0810242be649ede0ae600f12a92592c8e03299bfa2b7f8922fe6f6becb68"
+    ],
+    "moneybot/services/v4_portfolio_path.py": [
+      "113abf45a7366001c3cedf4ce81067b2ed6206872e10c321d95029be81a0401c",
+      "113abf45a7366001c3cedf4ce81067b2ed6206872e10c321d95029be81a0401c"
+    ],
+    "moneybot/static/firebase-messaging-sw.js": [
+      "3694f224a097e0622926f052b9928cb4dcd451ce929e2f4fc33fb546201c32f0",
+      "3694f224a097e0622926f052b9928cb4dcd451ce929e2f4fc33fb546201c32f0"
+    ],
+    "moneybot/static/js/home.js": [
+      "e62736a2ab92daa5d64a77d1051e65fec0d3bb7dae1aa9c71e9b57c215eec23d",
+      "e62736a2ab92daa5d64a77d1051e65fec0d3bb7dae1aa9c71e9b57c215eec23d"
+    ],
+    "moneybot/static/js/notifications.js": [
+      "1f6f1fa45217b2c7edb208870a3f8506dc93d5fb975b5a1ea92f7d57e0ebcda0",
+      "1f6f1fa45217b2c7edb208870a3f8506dc93d5fb975b5a1ea92f7d57e0ebcda0"
+    ],
+    "moneybot/static/js/settings.js": [
+      "c651adca69c6d3939baf4d19954c75de0ef5ecb80cf36d1bcc7f93b78562e790",
+      "c651adca69c6d3939baf4d19954c75de0ef5ecb80cf36d1bcc7f93b78562e790"
+    ],
+    "moneybot/static/moneybot-pro-logo.svg": [
+      "fda6c0c54886753709fcc7384e9622795c9fdd630cc71a1561939b46c0bc9543",
+      "fda6c0c54886753709fcc7384e9622795c9fdd630cc71a1561939b46c0bc9543"
+    ],
+    "moneybot/templates/home.html": [
+      "e6892aa9e40e6ceb871f2be29994cc257b933f27660406ef35006e3b4fcc11c7",
+      "e6892aa9e40e6ceb871f2be29994cc257b933f27660406ef35006e3b4fcc11c7"
+    ],
+    "moneybot/templates/landing.html": [
+      "c57258d4e5d1252a069fee9032cdbbe58e8b8a13bab24d5b628dada6c8a2786e",
+      "c57258d4e5d1252a069fee9032cdbbe58e8b8a13bab24d5b628dada6c8a2786e"
+    ],
+    "moneybot/templates/notifications.html": [
+      "63e6ef88fa8f851e0f4fb2920bb3a2e1d42a84ad3117046f1b7b42b058bccb74",
+      "63e6ef88fa8f851e0f4fb2920bb3a2e1d42a84ad3117046f1b7b42b058bccb74"
+    ],
+    "moneybot/templates/performance.html": [
+      "87108cd8725a5f010190c0288ced7ada36b26fb2e8c55f995b918e739932f866",
+      "87108cd8725a5f010190c0288ced7ada36b26fb2e8c55f995b918e739932f866"
+    ],
+    "moneybot/templates/settings.html": [
+      "5df792ac92d0f2fbad22f17ca8ef1512d58e16f3b379da5dae64e41c38c8a776",
+      "5df792ac92d0f2fbad22f17ca8ef1512d58e16f3b379da5dae64e41c38c8a776"
+    ],
+    "regression_examples/track_b_backtest_v1_to_v2.json": [
+      "5b931a09683e015019f29160e11be9b646706b98f8f3d54f55ab68fb8e482f07",
+      "5b931a09683e015019f29160e11be9b646706b98f8f3d54f55ab68fb8e482f07"
+    ],
+    "regression_examples/track_b_cmi_2026-07-10.json": [
+      "260209d96d3da37da9a789c00d2ebe1b080f5e0c79d15de361c6cb4330296487",
+      "260209d96d3da37da9a789c00d2ebe1b080f5e0c79d15de361c6cb4330296487"
+    ],
+    "render.yaml": [
+      "8eaf04f5db5dc54025fa6e7b0d306e92f431f642c8a5dccb4f3d17c84f4dfb7a",
+      "8eaf04f5db5dc54025fa6e7b0d306e92f431f642c8a5dccb4f3d17c84f4dfb7a"
+    ],
+    "requirements.txt": [
+      "d811b39e09f1cd1092cdad4f7c1fb7e68add0454c0ed75d3e23458633a5c0dfd",
+      "d811b39e09f1cd1092cdad4f7c1fb7e68add0454c0ed75d3e23458633a5c0dfd"
+    ],
+    "runtime.txt": [
+      "afccba1590f02e018ae567c6ce06064f906b64b3c4486034d4ec31da93dded09",
+      "afccba1590f02e018ae567c6ce06064f906b64b3c4486034d4ec31da93dded09"
+    ],
+    "scripts/analyze_alpha_atlas_v4_development_concentration.py": [
+      "0186a3770f07bcf0ead47710957564849a081fc401d8515c2db0b057fdd76c5c",
+      "0186a3770f07bcf0ead47710957564849a081fc401d8515c2db0b057fdd76c5c"
+    ],
+    "scripts/approve_alpha_atlas_v4_stage_b_authorization.py": [
+      "12b1e0685094902bff6b761d4c28bb2d96926cdde551e6451417f50e88a5fcb0",
+      "12b1e0685094902bff6b761d4c28bb2d96926cdde551e6451417f50e88a5fcb0"
+    ],
+    "scripts/approve_alpha_atlas_v4_stage_b_recovery.py": [
+      "08c303c827fb421ee53626681aca405a45bf48230b55e7e51df04dc8fa188921",
+      "08c303c827fb421ee53626681aca405a45bf48230b55e7e51df04dc8fa188921"
+    ],
+    "scripts/audit_alpha_atlas_v4_cohort_ranking_inputs.py": [
+      "a8a139e1218c1ae48cf3c2fc35479513998b77279c8f4cd4931e5b8678f67826",
+      "a8a139e1218c1ae48cf3c2fc35479513998b77279c8f4cd4931e5b8678f67826"
+    ],
+    "scripts/audit_alpha_atlas_v4_narrow_diagnostic.py": [
+      "9664e9e9c0f92d1637acf2edd6ba8f2ae2ada3c9341609aaa69335f956c1f201",
+      "9664e9e9c0f92d1637acf2edd6ba8f2ae2ada3c9341609aaa69335f956c1f201"
+    ],
+    "scripts/audit_alpha_atlas_v4_phase1_readiness.py": [
+      "40fea908879d0f9659f4311b2fb04b9aeaa0ae34c28ca1b65be86c20f51d1f27",
+      "40fea908879d0f9659f4311b2fb04b9aeaa0ae34c28ca1b65be86c20f51d1f27"
+    ],
+    "scripts/audit_decision_log_duplicates.py": [
+      "8e0b27b264cbfdb107d1b27db29cd5e14665b81c6a9571eeac33707220eac94a",
+      "8e0b27b264cbfdb107d1b27db29cd5e14665b81c6a9571eeac33707220eac94a"
+    ],
+    "scripts/audit_massive_historical_entitlement.py": [
+      "9efcbed5a6b2bf661ee649859ee1642079726504f01bcbaabf7d164cd06dbced",
+      "9efcbed5a6b2bf661ee649859ee1642079726504f01bcbaabf7d164cd06dbced"
+    ],
+    "scripts/autofill_daily_report.py": [
+      "0d2a355e05e757d9d0ec7cfc48ac3581dbe85b2040b44c8201a6a6f144288a7d",
+      "0d2a355e05e757d9d0ec7cfc48ac3581dbe85b2040b44c8201a6a6f144288a7d"
+    ],
+    "scripts/backtest_challenger_suite.py": [
+      "9df6591076fc7b1732ad79ca9c2c4e1d8618b4c46957eb1560fee33cdb512ff5",
+      "9df6591076fc7b1732ad79ca9c2c4e1d8618b4c46957eb1560fee33cdb512ff5"
+    ],
+    "scripts/benchmark_calibration_memory.py": [
+      "2d5c1dc42cb4fadbd504dd058975eefa13421c07abbfe30615aedcaea9a4b2d0",
+      "2d5c1dc42cb4fadbd504dd058975eefa13421c07abbfe30615aedcaea9a4b2d0"
+    ],
+    "scripts/benchmark_historical_evidence.py": [
+      "ad6fc371d2e32a2bad71d80506bc512a1af40e8d7ae4df9cc39e61573e76b02e",
+      "ad6fc371d2e32a2bad71d80506bc512a1af40e8d7ae4df9cc39e61573e76b02e"
+    ],
+    "scripts/benchmark_openai_phase_a.py": [
+      "b70e9fffdd9131a839c27c5cc8279916a08cae048ba18b1bd008debdac647176",
+      "b70e9fffdd9131a839c27c5cc8279916a08cae048ba18b1bd008debdac647176"
+    ],
+    "scripts/benchmark_openai_phase_a1.py": [
+      "bcfe1e38a84a987a0909cc213cb06848b7db1abf4d24de81a952ab7b449a52dc",
+      "bcfe1e38a84a987a0909cc213cb06848b7db1abf4d24de81a952ab7b449a52dc"
+    ],
+    "scripts/benchmark_portfolio_ai_latency.py": [
+      "de21521c7e9fc100cdfc2c925f853c0bb6297739a955af3a62c70a07ccc372dc",
+      "de21521c7e9fc100cdfc2c925f853c0bb6297739a955af3a62c70a07ccc372dc"
+    ],
+    "scripts/benchmark_portfolio_timing.py": [
+      "0e3f837321dc4434f91baf9abca33bc7f15aae57bfbe3fb01a15711fa1d3cb18",
+      "0e3f837321dc4434f91baf9abca33bc7f15aae57bfbe3fb01a15711fa1d3cb18"
+    ],
+    "scripts/benchmark_portfolio_watchlist.py": [
+      "22bf47628fdbf34c2213e53f202ab56e4f6f1c357784272a267829298e5e7cef",
+      "22bf47628fdbf34c2213e53f202ab56e4f6f1c357784272a267829298e5e7cef"
+    ],
+    "scripts/bind_alpha_atlas_v4_stage_b_owner.py": [
+      "2bb4e0efbeab879c6e6d0d0271c218d70ac0fcc0edfb6a4474f704d4338d9313",
+      "2bb4e0efbeab879c6e6d0d0271c218d70ac0fcc0edfb6a4474f704d4338d9313"
+    ],
+    "scripts/build_massive_decision_training_rows.py": [
+      "ffa68ed72f7e01ef02ef087b83ad42c35d373c507e374b4a130ca624b42c9bd3",
+      "ffa68ed72f7e01ef02ef087b83ad42c35d373c507e374b4a130ca624b42c9bd3"
+    ],
+    "scripts/build_v4_hosted_portfolio_verification_freeze.py": [
+      "595af2b4d06c60da832fe3d53e0bbb4eb349e6c0f284a2a14c7faed806fe0ed7",
+      "595af2b4d06c60da832fe3d53e0bbb4eb349e6c0f284a2a14c7faed806fe0ed7"
+    ],
+    "scripts/build_v4_weighting_certification_freeze.py": [
+      "74bf273409f9ecc30bade5583f464e8f894263492859b14eccc616db7d817862",
+      "74bf273409f9ecc30bade5583f464e8f894263492859b14eccc616db7d817862"
+    ],
+    "scripts/canonicalize_alpha_atlas_v4_rows.py": [
+      "66d411cc3db58f38e3ed6c96e8c30ed9368206d9a6e2f1cd03c257966fe21511",
+      "66d411cc3db58f38e3ed6c96e8c30ed9368206d9a6e2f1cd03c257966fe21511"
+    ],
+    "scripts/capture_alpha_atlas_v4_development_oof.py": [
+      "5a778d7a04e799ecc8078fc22ee5122f05af4c2312d45f7dcaa934fb88409df9",
+      "5a778d7a04e799ecc8078fc22ee5122f05af4c2312d45f7dcaa934fb88409df9"
+    ],
+    "scripts/certify_production_servability.py": [
+      "5aaf015b03ad18ee591f1eadee5869f88ef1a0051370187fe2d43d13c17ecea9",
+      "5aaf015b03ad18ee591f1eadee5869f88ef1a0051370187fe2d43d13c17ecea9"
+    ],
+    "scripts/check_alpha_atlas_v4_valuation_coverage.py": [
+      "2b9e511533b5568b46638843b1ebd7d210aed0960f6f472e0cc5d4a4b18ba87a",
+      "2b9e511533b5568b46638843b1ebd7d210aed0960f6f472e0cc5d4a4b18ba87a"
+    ],
+    "scripts/check_massive_flatfiles_env.py": [
+      "aa8812b7b13177429a34fdfceaf6d9c8a84c42798de0dd21dd19311ea73a743b",
+      "aa8812b7b13177429a34fdfceaf6d9c8a84c42798de0dd21dd19311ea73a743b"
+    ],
+    "scripts/clean_training_snapshot.py": [
+      "720a3f82a77843c78793079ce38051a13f5c18a6f04775b18dda2637eed8906d",
+      "720a3f82a77843c78793079ce38051a13f5c18a6f04775b18dda2637eed8906d"
+    ],
+    "scripts/day10_train_candidate_model.py": [
+      "5bf0fc3d06eee0a2717fe8952bb5c4488252bf3a941cd2752f2c62503b63fb76",
+      "5bf0fc3d06eee0a2717fe8952bb5c4488252bf3a941cd2752f2c62503b63fb76"
+    ],
+    "scripts/day11_compare_candidate_vs_production.py": [
+      "b6509e7531af147d2f93fe35420eaac140337a2dade102ae67f1fac77562146e",
+      "b6509e7531af147d2f93fe35420eaac140337a2dade102ae67f1fac77562146e"
+    ],
+    "scripts/day12_materialize_outcomes.py": [
+      "47ec9af96b8ed65ca04e3cef65b7a5600f36cbea7005d168454de16a22487604",
+      "47ec9af96b8ed65ca04e3cef65b7a5600f36cbea7005d168454de16a22487604"
+    ],
+    "scripts/day13_calibration_report.py": [
+      "51a00614b7c960d287b887c871728e7b104693463717da802561d5ffb1120582",
+      "51a00614b7c960d287b887c871728e7b104693463717da802561d5ffb1120582"
+    ],
+    "scripts/day13_recalibrate.py": [
+      "8a16a3e35474cdb8832d2f8d1cad14c2d77707f481647d41e9d871a29f1f6971",
+      "8a16a3e35474cdb8832d2f8d1cad14c2d77707f481647d41e9d871a29f1f6971"
+    ],
+    "scripts/day14_generate_daily_report.py": [
+      "87a8eace48d6102b2bb73c44fc209713dd9dbd9a01a1872ca066aa6838dc0673",
+      "87a8eace48d6102b2bb73c44fc209713dd9dbd9a01a1872ca066aa6838dc0673"
+    ],
+    "scripts/day14_promote_candidate.py": [
+      "49af2922692e7bdf7b076386deccb5aad2479aeff1fc0491ed71b53cefd04fed",
+      "49af2922692e7bdf7b076386deccb5aad2479aeff1fc0491ed71b53cefd04fed"
+    ],
+    "scripts/day15_materialize_flat_feature_store.py": [
+      "a8b837de7d1a264f39bc3743f87559123c8cf4a825c17e14856fba00160afe6c",
+      "a8b837de7d1a264f39bc3743f87559123c8cf4a825c17e14856fba00160afe6c"
+    ],
+    "scripts/day1_generate_training_data.py": [
+      "09fa50dc81fccd084039ae3a35ae888f2ef0f528f98175186679ccdc475aafaf",
+      "09fa50dc81fccd084039ae3a35ae888f2ef0f528f98175186679ccdc475aafaf"
+    ],
+    "scripts/day1_refresh_artifact.py": [
+      "ec3f01765b5f26f72d9549f5c85d4f214d963f72665e27d6a94902e0b42319df",
+      "ec3f01765b5f26f72d9549f5c85d4f214d963f72665e27d6a94902e0b42319df"
+    ],
+    "scripts/day1_train_baseline_model.py": [
+      "de558901219e634d2d561776179655537cee1a862c0db940c7103f8c04378637",
+      "de558901219e634d2d561776179655537cee1a862c0db940c7103f8c04378637"
+    ],
+    "scripts/day7_decision_log_summary.py": [
+      "96f1d7030d6f808aa39c84bee026f8cc4dbd3ffc74adea2d43b7c3778e6841e5",
+      "96f1d7030d6f808aa39c84bee026f8cc4dbd3ffc74adea2d43b7c3778e6841e5"
+    ],
+    "scripts/day8_build_decision_training_dataset.py": [
+      "8177663b76773474ed2e208fb45abe43f8037c77d645285c44b8ca53235040f0",
+      "8177663b76773474ed2e208fb45abe43f8037c77d645285c44b8ca53235040f0"
+    ],
+    "scripts/day9_evaluate_decision_outcomes.py": [
+      "7ac48618bc2d9d60d4e14c2063703661c7bee1334ccc5e5cbc7d19f1b7f5a629",
+      "7ac48618bc2d9d60d4e14c2063703661c7bee1334ccc5e5cbc7d19f1b7f5a629"
+    ],
+    "scripts/diagnose_alpha_atlas_features.py": [
+      "b24732ae73413bdbc4e508be27ef9f49b238cb6da30cfa0c0a2f68007dbe325d",
+      "b24732ae73413bdbc4e508be27ef9f49b238cb6da30cfa0c0a2f68007dbe325d"
+    ],
+    "scripts/diagnose_alpha_atlas_v4_historical_coverage.py": [
+      "e9e01c30dc46bc6e0e6f1a25e3208fd73a369906fc2b03d8c87a55379300a8c8",
+      "e9e01c30dc46bc6e0e6f1a25e3208fd73a369906fc2b03d8c87a55379300a8c8"
+    ],
+    "scripts/discover_alpha_atlas_v4_phase1_coverage.py": [
+      "6e6edc4db39fd2772ed1b2c1cf1071e4f034b4f3413e7dc468f2885795e7037b",
+      "6e6edc4db39fd2772ed1b2c1cf1071e4f034b4f3413e7dc468f2885795e7037b"
+    ],
+    "scripts/evaluate_kaii_trade_conditions.py": [
+      "e66cf8430b69d99bb5590a8bf44243461d55d00d9b0e5c209d24609851e01c96",
+      "e66cf8430b69d99bb5590a8bf44243461d55d00d9b0e5c209d24609851e01c96"
+    ],
+    "scripts/execute_alpha_atlas_v4_cohort_ranking.py": [
+      "1ac0a7ff00230cf51d5a970d56b13a2be7d6e7367b6f0a3716656b51551fa281",
+      "1ac0a7ff00230cf51d5a970d56b13a2be7d6e7367b6f0a3716656b51551fa281"
+    ],
+    "scripts/execute_alpha_atlas_v4_narrow_diagnostic.py": [
+      "8a9b0cd98229f750abd8c6f7eb1ae411dab7cc28d174e44055c2320da6f62f8a",
+      "8a9b0cd98229f750abd8c6f7eb1ae411dab7cc28d174e44055c2320da6f62f8a"
+    ],
+    "scripts/fetch_massive_splits.py": [
+      "62ed8802b80e93e395de708e60efff87786e15cd08041e10d5b8234cdcd53bc5",
+      "62ed8802b80e93e395de708e60efff87786e15cd08041e10d5b8234cdcd53bc5"
+    ],
+    "scripts/gate_check.sh": [
+      "58ab92cfdb68868512564abfc09abbf9aecafbb19bbf07a61b831dc50c073eef",
+      "58ab92cfdb68868512564abfc09abbf9aecafbb19bbf07a61b831dc50c073eef"
+    ],
+    "scripts/generate_alpha_atlas_v4_development_diagnostics.py": [
+      "9aabf47e3a8664c02f2ea6c6bdd4a736858312fb8df3a2b5cb494f233b51ef33",
+      "9aabf47e3a8664c02f2ea6c6bdd4a736858312fb8df3a2b5cb494f233b51ef33"
+    ],
+    "scripts/generate_next_generation_challengers.py": [
+      "c7b8f8c355793fcf57575c9430fbc6f42fff5ba1d9a73c5ec39c407e6ed9b7d6",
+      "c7b8f8c355793fcf57575c9430fbc6f42fff5ba1d9a73c5ec39c407e6ed9b7d6"
+    ],
+    "scripts/ingest_massive_flatfiles.py": [
+      "37dcf51d41e955299d8b9d70b7737b857e6d137a604a090a2f7e00270eb6f724",
+      "37dcf51d41e955299d8b9d70b7737b857e6d137a604a090a2f7e00270eb6f724"
+    ],
+    "scripts/inspect_alpha_atlas_v4_stage_b_authorization.py": [
+      "aceed5d80875b8c5cacae0f3c1bbc5bd6dc99ea0008c73bb7baf100c096207c0",
+      "aceed5d80875b8c5cacae0f3c1bbc5bd6dc99ea0008c73bb7baf100c096207c0"
+    ],
+    "scripts/inspect_alpha_atlas_v4_stage_b_recovery.py": [
+      "0398f272bd39d46347720e55aad610ddc8935b2e2b5d189426ee43095b21e1f5",
+      "0398f272bd39d46347720e55aad610ddc8935b2e2b5d189426ee43095b21e1f5"
+    ],
+    "scripts/inspect_historical_coverage_evidence.py": [
+      "991c7e170038db856bb50e8665e5b1116c97cc9b4e3633e39d918294972357f6",
+      "991c7e170038db856bb50e8665e5b1116c97cc9b4e3633e39d918294972357f6"
+    ],
+    "scripts/investigate_alpha_atlas_v4_ranking_zero_selection.py": [
+      "bcabd52de0939e4808b51a4d7a94c32ec4ec3692798b601d85bdb1326b439de3",
+      "bcabd52de0939e4808b51a4d7a94c32ec4ec3692798b601d85bdb1326b439de3"
+    ],
+    "scripts/materialize_validation_evidence.py": [
+      "7138615d5204a076300b17402eba4a175ac156c2c029495d9a66f65e9cf9acd8",
+      "7138615d5204a076300b17402eba4a175ac156c2c029495d9a66f65e9cf9acd8"
+    ],
+    "scripts/page6_historical_validation_report.py": [
+      "17c85bbc84f1bcea66cb95e02b5412e6a86c5e09e2e58ce3ae5d21e3db8df05f",
+      "17c85bbc84f1bcea66cb95e02b5412e6a86c5e09e2e58ce3ae5d21e3db8df05f"
+    ],
+    "scripts/plan_alpha_atlas_v4_temporal_split.py": [
+      "f5c44696c873fde8f732cd93aa970e3f4e1a37e8d8d3b4bd52d4b9a5cc9880fa",
+      "f5c44696c873fde8f732cd93aa970e3f4e1a37e8d8d3b4bd52d4b9a5cc9880fa"
+    ],
+    "scripts/prepare_alpha_atlas_v4_stage_b_post_deploy_authorization.py": [
+      "51e8f9140d2fa2706181d1e6986e86c885a02805504de5a996af59a19223a41d",
+      "51e8f9140d2fa2706181d1e6986e86c885a02805504de5a996af59a19223a41d"
+    ],
+    "scripts/prepare_alpha_atlas_v4_stage_b_recovery.py": [
+      "2a8495af120f34e86e309a9100f2e26f897b91d7e085f72a923abf5d8767a0bc",
+      "2a8495af120f34e86e309a9100f2e26f897b91d7e085f72a923abf5d8767a0bc"
+    ],
+    "scripts/prepare_challenger_promotion.py": [
+      "31abab29f53b29a9eb1a45662411e23c864fe0dab358472263ea787b752d604a",
+      "31abab29f53b29a9eb1a45662411e23c864fe0dab358472263ea787b752d604a"
+    ],
+    "scripts/prepare_kaii_support_inquiry.py": [
+      "a6dcdc15b6ddce7a70bf8ec5bb277baddbac61c31ee071eae6b61c1600890882",
+      "a6dcdc15b6ddce7a70bf8ec5bb277baddbac61c31ee071eae6b61c1600890882"
+    ],
+    "scripts/recover_alpha_atlas_v4_valuation_evidence.py": [
+      "905418292b92e4a7e4fdbe228391c9b0a9787da2284ddf4d02361f7adb049819",
+      "905418292b92e4a7e4fdbe228391c9b0a9787da2284ddf4d02361f7adb049819"
+    ],
+    "scripts/recover_v31_benchmark_evidence.py": [
+      "4ff53a3786d25e0521cb84584c59ee7d59e2576c5e7fe9192144cdcc06760ea2",
+      "4ff53a3786d25e0521cb84584c59ee7d59e2576c5e7fe9192144cdcc06760ea2"
+    ],
+    "scripts/register_alpha_atlas_v4_baseline_comparison.py": [
+      "7d590c98a0a543073e8631fbf3185797e5cbd5612e87f5db555d3d12ec9e2aee",
+      "7d590c98a0a543073e8631fbf3185797e5cbd5612e87f5db555d3d12ec9e2aee"
+    ],
+    "scripts/render_build.sh": [
+      "bad6d6dd778eb69e26c7f153ec704a618842719db9aa2db89f12a183273f1a5b",
+      "bad6d6dd778eb69e26c7f153ec704a618842719db9aa2db89f12a183273f1a5b"
+    ],
+    "scripts/replay_alpha_atlas_v4_stage_b_saved_evidence.py": [
+      "a79fdf32f36b1c0deb6a15391831ec77bed5220e11448f683982aa5ef56cde79",
+      "a79fdf32f36b1c0deb6a15391831ec77bed5220e11448f683982aa5ef56cde79"
+    ],
+    "scripts/resolve_v4_baseline_registration_supplements.py": [
+      "16e851752f55780b69fdb22bcb465975a50b932168c3f4910e3b0a3112a8dd62",
+      "16e851752f55780b69fdb22bcb465975a50b932168c3f4910e3b0a3112a8dd62"
+    ],
+    "scripts/run_alpha_atlas_v4_group_return_regression.py": [
+      "b7c0633c6257dc4d16cfe9f5eebb210af9da1737ab8be5f4a82d8d2c1f86f0e8",
+      "b7c0633c6257dc4d16cfe9f5eebb210af9da1737ab8be5f4a82d8d2c1f86f0e8"
+    ],
+    "scripts/run_alpha_atlas_v4_shared_decision_feasibility.py": [
+      "60572be79fda01ef94478af671933f6e3373ce78a049cd311efbf19e1c494569",
+      "60572be79fda01ef94478af671933f6e3373ce78a049cd311efbf19e1c494569"
+    ],
+    "scripts/run_alpha_atlas_v4_stage_b_monitor.py": [
+      "7d57d13ad232bde91adfdc037485c839b4a5acc406832cb7bcebe0d30bdc1610",
+      "7d57d13ad232bde91adfdc037485c839b4a5acc406832cb7bcebe0d30bdc1610"
+    ],
+    "scripts/run_alpha_atlas_v4_stage_b_offline.py": [
+      "c4980861772a0e240de452557fcb50fd2dbdb13f4d713f515d538aa969bf1cb4",
+      "c4980861772a0e240de452557fcb50fd2dbdb13f4d713f515d538aa969bf1cb4"
+    ],
+    "scripts/run_alpha_atlas_v4_stage_b_operational.py": [
+      "8cbe17aec68485c2c67a7552568bde82bd297a80dfd7f26d1b3ef1d4afbcf405",
+      "8cbe17aec68485c2c67a7552568bde82bd297a80dfd7f26d1b3ef1d4afbcf405"
+    ],
+    "scripts/run_alpha_atlas_v4_synthetic_acquisition.py": [
+      "358f57c6403798a7dba94211929cacc62279afba2eae2373bf1c1f45eb1d27ed",
+      "358f57c6403798a7dba94211929cacc62279afba2eae2373bf1c1f45eb1d27ed"
+    ],
+    "scripts/run_alpha_atlas_v4_weighting_experiment.py": [
+      "e1feb6e44025e962dcc6250a9670e2fb2207c888e79c648591ddf440485b404d",
+      "e1feb6e44025e962dcc6250a9670e2fb2207c888e79c648591ddf440485b404d"
+    ],
+    "scripts/run_daily_ops.py": [
+      "ce73f0e00908a5fa34115c3a066d27a16a8b67e23c4db70650ddbe38d6cea9ab",
+      "ce73f0e00908a5fa34115c3a066d27a16a8b67e23c4db70650ddbe38d6cea9ab"
+    ],
+    "scripts/run_market_stream.py": [
+      "e9d0edd00104d491b97fd166c6938eee41d1175b3ce345ae5a0231817037f00b",
+      "e9d0edd00104d491b97fd166c6938eee41d1175b3ce345ae5a0231817037f00b"
+    ],
+    "scripts/run_openai_phase_a_offline.py": [
+      "cb6278818d83a4521efae87b2d70fdb53fdf2fc80fbfb5d7df4d446262650850",
+      "cb6278818d83a4521efae87b2d70fdb53fdf2fc80fbfb5d7df4d446262650850"
+    ],
+    "scripts/run_simulated_load_test.py": [
+      "92172e5028e5b791b98a6387260c4092ac587104c347459be5f5561d1a6c8300",
+      "92172e5028e5b791b98a6387260c4092ac587104c347459be5f5561d1a6c8300"
+    ],
+    "scripts/run_track_b_offline.py": [
+      "55aeec84aa3fecb86f5c904abb1a92f3187a414d61fa718a34f799065c940dbe",
+      "55aeec84aa3fecb86f5c904abb1a92f3187a414d61fa718a34f799065c940dbe"
+    ],
+    "scripts/run_weekly_model_refresh.py": [
+      "c64b0ca94f63071db74664ea46c5fd19713237dbaf808f5cded3616665f2a828",
+      "c64b0ca94f63071db74664ea46c5fd19713237dbaf808f5cded3616665f2a828"
+    ],
+    "scripts/seed_decision_log.py": [
+      "68bc0053c78085d4b9c616009fd60415fb252bbc0c6d7b8352e4a07d47592af6",
+      "68bc0053c78085d4b9c616009fd60415fb252bbc0c6d7b8352e4a07d47592af6"
+    ],
+    "scripts/train_alpha_atlas_v31_candidate.py": [
+      "98fd2b8186b28d6d011db3c3c8953dc853a61f8134efe9e3ac31e5fecaa4faba",
+      "98fd2b8186b28d6d011db3c3c8953dc853a61f8134efe9e3ac31e5fecaa4faba"
+    ],
+    "scripts/train_alpha_atlas_v3_candidate.py": [
+      "86da7da7199d5aa4fe38b3d30820e86ecd42b9b709f336ce713b2562571d9afe",
+      "86da7da7199d5aa4fe38b3d30820e86ecd42b9b709f336ce713b2562571d9afe"
+    ],
+    "scripts/train_challenger_suite.py": [
+      "13fe60562efcdd93b4642c01455cff67e07d4ae1520d8443f74cdcf9ecd73951",
+      "13fe60562efcdd93b4642c01455cff67e07d4ae1520d8443f74cdcf9ecd73951"
+    ],
+    "scripts/train_massive_baseline_model.py": [
+      "d61b1c8690481f4fcd266090a192a0d638f16a17cef554104a3721a7060a96ad",
+      "d61b1c8690481f4fcd266090a192a0d638f16a17cef554104a3721a7060a96ad"
+    ],
+    "scripts/validate_alpha_atlas_v4_acquisition_amendment.py": [
+      "66e364eaa18a03b0d4fdd8d781d2e51efce13bda3196849b0c793e673c15e7ac",
+      "66e364eaa18a03b0d4fdd8d781d2e51efce13bda3196849b0c793e673c15e7ac"
+    ],
+    "scripts/validate_alpha_atlas_v4_cohort_ranking.py": [
+      "4e683bc73f65b8de4d0a1f25a94a488ad738d75d8823efd1148ce53a179d2e30",
+      "4e683bc73f65b8de4d0a1f25a94a488ad738d75d8823efd1148ce53a179d2e30"
+    ],
+    "scripts/validate_alpha_atlas_v4_prospective_snapshot.py": [
+      "e5ec3a70228f6359374aaec87c423eae72af306e1832718cd2309d501712deb2",
+      "e5ec3a70228f6359374aaec87c423eae72af306e1832718cd2309d501712deb2"
+    ],
+    "scripts/validate_alpha_atlas_v4_stage_b_setup.py": [
+      "d1bf5ff23d4bc6d907a692f496521b8f0a4f686dd18977f1fa8a1e4138a9eea8",
+      "d1bf5ff23d4bc6d907a692f496521b8f0a4f686dd18977f1fa8a1e4138a9eea8"
+    ],
+    "scripts/validate_alpha_atlas_v4_workflow_artifacts.py": [
+      "ff4ad13b4f67981643e7784f5db5a6c313c35838aa4ca8e05726d90fd0c4774f",
+      "ff4ad13b4f67981643e7784f5db5a6c313c35838aa4ca8e05726d90fd0c4774f"
+    ],
+    "scripts/validate_decision_log_export.py": [
+      "f596bb7cd3c8fae51e8ccd293c5ff95529c13ff31b534a92aa6508756f875a65",
+      "f596bb7cd3c8fae51e8ccd293c5ff95529c13ff31b534a92aa6508756f875a65"
+    ],
+    "scripts/validate_v4_weighting_execution_sources.py": [
+      "35266bc571faed14745e7fa50b923d7c01c3ea27023058feac98c80db022b3b6",
+      "35266bc571faed14745e7fa50b923d7c01c3ea27023058feac98c80db022b3b6"
+    ],
+    "scripts/validate_v4_weighting_registration_sources.py": [
+      "74ab0c78e000a9315624e64ef17d20de8b26005750ee736cddcf36f5fe46b8d9",
+      "74ab0c78e000a9315624e64ef17d20de8b26005750ee736cddcf36f5fe46b8d9"
+    ],
+    "scripts/verify_alpha_atlas_v4_delisted_coverage.py": [
+      "88aae8f87a1d92a4db54c4ae553ce07f172d4ef9e7d71d960fc2718414fc3832",
+      "88aae8f87a1d92a4db54c4ae553ce07f172d4ef9e7d71d960fc2718414fc3832"
+    ],
+    "scripts/verify_alpha_atlas_v4_reconstructability.py": [
+      "b221d0d64576461019c10e2f8727f5fcbb705ff1a6c1bae90bcdb5f2a0705e2f",
+      "b221d0d64576461019c10e2f8727f5fcbb705ff1a6c1bae90bcdb5f2a0705e2f"
+    ],
+    "scripts/verify_alpha_atlas_v4_weighting_fill_policy.py": [
+      "b2145555e9906fb170367c1796945f8ed4ec9aee12d7be2f970775ad3c6dd09f",
+      "b2145555e9906fb170367c1796945f8ed4ec9aee12d7be2f970775ad3c6dd09f"
+    ],
+    "scripts/verify_alpha_atlas_v4_weighting_model_reload.py": [
+      "53b2ae6acc94f7cd37629d8e3ae60d372b026a4b769242a85f84c7a1fa5f8869",
+      "53b2ae6acc94f7cd37629d8e3ae60d372b026a4b769242a85f84c7a1fa5f8869"
+    ],
+    "scripts/verify_v4_hosted_portfolio.py": [
+      "8afa8f3f4b7d2a0d66463152947f9ee54772db7b8954ffbc99cd1108cf3b66f2",
+      "8afa8f3f4b7d2a0d66463152947f9ee54772db7b8954ffbc99cd1108cf3b66f2"
+    ],
+    "tests/conftest.py": [
+      "ef7125a035b3858196a363f108c3ed611e4a9f3d85db4b9262bf3da4f4076a0f",
+      "ef7125a035b3858196a363f108c3ed611e4a9f3d85db4b9262bf3da4f4076a0f"
+    ],
+    "tests/fixtures/massive/aggregates_daily.json": [
+      "609d3e43970ba2f5dd09ea7f2440bf1d4c208bd793c5084c9273df448df8bd58",
+      "609d3e43970ba2f5dd09ea7f2440bf1d4c208bd793c5084c9273df448df8bd58"
+    ],
+    "tests/fixtures/massive/error_forbidden.json": [
+      "584c4a2bb264da7530e068f0ec55bcc6f2fa77409da51d8a136a9a809757c71e",
+      "584c4a2bb264da7530e068f0ec55bcc6f2fa77409da51d8a136a9a809757c71e"
+    ],
+    "tests/fixtures/massive/error_rate_limited.json": [
+      "f189481cb8ee8880408473b67329087ebd67e060ed8720838b59b23655508fc6",
+      "f189481cb8ee8880408473b67329087ebd67e060ed8720838b59b23655508fc6"
+    ],
+    "tests/fixtures/massive/snapshot_partial.json": [
+      "46139565c620734526bccfd9a34c9ce3b0b7cbaf017d5c8ee3976850fe32192e",
+      "46139565c620734526bccfd9a34c9ce3b0b7cbaf017d5c8ee3976850fe32192e"
+    ],
+    "tests/fixtures/massive/snapshot_stale.json": [
+      "7be42da59c51bff761472252284c95f8659779e5b19f39ffba849c5536bb48e1",
+      "7be42da59c51bff761472252284c95f8659779e5b19f39ffba849c5536bb48e1"
+    ],
+    "tests/fixtures/massive/snapshot_success.json": [
+      "c089a5db5ec4c295824aa9399ea3b0cc4db463bebbd70d359d1337f7a57f409b",
+      "c089a5db5ec4c295824aa9399ea3b0cc4db463bebbd70d359d1337f7a57f409b"
+    ],
+    "tests/fixtures/massive/websocket/events.json": [
+      "15c14b22c7afb3a0c1218c912984f59b753268838a112480cba0a11728e1e240",
+      "15c14b22c7afb3a0c1218c912984f59b753268838a112480cba0a11728e1e240"
+    ],
+    "tests/fixtures/massive/websocket/status_auth_failed.json": [
+      "787ccecbda7e6d0333569d4f3d56ee1008a2414ec1a2b93a00caa569c073178f",
+      "787ccecbda7e6d0333569d4f3d56ee1008a2414ec1a2b93a00caa569c073178f"
+    ],
+    "tests/fixtures/massive/websocket/status_auth_success.json": [
+      "30c4a1171014a6b52e4d610e8598003567e5183e80fda017e865d1d2db43e706",
+      "30c4a1171014a6b52e4d610e8598003567e5183e80fda017e865d1d2db43e706"
+    ],
+    "tests/offline_investigation_runner.py": [
+      "1921c24d61fb07e018d6cc3a1efabafff0a12534bb4fd72c2ddf077d1c07fb72",
+      "1921c24d61fb07e018d6cc3a1efabafff0a12534bb4fd72c2ddf077d1c07fb72"
+    ],
+    "tests/test_advice_engine.py": [
+      "a5223ce9e4e019ed2d9e79cb2c9d694818b0691ea01f91b54740b863ba561c9b",
+      "a5223ce9e4e019ed2d9e79cb2c9d694818b0691ea01f91b54740b863ba561c9b"
+    ],
+    "tests/test_ai_advisor_service.py": [
+      "c2719af959462705d38f21905739609554421bf29aeed9a309cf16807c8c2c5c",
+      "c2719af959462705d38f21905739609554421bf29aeed9a309cf16807c8c2c5c"
+    ],
+    "tests/test_alpha_atlas_feature_contract.py": [
+      "a6913b3b92ec31de29f11463a98a307fcb62ca4211c43066f3842986896d09b6",
+      "a6913b3b92ec31de29f11463a98a307fcb62ca4211c43066f3842986896d09b6"
+    ],
+    "tests/test_alpha_atlas_v31_integration.py": [
+      "d0104efd8a51968a6dd902044b23f2c457218d4004fdd9cd1a25fc808db376a2",
+      "d0104efd8a51968a6dd902044b23f2c457218d4004fdd9cd1a25fc808db376a2"
+    ],
+    "tests/test_alpha_atlas_v31_quantitative.py": [
+      "53add50118e93042db8b2f223e712ec7aa95844d091ee14148d0c17e02389ab8",
+      "53add50118e93042db8b2f223e712ec7aa95844d091ee14148d0c17e02389ab8"
+    ],
+    "tests/test_alpha_atlas_v3_features.py": [
+      "98cb79ff1a5d00fbd2e0fade72104d74846cba730bbceb262094cb17f844c53f",
+      "98cb79ff1a5d00fbd2e0fade72104d74846cba730bbceb262094cb17f844c53f"
+    ],
+    "tests/test_alpha_atlas_v3_track_b_integration.py": [
+      "b9eec96757e19deba080bb0ffd41ecddd38acf0973cc05e823af4cd1d295c701",
+      "b9eec96757e19deba080bb0ffd41ecddd38acf0973cc05e823af4cd1d295c701"
+    ],
+    "tests/test_alpha_atlas_v4_acquisition_amendment.py": [
+      "cfd7d4db68bbd1dd9ddc99c8ed894b837cacc53f171107054503e7e80f065350",
+      "cfd7d4db68bbd1dd9ddc99c8ed894b837cacc53f171107054503e7e80f065350"
+    ],
+    "tests/test_alpha_atlas_v4_baseline_registration.py": [
+      "1ba42bdb16dd443f251e99b7da9e4dad28c0bf804125b2a73b722f36acaaeb77",
+      "1ba42bdb16dd443f251e99b7da9e4dad28c0bf804125b2a73b722f36acaaeb77"
+    ],
+    "tests/test_alpha_atlas_v4_canonical_observations.py": [
+      "30839794de2d8461f4dd3dcd169877d7ae4cebf73f6fbbf083d0bc3037737342",
+      "30839794de2d8461f4dd3dcd169877d7ae4cebf73f6fbbf083d0bc3037737342"
+    ],
+    "tests/test_alpha_atlas_v4_cohort_ranking.py": [
+      "1a697e4143e5bd528beba53848a7b3c85bc5fcd73f7320a4ed314b5eea0b4b85",
+      "1a697e4143e5bd528beba53848a7b3c85bc5fcd73f7320a4ed314b5eea0b4b85"
+    ],
+    "tests/test_alpha_atlas_v4_concentration_diagnostics.py": [
+      "1c03b0111ae823b26b30e569bd5fea9bc097234dca70f2211a1b16df79a082cc",
+      "1c03b0111ae823b26b30e569bd5fea9bc097234dca70f2211a1b16df79a082cc"
+    ],
+    "tests/test_alpha_atlas_v4_delisted_coverage.py": [
+      "0fd1a04013a4c6a570b6afc7ce91d9b50ba732b08717471a4281e7ba35b403fc",
+      "0fd1a04013a4c6a570b6afc7ce91d9b50ba732b08717471a4281e7ba35b403fc"
+    ],
+    "tests/test_alpha_atlas_v4_development_diagnostics.py": [
+      "6ec17a9751d72a16b83b9c72089526b1fce4a58a3c16f7fa5dd2915d784c74aa",
+      "6ec17a9751d72a16b83b9c72089526b1fce4a58a3c16f7fa5dd2915d784c74aa"
+    ],
+    "tests/test_alpha_atlas_v4_development_diagnostics_workflow.py": [
+      "85c4b23bfdbe696e45b7534caad87e7c9ea5516ef45a129701fbf4f72c05b9a7",
+      "85c4b23bfdbe696e45b7534caad87e7c9ea5516ef45a129701fbf4f72c05b9a7"
+    ],
+    "tests/test_alpha_atlas_v4_group_return_registration.py": [
+      "4bc7325c81f562583bc7c0a0bfe8a55b2a17c97e1e43d4bf047fb621dc11090f",
+      "4bc7325c81f562583bc7c0a0bfe8a55b2a17c97e1e43d4bf047fb621dc11090f"
+    ],
+    "tests/test_alpha_atlas_v4_group_return_regression.py": [
+      "dde35b5ead472b170e39c5b24df89ec571b7766a8c9d9590221de9fe13df09e9",
+      "dde35b5ead472b170e39c5b24df89ec571b7766a8c9d9590221de9fe13df09e9"
+    ],
+    "tests/test_alpha_atlas_v4_historical_coverage_diagnostics.py": [
+      "dcd30231570afd97c8958a2228719bf1e1d96475149f79ef84e33fb2e57bbe32",
+      "dcd30231570afd97c8958a2228719bf1e1d96475149f79ef84e33fb2e57bbe32"
+    ],
+    "tests/test_alpha_atlas_v4_holdout_isolation.py": [
+      "ff2c72b52ec94dd2a9156d0c4697bc0ae2b9237b55e119c0818a51581c5ad988",
+      "ff2c72b52ec94dd2a9156d0c4697bc0ae2b9237b55e119c0818a51581c5ad988"
+    ],
+    "tests/test_alpha_atlas_v4_narrow_diagnostic.py": [
+      "96c74a1ad139c0cb6c12ef161c4387ede72035d38e91f7a27b492d5f872422c7",
+      "96c74a1ad139c0cb6c12ef161c4387ede72035d38e91f7a27b492d5f872422c7"
+    ],
+    "tests/test_alpha_atlas_v4_phase0.py": [
+      "41e2dfdca4fb14fcdd889d19ae98e595ef98a19b192e472cbd6fbb02e62a085e",
+      "41e2dfdca4fb14fcdd889d19ae98e595ef98a19b192e472cbd6fbb02e62a085e"
+    ],
+    "tests/test_alpha_atlas_v4_phase1_discovery.py": [
+      "30856dc61b111ebafeec881e78b7c6d1cf4cdbfe092b842edcafa848127b3a50",
+      "30856dc61b111ebafeec881e78b7c6d1cf4cdbfe092b842edcafa848127b3a50"
+    ],
+    "tests/test_alpha_atlas_v4_phase1_preflight_workflow.py": [
+      "97c1e6f7430302cb4c131374924a436e1e6c12cd96530c37312593c862417285",
+      "97c1e6f7430302cb4c131374924a436e1e6c12cd96530c37312593c862417285"
+    ],
+    "tests/test_alpha_atlas_v4_phase1_readiness.py": [
+      "eaa4f2e9a0345884b461d0a7336c05ae31116662c1d517b74c44a1ab920d6e73",
+      "eaa4f2e9a0345884b461d0a7336c05ae31116662c1d517b74c44a1ab920d6e73"
+    ],
+    "tests/test_alpha_atlas_v4_prospective_snapshot.py": [
+      "18ac306ad01fdc6d5068766a968ecb4166980fc3865a7554ff37f15b2487f502",
+      "18ac306ad01fdc6d5068766a968ecb4166980fc3865a7554ff37f15b2487f502"
+    ],
+    "tests/test_alpha_atlas_v4_ranking_experiment_proposal.py": [
+      "f0485748057d43fe66b35cfff64eca4bada3f33f686f28cb31d831fe44858bb3",
+      "f0485748057d43fe66b35cfff64eca4bada3f33f686f28cb31d831fe44858bb3"
+    ],
+    "tests/test_alpha_atlas_v4_shared_decision_feasibility.py": [
+      "5b64cc3b3f80dff59e422ec0dedd29d1202752cc26365b02ee7419d2db90b5a5",
+      "5b64cc3b3f80dff59e422ec0dedd29d1202752cc26365b02ee7419d2db90b5a5"
+    ],
+    "tests/test_alpha_atlas_v4_stage_a_acquisition.py": [
+      "3cce44ef73848f1e50e49e8ee466ed64bddbf7ad97d2539639d3e1897b854dd9",
+      "3cce44ef73848f1e50e49e8ee466ed64bddbf7ad97d2539639d3e1897b854dd9"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_approval.py": [
+      "4ac74955b8a59791ab737737ae28f080a2ec483a14e45319e418eb8c790e8da3",
+      "4ac74955b8a59791ab737737ae28f080a2ec483a14e45319e418eb8c790e8da3"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_monitor.py": [
+      "97179b755983ec9118796ea63797e6a3cbd1a971e62af932f59456658b7f4430",
+      "97179b755983ec9118796ea63797e6a3cbd1a971e62af932f59456658b7f4430"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_operational.py": [
+      "95600ad4b60d8a9f9197ecf4ff6b1ce03093e69264ce50486233c23d67af7b77",
+      "95600ad4b60d8a9f9197ecf4ff6b1ce03093e69264ce50486233c23d67af7b77"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_post_deploy_authorization.py": [
+      "130bcc2ee8c3de8bc90f54e80e5b94a4e98be85d66e3d809b92ca3f1929b38a0",
+      "130bcc2ee8c3de8bc90f54e80e5b94a4e98be85d66e3d809b92ca3f1929b38a0"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_recovery.py": [
+      "f71dea7124a79d3eb50dbfe9055284c7480f1af7420241897f2b17dfcb0dc949",
+      "f71dea7124a79d3eb50dbfe9055284c7480f1af7420241897f2b17dfcb0dc949"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_replay.py": [
+      "2a080bdbbeeb35cdee3996c09343ba6e5991b70197bf99387d8f73eb49fe81cf",
+      "2a080bdbbeeb35cdee3996c09343ba6e5991b70197bf99387d8f73eb49fe81cf"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_setup.py": [
+      "42f5ac664ee62dc7713ed4f9fe58b20e377aa5c43bcab1b0696f21845bf18a84",
+      "42f5ac664ee62dc7713ed4f9fe58b20e377aa5c43bcab1b0696f21845bf18a84"
+    ],
+    "tests/test_alpha_atlas_v4_temporal_split.py": [
+      "186ce2713effac9e2d61872859083aeac0bc874cd4a475cff8bead0a41dad945",
+      "186ce2713effac9e2d61872859083aeac0bc874cd4a475cff8bead0a41dad945"
+    ],
+    "tests/test_alpha_atlas_v4_timing_contract.py": [
+      "f6f7f7f410f5d7ea94bf828f9340052d3461182ab15bbe03fe8992065be061fe",
+      "f6f7f7f410f5d7ea94bf828f9340052d3461182ab15bbe03fe8992065be061fe"
+    ],
+    "tests/test_alpha_atlas_v4_track_b_timestamp_leakage.py": [
+      "8d1e80e0fa66ffcab8f56387255cd35d3abefd8ca5c449640db4a8583eaa67b3",
+      "8d1e80e0fa66ffcab8f56387255cd35d3abefd8ca5c449640db4a8583eaa67b3"
+    ],
+    "tests/test_alpha_atlas_v4_track_b_workflow_order.py": [
+      "ef6e5094ecafb0ae7d6041cb5b82a32e0225fb8b2cbb1215e527dffcfcb37d00",
+      "ef6e5094ecafb0ae7d6041cb5b82a32e0225fb8b2cbb1215e527dffcfcb37d00"
+    ],
+    "tests/test_alpha_atlas_v4_valuation_coverage.py": [
+      "9327116238b24445a00f42b7eaba3464a8795832ca7c6419472b577d9b466f69",
+      "9327116238b24445a00f42b7eaba3464a8795832ca7c6419472b577d9b466f69"
+    ],
+    "tests/test_alpha_atlas_v4_weighting_experiment.py": [
+      "12a6a6c8501e31b22eb41ebc1cd84712aa12c84b2feacf09cc508c7d268178e5",
+      "12a6a6c8501e31b22eb41ebc1cd84712aa12c84b2feacf09cc508c7d268178e5"
+    ],
+    "tests/test_alpha_atlas_v4_weighting_fill_evidence.py": [
+      "6855aafc369e484ddea669da3df07c75894456a08f2125d22f0963d8dace24f3",
+      "6855aafc369e484ddea669da3df07c75894456a08f2125d22f0963d8dace24f3"
+    ],
+    "tests/test_alpha_atlas_v4_weighting_model_reload.py": [
+      "f47f58618be3e4e849764ed0461fa99634eecacd86b51e997e251900a9e7fd57",
+      "f47f58618be3e4e849764ed0461fa99634eecacd86b51e997e251900a9e7fd57"
+    ],
+    "tests/test_app_factory.py": [
+      "45c60654a50754799d805fa03ffcb55691122c6925e8d38fbf0540d90586686b",
+      "45c60654a50754799d805fa03ffcb55691122c6925e8d38fbf0540d90586686b"
+    ],
+    "tests/test_audit_massive_historical_entitlement.py": [
+      "d4ddf2e2a49a3ec85ded2e596c4b830c4860422ab457205e1181ba8743513377",
+      "d4ddf2e2a49a3ec85ded2e596c4b830c4860422ab457205e1181ba8743513377"
+    ],
+    "tests/test_autofill_daily_report_script.py": [
+      "b875c22d5e2d77c2eba046070168d4c0de33ebb25cee08788e00f8f6b61993ee",
+      "b875c22d5e2d77c2eba046070168d4c0de33ebb25cee08788e00f8f6b61993ee"
+    ],
+    "tests/test_backtest_challenger_suite.py": [
+      "f3fcdd7d4ccddb8d1708ed882f3fbc9acd7b6154dd3b4f0bd6f18d65576a9f1b",
+      "f3fcdd7d4ccddb8d1708ed882f3fbc9acd7b6154dd3b4f0bd6f18d65576a9f1b"
+    ],
+    "tests/test_challenger_shadow.py": [
+      "4329c02471e4158799623885fe58f475580d652e80a93c7dc3f9b3c509200678",
+      "4329c02471e4158799623885fe58f475580d652e80a93c7dc3f9b3c509200678"
+    ],
+    "tests/test_check_massive_flatfiles_env.py": [
+      "babf36bf11f7dda445ea229ecef82c4b697e0b6f7269cdac0ad48c1925211665",
+      "babf36bf11f7dda445ea229ecef82c4b697e0b6f7269cdac0ad48c1925211665"
+    ],
+    "tests/test_clean_training_snapshot.py": [
+      "754c91f786cb367cb0c3df82b755a17de6a6f674d0e1a92958b35f915e079b12",
+      "754c91f786cb367cb0c3df82b755a17de6a6f674d0e1a92958b35f915e079b12"
+    ],
+    "tests/test_corporate_action_normalization.py": [
+      "6b0e943bfa64d116ee10c9f860b1ea9429d6006b97e3a01a32c97ab4ccc690b4",
+      "6b0e943bfa64d116ee10c9f860b1ea9429d6006b97e3a01a32c97ab4ccc690b4"
+    ],
+    "tests/test_dashboard_api.py": [
+      "0362504553ec188017a5dcc24f542ba13bf22316e11dcab6de70cd3fa03c6f48",
+      "0362504553ec188017a5dcc24f542ba13bf22316e11dcab6de70cd3fa03c6f48"
+    ],
+    "tests/test_day10_threshold_selection.py": [
+      "90a42ddebaab5757ad1ec8a280ba2cc12ef7001002e77f65be6caddb82995a14",
+      "90a42ddebaab5757ad1ec8a280ba2cc12ef7001002e77f65be6caddb82995a14"
+    ],
+    "tests/test_day11_big_loss_penalty.py": [
+      "22340f32071f66854c5fc784e093b6524cd2b70fdb1cd480ce3cc44b6930cef2",
+      "22340f32071f66854c5fc784e093b6524cd2b70fdb1cd480ce3cc44b6930cef2"
+    ],
+    "tests/test_day11_canonical_v2_regression.py": [
+      "c9797dc3747473d15f1a4e9a0608ea606882022cc6d663ff2f0f184545f1274b",
+      "c9797dc3747473d15f1a4e9a0608ea606882022cc6d663ff2f0f184545f1274b"
+    ],
+    "tests/test_day11_clone_walk_forward.py": [
+      "61d08ec3b7df79b1781eab8f6e68d3228ddc54365c68ab9411ab2c8405999c2a",
+      "61d08ec3b7df79b1781eab8f6e68d3228ddc54365c68ab9411ab2c8405999c2a"
+    ],
+    "tests/test_day11_phase1_certification.py": [
+      "df13f9561d4b77ef10a9830c4564b3d07de4fdf84a0b5174af49702f88ecc162",
+      "df13f9561d4b77ef10a9830c4564b3d07de4fdf84a0b5174af49702f88ecc162"
+    ],
+    "tests/test_day11_report_expansion.py": [
+      "1ddd523a0c84a220775cdadb2710c2b98205e67870fcc15aeabfb3676cf1a760",
+      "1ddd523a0c84a220775cdadb2710c2b98205e67870fcc15aeabfb3676cf1a760"
+    ],
+    "tests/test_day11_scoring_lanes.py": [
+      "2dfe2ffe203179bdb8bdb9391905c830c7ab80163c8cf9217945303de6fb6db4",
+      "2dfe2ffe203179bdb8bdb9391905c830c7ab80163c8cf9217945303de6fb6db4"
+    ],
+    "tests/test_day12_materialize_outcomes_script.py": [
+      "8262f8156e66c484a485cd0439c5e02e48c0fbcf2ec32f41852ad62d20e736e2",
+      "8262f8156e66c484a485cd0439c5e02e48c0fbcf2ec32f41852ad62d20e736e2"
+    ],
+    "tests/test_day13_calibration_report_script.py": [
+      "e8d20df0738a4e6c80870a1d319220263346a2e1475e71163c2285d83bc1a42b",
+      "e8d20df0738a4e6c80870a1d319220263346a2e1475e71163c2285d83bc1a42b"
+    ],
+    "tests/test_day13_recalibrate_script.py": [
+      "f5b04aa26b919bdaec72ac3fa9595d05fbe0e4678f76d8eb0ca5972f8edd5fbf",
+      "f5b04aa26b919bdaec72ac3fa9595d05fbe0e4678f76d8eb0ca5972f8edd5fbf"
+    ],
+    "tests/test_day14_generate_daily_report_script.py": [
+      "508c6efa2ceaa30b7a340a6ec965ecd8dd8e7269bc1fb046634a973459c7f285",
+      "508c6efa2ceaa30b7a340a6ec965ecd8dd8e7269bc1fb046634a973459c7f285"
+    ],
+    "tests/test_day1_refresh_artifact_script.py": [
+      "86de7e5a89da10d3e58f5f9b7f1f888db9af319577576ad7213d7d08818eec06",
+      "86de7e5a89da10d3e58f5f9b7f1f888db9af319577576ad7213d7d08818eec06"
+    ],
+    "tests/test_decision_log.py": [
+      "a01cd446f792f4f6f3ea0c262b1802b45288ee5c049926c33e0b2936d8b6999d",
+      "a01cd446f792f4f6f3ea0c262b1802b45288ee5c049926c33e0b2936d8b6999d"
+    ],
+    "tests/test_decision_log_export.py": [
+      "96ba882f12f293211e81dd9a81cfb712a96d5ada7f731d6098917e41af134e40",
+      "96ba882f12f293211e81dd9a81cfb712a96d5ada7f731d6098917e41af134e40"
+    ],
+    "tests/test_decision_snapshot_and_loop_scripts.py": [
+      "f74f0e47b83bdc1f8d152127ea80ed603771320bd822347ace594304b575733f",
+      "f74f0e47b83bdc1f8d152127ea80ed603771320bd822347ace594304b575733f"
+    ],
+    "tests/test_deterministic_advisor.py": [
+      "89a0afa7b53d087d9aa3d326b378d42bd15422ab7e4894b01c0bed0793c81397",
+      "89a0afa7b53d087d9aa3d326b378d42bd15422ab7e4894b01c0bed0793c81397"
+    ],
+    "tests/test_deterministic_model.py": [
+      "c73b98fcaa6673e9ff179bcc99888881ef87ba454911a250a869edf16b42d647",
+      "c73b98fcaa6673e9ff179bcc99888881ef87ba454911a250a869edf16b42d647"
+    ],
+    "tests/test_flat_feature_store_script.py": [
+      "64e580b332946cc81961bc37e4eba48c46b97369888151b080d71402cd56f718",
+      "64e580b332946cc81961bc37e4eba48c46b97369888151b080d71402cd56f718"
+    ],
+    "tests/test_forecast_horizon.py": [
+      "fb40cf7a18e10d0124d64ea804bdd5e3f9bec035db5562edd1a8c18017522a9d",
+      "fb40cf7a18e10d0124d64ea804bdd5e3f9bec035db5562edd1a8c18017522a9d"
+    ],
+    "tests/test_gate_check_script.py": [
+      "f85b19cf15e30886f599d16f715f365170d76d2d667eb007d381dc121b3704b1",
+      "f85b19cf15e30886f599d16f715f365170d76d2d667eb007d381dc121b3704b1"
+    ],
+    "tests/test_historical_evidence.py": [
+      "89e71ed120939df31af25b513736eea6a41954b66aca4a1a41687b65f38c5538",
+      "89e71ed120939df31af25b513736eea6a41954b66aca4a1a41687b65f38c5538"
+    ],
+    "tests/test_historical_validation.py": [
+      "39ae2bb4ca5dcf658d68464e330c121cb962762039e666ea2e6b47e7121f9e75",
+      "39ae2bb4ca5dcf658d68464e330c121cb962762039e666ea2e6b47e7121f9e75"
+    ],
+    "tests/test_historical_validation_api.py": [
+      "d0a12b5bbb78c9d44232c0f203ca47ec9704afae723299404083e6e434f0551e",
+      "d0a12b5bbb78c9d44232c0f203ca47ec9704afae723299404083e6e434f0551e"
+    ],
+    "tests/test_ingest_massive_flatfiles_script.py": [
+      "4c939dc5f25e174b7bf2d26f3db883bd7d437ff5391403d25926c16d7ad9a90f",
+      "4c939dc5f25e174b7bf2d26f3db883bd7d437ff5391403d25926c16d7ad9a90f"
+    ],
+    "tests/test_inspect_historical_coverage_evidence.py": [
+      "3eb7fcebee38ef0a76014a380b3324c0e0205162dae645f63cbdae86df3dc1a5",
+      "3eb7fcebee38ef0a76014a380b3324c0e0205162dae645f63cbdae86df3dc1a5"
+    ],
+    "tests/test_investor_profile_api.py": [
+      "d3a141927f6a3b6a2b897a9fec4917ffdd71d76f0c4ea11330719bd54b79d295",
+      "d3a141927f6a3b6a2b897a9fec4917ffdd71d76f0c4ea11330719bd54b79d295"
+    ],
+    "tests/test_kaii_trade_condition_evaluation.py": [
+      "086a8e26fc26b535e95fe5b9ba9f70271dad044ba498ca0bdbb0cf81781869e7",
+      "086a8e26fc26b535e95fe5b9ba9f70271dad044ba498ca0bdbb0cf81781869e7"
+    ],
+    "tests/test_live_market.py": [
+      "fdd46f7477377d3f7aa1e1212b2a917c0a96e7ac1e0b444e146745ddc57475fc",
+      "fdd46f7477377d3f7aa1e1212b2a917c0a96e7ac1e0b444e146745ddc57475fc"
+    ],
+    "tests/test_live_market_api.py": [
+      "8568760924d2bba385340ccd9b3960b402cb66b31046ce785807d2392d2df73d",
+      "8568760924d2bba385340ccd9b3960b402cb66b31046ce785807d2392d2df73d"
+    ],
+    "tests/test_live_quote_reliability_repairs.py": [
+      "292c4b6742153010e86e7a4d1f2adcc89d5d0f3c6584db0ef8e493b9113eb43f",
+      "292c4b6742153010e86e7a4d1f2adcc89d5d0f3c6584db0ef8e493b9113eb43f"
+    ],
+    "tests/test_live_sse_reliability_repairs.py": [
+      "37022e50bba76fac335efdfbb2ef50db8b5100dcb7835f262136c240452b0f89",
+      "37022e50bba76fac335efdfbb2ef50db8b5100dcb7835f262136c240452b0f89"
+    ],
+    "tests/test_live_ui.py": [
+      "03ff57aa256c4c6b429d131a8a5635c825bca08b1eb4c19d936df4087933c981",
+      "03ff57aa256c4c6b429d131a8a5635c825bca08b1eb4c19d936df4087933c981"
+    ],
+    "tests/test_market_data_providers.py": [
+      "217be020e76665f3d69ba7d9020167a15d03a8d6da834f15013c6ee59c2462d0",
+      "217be020e76665f3d69ba7d9020167a15d03a8d6da834f15013c6ee59c2462d0"
+    ],
+    "tests/test_market_data_service.py": [
+      "43aa61457344077d36388c0a0b99fd9ab1410fa0e9a524aaf15267be589a1dad",
+      "43aa61457344077d36388c0a0b99fd9ab1410fa0e9a524aaf15267be589a1dad"
+    ],
+    "tests/test_market_stream.py": [
+      "0a7cb82c69157a36a63c839894cc33399a581dfac3a279ea4ab0c6e3367534f6",
+      "0a7cb82c69157a36a63c839894cc33399a581dfac3a279ea4ab0c6e3367534f6"
+    ],
+    "tests/test_massive_baseline_model.py": [
+      "74675c1c3270f8a9a25bc8b340ad7b1b37745f00f27de773549ca015116e6e7a",
+      "74675c1c3270f8a9a25bc8b340ad7b1b37745f00f27de773549ca015116e6e7a"
+    ],
+    "tests/test_massive_decision_training_rows.py": [
+      "676ba033d62dadc927e98de922e5afd27aadb075eb3c0f771791e8f64e4a1e56",
+      "676ba033d62dadc927e98de922e5afd27aadb075eb3c0f771791e8f64e4a1e56"
+    ],
+    "tests/test_model_metadata.py": [
+      "c6383ed1688eeaa0b685ef4529aca265261623bca604f1a528e4eafb1eef5900",
+      "c6383ed1688eeaa0b685ef4529aca265261623bca604f1a528e4eafb1eef5900"
+    ],
+    "tests/test_moneybot_package_init.py": [
+      "db34cabc5eb45be650a9eab931a9452e5c865cecbeaf4b8efbf8b3742283d58e",
+      "db34cabc5eb45be650a9eab931a9452e5c865cecbeaf4b8efbf8b3742283d58e"
+    ],
+    "tests/test_next_generation_challengers.py": [
+      "ae2bea8c6d00e40525445a3af7d6de4eb4c23dcb50c5a589177b3d6038e40b62",
+      "ae2bea8c6d00e40525445a3af7d6de4eb4c23dcb50c5a589177b3d6038e40b62"
+    ],
+    "tests/test_offline_pipeline_smoke.py": [
+      "6ee6883b98eb8a4311b1440df6c7d83ad5d5865d2eb6bf4fb3f59efff1a3c2d5",
+      "6ee6883b98eb8a4311b1440df6c7d83ad5d5865d2eb6bf4fb3f59efff1a3c2d5"
+    ],
+    "tests/test_ops_reliability.py": [
+      "fcb6f25cc78e6487bc467fda4922c94462bf9605b32a3c11b00151fa36805289",
+      "fcb6f25cc78e6487bc467fda4922c94462bf9605b32a3c11b00151fa36805289"
+    ],
+    "tests/test_outcome_history_provider.py": [
+      "7ecff40e6beb295b2c4cf0d109e33cc3a6794e820c75454f2b84660710cab503",
+      "7ecff40e6beb295b2c4cf0d109e33cc3a6794e820c75454f2b84660710cab503"
+    ],
+    "tests/test_outcome_tracking.py": [
+      "f48d9741f0395d309f2baec4955e214c0a45e020140ad459b2bcda3e29175bd2",
+      "f48d9741f0395d309f2baec4955e214c0a45e020140ad459b2bcda3e29175bd2"
+    ],
+    "tests/test_outcome_tracking_normalize_ts.py": [
+      "533eea0f2e8909ea3fd7b08cc7dd3e910c299ef8a1ccce131562ee3841d46dfe",
+      "533eea0f2e8909ea3fd7b08cc7dd3e910c299ef8a1ccce131562ee3841d46dfe"
+    ],
+    "tests/test_page6_report_script.py": [
+      "a39c386c3b521d0ac7b020be67236ce3f94bfb1e6186dac344661a6c35595332",
+      "a39c386c3b521d0ac7b020be67236ce3f94bfb1e6186dac344661a6c35595332"
+    ],
+    "tests/test_phase_a_authority_and_lineage.py": [
+      "37a17cf7ff2d70a2036899f83fc67b3207f9394a28e606edefc16860964170bc",
+      "37a17cf7ff2d70a2036899f83fc67b3207f9394a28e606edefc16860964170bc"
+    ],
+    "tests/test_phase_a_native_transport.py": [
+      "4ceec62757ce6073ad8b08c5002ea1f1b889a095cbccec1d043f6e904ee860f5",
+      "4ceec62757ce6073ad8b08c5002ea1f1b889a095cbccec1d043f6e904ee860f5"
+    ],
+    "tests/test_portfolio_advice_explanations.py": [
+      "98ec95572b13afdcefc29a95909c35329795dfd6dfa09d4a68cf8efa24f75e07",
+      "98ec95572b13afdcefc29a95909c35329795dfd6dfa09d4a68cf8efa24f75e07"
+    ],
+    "tests/test_portfolio_ai_cooldown.py": [
+      "e433e2270583f9836dd941c93ae23e2bfee047c75949ff53acaf5ab8c30768a4",
+      "e433e2270583f9836dd941c93ae23e2bfee047c75949ff53acaf5ab8c30768a4"
+    ],
+    "tests/test_portfolio_ai_response_contract.py": [
+      "9bfd98d861d20c2f5487569cdc9f665817f717adb0456af1ea0f8035a49f43ba",
+      "9bfd98d861d20c2f5487569cdc9f665817f717adb0456af1ea0f8035a49f43ba"
+    ],
+    "tests/test_portfolio_explanation_integrity.py": [
+      "5d4c31a29b906ecbe753fffd352c2662c400b99676c9630d801ecccf94e63817",
+      "5d4c31a29b906ecbe753fffd352c2662c400b99676c9630d801ecccf94e63817"
+    ],
+    "tests/test_portfolio_lot_migration.py": [
+      "320b5b3c3eb91ad6fc27e338cd4d54f5917a6519ce6cd5c729f8e5bea7b236a9",
+      "320b5b3c3eb91ad6fc27e338cd4d54f5917a6519ce6cd5c729f8e5bea7b236a9"
+    ],
+    "tests/test_portfolio_modal_guidance.py": [
+      "bbeff9aa4bf57f996aa1ab65334ee5d49d57218640648bf5b8a5dc2d63a9c455",
+      "bbeff9aa4bf57f996aa1ab65334ee5d49d57218640648bf5b8a5dc2d63a9c455"
+    ],
+    "tests/test_portfolio_progressive.py": [
+      "8483ce15189f41e4ea9105920d4e42a717b2d07329957d1a681fd208940a1703",
+      "8483ce15189f41e4ea9105920d4e42a717b2d07329957d1a681fd208940a1703"
+    ],
+    "tests/test_portfolio_progressive_ui.py": [
+      "fe6c86b3fb0fb011e8eb46b28699d3fffa10a5f211a837d07d64f22765af90a6",
+      "fe6c86b3fb0fb011e8eb46b28699d3fffa10a5f211a837d07d64f22765af90a6"
+    ],
+    "tests/test_portfolio_request_timing.py": [
+      "5bf3777a6d9d79ebddb2b43c89f215bf5706c31f33ee6bc56419fa054647e14e",
+      "5bf3777a6d9d79ebddb2b43c89f215bf5706c31f33ee6bc56419fa054647e14e"
+    ],
+    "tests/test_portfolio_resolver_offline_investigation.py": [
+      "d4910bf8c6df06841ddd55cf63e26fa0dd557865729460a35ea765e32e995b49",
+      "d4910bf8c6df06841ddd55cf63e26fa0dd557865729460a35ea765e32e995b49"
+    ],
+    "tests/test_portfolio_stream_gunicorn.py": [
+      "1573fd8990f1f84a67ddd398510483f17abcc172274ea5abf4d466d8afed14b8",
+      "1573fd8990f1f84a67ddd398510483f17abcc172274ea5abf4d466d8afed14b8"
+    ],
+    "tests/test_portfolio_ui_offline_investigation.py": [
+      "aa8f8e7249180fae207c50ba16f94000ba3a8f828c6cca282eaf9b50cdf00781",
+      "aa8f8e7249180fae207c50ba16f94000ba3a8f828c6cca282eaf9b50cdf00781"
+    ],
+    "tests/test_portfolio_watchlist_latency.py": [
+      "9752036676bb1d9aef3d38b7b62ce582d52cd6a6fd16b310ac0233ed048bd686",
+      "9752036676bb1d9aef3d38b7b62ce582d52cd6a6fd16b310ac0233ed048bd686"
+    ],
+    "tests/test_prepare_challenger_promotion.py": [
+      "f98d422949e56a20e027582d27cd1ac743e8bfc3aa165e0f709666f6e9f44d4e",
+      "f98d422949e56a20e027582d27cd1ac743e8bfc3aa165e0f709666f6e9f44d4e"
+    ],
+    "tests/test_price_freshness_repairs.py": [
+      "643f44a1cbb0be68d9c55be650738f76ea57432bfabe41a37de4603ab80be6f9",
+      "643f44a1cbb0be68d9c55be650738f76ea57432bfabe41a37de4603ab80be6f9"
+    ],
+    "tests/test_production_servability.py": [
+      "cad5b33c953c389a9ec5a04afe049ba92c8901d4b6de1697b228c9cdc8e1e6fb",
+      "cad5b33c953c389a9ec5a04afe049ba92c8901d4b6de1697b228c9cdc8e1e6fb"
+    ],
+    "tests/test_push_notifications_api.py": [
+      "b8db9e877551ef151a3f0048caefb6ac0b003494274c44eb1b23c2f2fa0f2ea8",
+      "b8db9e877551ef151a3f0048caefb6ac0b003494274c44eb1b23c2f2fa0f2ea8"
+    ],
+    "tests/test_render_config.py": [
+      "5889e1186f2e376e8ca5d79ffb9b51813aa3971e0905f1bd8f0fb25da85958cc",
+      "5889e1186f2e376e8ca5d79ffb9b51813aa3971e0905f1bd8f0fb25da85958cc"
+    ],
+    "tests/test_run_alpha_atlas_v4_shared_decision_feasibility.py": [
+      "e9080379d4db2adc904b8ea4d7571151fc8ec40179cf3caf8489ceff99fc2af8",
+      "e9080379d4db2adc904b8ea4d7571151fc8ec40179cf3caf8489ceff99fc2af8"
+    ],
+    "tests/test_run_daily_ops_script.py": [
+      "5fd5aa5a2d81547e95dabe6f481abfeff5756e83882c47b797a7ce9f9e6e2794",
+      "5fd5aa5a2d81547e95dabe6f481abfeff5756e83882c47b797a7ce9f9e6e2794"
+    ],
+    "tests/test_run_simulated_load_test.py": [
+      "d0a33c9543682cc0b724f0ed5b53ce8aff534c3e64256677366e64cdb12b95f7",
+      "d0a33c9543682cc0b724f0ed5b53ce8aff534c3e64256677366e64cdb12b95f7"
+    ],
+    "tests/test_run_track_b_offline.py": [
+      "83f6f3c51e85c73c25a5d80eae7a3da1da2a6c097c1275ff2a83e9320cb53744",
+      "83f6f3c51e85c73c25a5d80eae7a3da1da2a6c097c1275ff2a83e9320cb53744"
+    ],
+    "tests/test_run_weekly_model_refresh_script.py": [
+      "9440854827ede640e418f7896518d146f26dc46d0c34198974cdb65f7b18881f",
+      "9440854827ede640e418f7896518d146f26dc46d0c34198974cdb65f7b18881f"
+    ],
+    "tests/test_runtime_paths.py": [
+      "21346d9bb75ecd4bb1c0b3af6d3cd1455d8c3e34513c6079bec39b20c1fef659",
+      "21346d9bb75ecd4bb1c0b3af6d3cd1455d8c3e34513c6079bec39b20c1fef659"
+    ],
+    "tests/test_serving_feature_contract.py": [
+      "c456161d2f82ed34a52523cde1a14097e73e46ba885b4a1fbd869f2bc6452af6",
+      "c456161d2f82ed34a52523cde1a14097e73e46ba885b4a1fbd869f2bc6452af6"
+    ],
+    "tests/test_settings_page.py": [
+      "bf9ec3703361fc529fa36985c5d01e46dbe43a060a588bb8b3a85023e6635953",
+      "bf9ec3703361fc529fa36985c5d01e46dbe43a060a588bb8b3a85023e6635953"
+    ],
+    "tests/test_stream_worker_offline_investigation.py": [
+      "98ac306b47ca4f2c88fcf82a5704ebfdd293ee21b90e1a4dc933deba23e53e42",
+      "98ac306b47ca4f2c88fcf82a5704ebfdd293ee21b90e1a4dc933deba23e53e42"
+    ],
+    "tests/test_stream_worker_reliability_repairs.py": [
+      "57404bf9d0ccb056f2fdd2da3c560794659b056770d7000c3b3eb5418ad23320",
+      "57404bf9d0ccb056f2fdd2da3c560794659b056770d7000c3b3eb5418ad23320"
+    ],
+    "tests/test_suitability_policy.py": [
+      "1bd7fd3e45c40e1bccb8e8dd21dcb01aa5474965e5d1f03b9553b90b4f9cade3",
+      "1bd7fd3e45c40e1bccb8e8dd21dcb01aa5474965e5d1f03b9553b90b4f9cade3"
+    ],
+    "tests/test_temporal_validation.py": [
+      "8ba52aa43605655911e91e4f068879c39f429bdc1aa4ad4ce424e35e08b27cd2",
+      "8ba52aa43605655911e91e4f068879c39f429bdc1aa4ad4ce424e35e08b27cd2"
+    ],
+    "tests/test_trade_signal.py": [
+      "a6092ce997e595d40b4c1bb666e8b4306d6a8c190b18b674944595573a1d9f46",
+      "a6092ce997e595d40b4c1bb666e8b4306d6a8c190b18b674944595573a1d9f46"
+    ],
+    "tests/test_train_challenger_suite.py": [
+      "59abdac27b901dd3c2098c2d7d340f31bc7bc4aac71f6a2b232f53399e15cc3f",
+      "59abdac27b901dd3c2098c2d7d340f31bc7bc4aac71f6a2b232f53399e15cc3f"
+    ],
+    "tests/test_v31_benchmark_recovery.py": [
+      "e133666a0f9c4747e9da856dd612eb001b4482dba3c4cb6931070644b609a9be",
+      "e133666a0f9c4747e9da856dd612eb001b4482dba3c4cb6931070644b609a9be"
+    ],
+    "tests/test_v4_baseline_supplement_resolver.py": [
+      "c6b0059ee049e79bec92116787b5167025b2b87aaac541d4c9ce828c612a9094",
+      "c6b0059ee049e79bec92116787b5167025b2b87aaac541d4c9ce828c612a9094"
+    ],
+    "tests/test_v4_execute_weighting_experiment_workflow.py": [
+      "bb79277f021cdc3851b833b1ddd304b2d1be6c5ce7c581afe96babf7b86e64ea",
+      "bb79277f021cdc3851b833b1ddd304b2d1be6c5ce7c581afe96babf7b86e64ea"
+    ],
+    "tests/test_v4_hosted_portfolio_verification_freeze.py": [
+      "520b1f3764bf71afe9e0072272e4e9c132a10045134c3125766aeae9a8b36f8c",
+      "520b1f3764bf71afe9e0072272e4e9c132a10045134c3125766aeae9a8b36f8c"
+    ],
+    "tests/test_v4_portfolio_path.py": [
+      "8bc315c23b5afb319a0ff6102e74c4d61cdd5069645700071b7b1859c6540e70",
+      "8bc315c23b5afb319a0ff6102e74c4d61cdd5069645700071b7b1859c6540e70"
+    ],
+    "tests/test_v4_ranking_zero_selection_investigation.py": [
+      "e4a5a2e29fc18a3b42548811c64ce8463ff8071b66b3d8abc338556cbffba154",
+      "e4a5a2e29fc18a3b42548811c64ce8463ff8071b66b3d8abc338556cbffba154"
+    ],
+    "tests/test_v4_register_weighting_experiment_workflow.py": [
+      "7af58610a1ab9534e3385016a9ca20cb8d976a98aaa14d354ac7daf085c59b20",
+      "7af58610a1ab9534e3385016a9ca20cb8d976a98aaa14d354ac7daf085c59b20"
+    ],
+    "tests/test_v4_valuation_certification.py": [
+      "c831a1639b84b72497275ba2867d4a16e79ce3261d30810b79f3dfc78b0ac90a",
+      "c831a1639b84b72497275ba2867d4a16e79ce3261d30810b79f3dfc78b0ac90a"
+    ],
+    "tests/test_v4_verify_weighting_model_reload_workflow.py": [
+      "c7be00d99e4e11d20322330cad6f71effa1bfc9f9fef3897ba96dcf7645dc805",
+      "c7be00d99e4e11d20322330cad6f71effa1bfc9f9fef3897ba96dcf7645dc805"
+    ],
+    "tests/test_v4_weighting_certification_freeze.py": [
+      "b004c19b7ee8083aadba63206f5e8fa34f8f45909ead23c5ee0363ed356f9f80",
+      "b004c19b7ee8083aadba63206f5e8fa34f8f45909ead23c5ee0363ed356f9f80"
+    ],
+    "tests/test_validate_decision_log_export.py": [
+      "51dd032b1f5be0206954c7405fd94023eefd23b460c1d35341717117b5e7815d",
+      "51dd032b1f5be0206954c7405fd94023eefd23b460c1d35341717117b5e7815d"
+    ],
+    "tests/test_verify_v4_hosted_portfolio.py": [
+      "351b46b4d886abecbee1554e1ef8166c73d8cae08c25ca10d31556f45f01da4b",
+      "351b46b4d886abecbee1554e1ef8166c73d8cae08c25ca10d31556f45f01da4b"
+    ],
+    "trade_signal.py": [
+      "792a1fc7525aad1f702da1bfcd4a952f85d03eac1f0e8fcccef78354f236c8f8",
+      "792a1fc7525aad1f702da1bfcd4a952f85d03eac1f0e8fcccef78354f236c8f8"
+    ]
+  },
+  "table_of_hashes": "pairs are SHA-256 before, after; all paths in the previous PR head",
+  "scoring_runs": 0,
+  "retraining_runs": 0,
+  "production_changes": 0
+}

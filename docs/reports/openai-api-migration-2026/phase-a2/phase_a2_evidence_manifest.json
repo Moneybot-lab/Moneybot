@@ -1,0 +1,129 @@
+{
+  "repository": "Moneybot-lab/Moneybot",
+  "branch": "fix/openai-api-migration-phase-a",
+  "draft_pr": 673,
+  "previous_head": "c5b41ec21bbb9f9c54e2921f1b180400f55b1d2c",
+  "approved_proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "pinned_applications": {
+    "base": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+    "app": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a"
+  },
+  "protocol_commit": "8d2522022e8009fdbea19763d4ec7a77a60aa803",
+  "protocol_sha256": "2dbcc0e27d9640bf62660dda6b82badc87a800f40017a658af132e6035a504b8",
+  "driver_sha256": {
+    "run_openai_phase_a_offline.py": "cb6278818d83a4521efae87b2d70fdb53fdf2fc80fbfb5d7df4d446262650850",
+    "benchmark_openai_phase_a.py": "b70e9fffdd9131a839c27c5cc8279916a08cae048ba18b1bd008debdac647176",
+    "benchmark_openai_phase_a1.py": "bcfe1e38a84a987a0909cc213cb06848b7db1abf4d24de81a952ab7b449a52dc",
+    "benchmark_portfolio_watchlist.py": "22bf47628fdbf34c2213e53f202ab56e4f6f1c357784272a267829298e5e7cef",
+    "benchmark_openai_phase_a2.py": "34c345b45601674f8bdf0195b5ca381c170894eac756aed808c51b8707755c1d",
+    "analyze_openai_phase_a2.py": "edf35d50837aff24e776adec660d450970aa07693cbce7172db39dc6547db874"
+  },
+  "owner_authorization_sha256": "c105cf53a2f4370dc030909d00d46f3f0ed7b737a0afc6469f70f96efdbe476a",
+  "source_identity": "The evidence-only commit containing this manifest binds final evidence; its SHA is reported in draft PR 673 and the completion message.",
+  "statuses": {
+    "phase_a2_performance": "FAIL",
+    "root_cause": "ROOT_CAUSE_PARTIALLY_VERIFIED",
+    "offline_validation": "FAIL",
+    "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED"
+  },
+  "historical_phase_a1": {
+    "root_cause": "ROOT_CAUSE_PARTIALLY_VERIFIED",
+    "offline": "FAIL",
+    "migration": "ADDITIONAL_EVIDENCE_REQUIRED"
+  },
+  "totals": {
+    "primary": 24000,
+    "cold_primes": 160,
+    "setup_timings": 8320,
+    "per_cell_per_revision": 1000,
+    "matched_blocks": 20,
+    "accepted_cells": 6,
+    "required_cells": 12,
+    "diagnostic_measured": 240,
+    "focused_tests": 542,
+    "passed_tests": 542,
+    "protected_prior_head_files_verified": 642
+  },
+  "application_repairs": [],
+  "technical_failures": [],
+  "incomplete_campaign_runs": [],
+  "protocol_deviations": [],
+  "changed_paths": [
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_acceptance_results.json",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_bootstrap_results.json",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_engineering_decision_memorandum.md",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_environment_manifest.json",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_evidence_manifest.json",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_focused_diagnostics.json",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_integrity_verification.json",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_locked_benchmark_protocol.md",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_owner_authorization.md",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_performance_assessment.md",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_raw_measurements.json",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_regression_results.json",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_remaining_gates.md",
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_startup_and_cache_evidence.json",
+    "scripts/analyze_openai_phase_a2.py",
+    "scripts/benchmark_openai_phase_a2.py"
+  ],
+  "evidence_sha256": {
+    "phase_a2_acceptance_results.json": {
+      "sha256": "475877d7e62d79cd314bb2a94e88ba747fc60014ec1f399752564646d2e1e42b",
+      "bytes": 465394
+    },
+    "phase_a2_bootstrap_results.json": {
+      "sha256": "63f8a89664dca8cbd6881b5a6534214a9d9834dfce5241abf2e99701b44ae14d",
+      "bytes": 2258561
+    },
+    "phase_a2_engineering_decision_memorandum.md": {
+      "sha256": "23da242107868f82db2bedee51b33b56d290c595091e6726927c810110aacf71",
+      "bytes": 4180
+    },
+    "phase_a2_environment_manifest.json": {
+      "sha256": "d1da46597d2f48abd8c619f2a9f7ea279412dac52ee887be020ccf601a154724",
+      "bytes": 110837
+    },
+    "phase_a2_focused_diagnostics.json": {
+      "sha256": "0b6879de3ee142f5977e02646721ed60e5c0db564bb8fa8fc3b77ed608e62715",
+      "bytes": 318415
+    },
+    "phase_a2_integrity_verification.json": {
+      "sha256": "947146ed27575e120bef040246954d994ada06242ff41e5bd85245eab88351b9",
+      "bytes": 141078
+    },
+    "phase_a2_locked_benchmark_protocol.md": {
+      "sha256": "2dbcc0e27d9640bf62660dda6b82badc87a800f40017a658af132e6035a504b8",
+      "bytes": 9132
+    },
+    "phase_a2_owner_authorization.md": {
+      "sha256": "c105cf53a2f4370dc030909d00d46f3f0ed7b737a0afc6469f70f96efdbe476a",
+      "bytes": 16152
+    },
+    "phase_a2_performance_assessment.md": {
+      "sha256": "4091be70f9b121c4e96da0e5af30ec6f47a296fd77bc72e66d2e047f5c9695b8",
+      "bytes": 7563
+    },
+    "phase_a2_raw_measurements.json": {
+      "sha256": "07b66f2ffb4226d793edfba8b786d66f1b3e7495932e1320126b9adfb0935049",
+      "bytes": 1875521
+    },
+    "phase_a2_regression_results.json": {
+      "sha256": "1f9481186e1bbe8dc551deca40a24125fae2c9514b9485adea87190380c63836",
+      "bytes": 73866
+    },
+    "phase_a2_remaining_gates.md": {
+      "sha256": "befe61b96cc946a842d0b581bcf98bc50a523f604d0b956f564825e036b571a8",
+      "bytes": 2154
+    },
+    "phase_a2_startup_and_cache_evidence.json": {
+      "sha256": "4a718aaf9d4cb26b2df176d0010a4456dd65bce5bc987fbcf0a6570e0976796b",
+      "bytes": 300668
+    }
+  },
+  "paid_api_requests": 0,
+  "paid_budget_usd": 0,
+  "deployments": 0,
+  "production_changes": 0,
+  "real_scoring": 0,
+  "unlocked_advice_releases": 0
+}
