@@ -1,0 +1,168 @@
+{
+  "implementation_commit": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "audited_main": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+  "proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "branch": "fix/openai-api-migration-phase-a",
+  "base_reconciliation": "Remote main equals audited baseline at resume. No application reconciliation needed.",
+  "total_paths": 35,
+  "implementation_files": [
+    {
+      "path": "moneybot/api.py",
+      "purpose": "Bind inference to eligible decisions and quote context, preserve policy precedence, and emit one independent decision per progressive observation.",
+      "before_sha256": "bfea8b60e7b63479b00b48b47c6770edcdb20a6b939a81664db3ec0316c5f6c5",
+      "after_sha256": "557579495f3e5a2e59b001e056fddec98903361f304199be2f2cb1e33c3411e3"
+    },
+    {
+      "path": "moneybot/app_factory.py",
+      "purpose": "Configure optional workload profiles and expose unavailable states and provenance in the Portfolio UI.",
+      "before_sha256": "4b8017c8aab5067da0a8c0628a8bbfc07265bb914ea41a0e744c32ca454d2cd6",
+      "after_sha256": "6c548526171c0e12c9036da0b184d8bcce93c9716badbaa2950fba77f1785d6d"
+    },
+    {
+      "path": "moneybot/services/ai_advisor.py",
+      "purpose": "Validate lane profiles, bound native HTTP transfer and retries, validate commentary locally, and isolate caches.",
+      "before_sha256": "a9f2234a7b8051faeb766fcf35471a019d84bafa6f37f41b5bc8d64c3ed9fec9",
+      "after_sha256": "6533f84002ff0ad99a4357e65efab76f51e5de24074ae609b84b7ce9a7447e85"
+    },
+    {
+      "path": "moneybot/services/request_timing.py",
+      "purpose": "Classify native HTTP status failures in the existing aggregate timing sampler.",
+      "before_sha256": "26585be9118e75ac55d6af5c003a4da529073497f1eb0aa1cfe704142a2f8b26",
+      "after_sha256": "574d48fc4d18922ebe99401a85e276b7c6d5ff4b87a37f28693bc087f9e8fd8d"
+    },
+    {
+      "path": "moneybot/static/js/home.js",
+      "purpose": "Keep Quick Ask and Clearview badges, scores and explanations aligned and discard stale requests.",
+      "before_sha256": "992953436f0cb18e167b3d789006e9d3f029b7e3c7b75a59d5c4a7c1760dc6d6",
+      "after_sha256": "e62736a2ab92daa5d64a77d1051e65fec0d3bb7dae1aa9c71e9b57c215eec23d"
+    },
+    {
+      "path": "scripts/benchmark_openai_phase_a.py",
+      "purpose": "Run matched checkout-verified synthetic Portfolio and Quick Ask/Clearview workloads.",
+      "before_sha256": null,
+      "after_sha256": "b70e9fffdd9131a839c27c5cc8279916a08cae048ba18b1bd008debdac647176"
+    },
+    {
+      "path": "scripts/benchmark_portfolio_ai_latency.py",
+      "purpose": "Use the target checkout’s provider transport and compatible mocked response schema.",
+      "before_sha256": "faa3e4be9ee0d17bbb6774e231708b04356f8b6d16b0c71c8f9b11da72407a74",
+      "after_sha256": "de21521c7e9fc100cdfc2c925f853c0bb6297739a955af3a62c70a07ccc372dc"
+    },
+    {
+      "path": "scripts/benchmark_portfolio_watchlist.py",
+      "purpose": "Provide fixed fresh quotes, a valid synthetic commentary transport and an isolated concurrent SQLite fixture.",
+      "before_sha256": "2ef2754765afd1418acdd2eaf1c9203e5c987d7de2dd6e2390d923002bc90bcd",
+      "after_sha256": "22bf47628fdbf34c2213e53f202ab56e4f6f1c357784272a267829298e5e7cef"
+    },
+    {
+      "path": "scripts/run_openai_phase_a_offline.py",
+      "purpose": "Verify and inherit Linux syscall isolation and run with temporary, credential-free configuration.",
+      "before_sha256": null,
+      "after_sha256": "cb6278818d83a4521efae87b2d70fdb53fdf2fc80fbfb5d7df4d446262650850"
+    },
+    {
+      "path": "tests/test_ai_advisor_service.py",
+      "purpose": "Model capabilities, strict parsing, envelope rejection, deadlines, cache isolation and failure classes.",
+      "before_sha256": "a2e9f27a69387f77fefa3bb2d64d4b6b9f4026e5f05e61a43bf75474b519c465",
+      "after_sha256": "c2719af959462705d38f21905739609554421bf29aeed9a309cf16807c8c2c5c"
+    },
+    {
+      "path": "tests/test_app_factory.py",
+      "purpose": "Independent configuration, fixed retirement clocks, disablement, existing Portfolio and performance-page contracts.",
+      "before_sha256": "e50b6612ab23d7e26848a37022808aa8747219019139dac36fb8a4de3e035006",
+      "after_sha256": "45c60654a50754799d805fa03ffcb55691122c6925e8d38fbf0540d90586686b"
+    },
+    {
+      "path": "tests/test_dashboard_api.py",
+      "purpose": "Synthetic dashboard endpoints, explanations, unavailable results and action provenance.",
+      "before_sha256": "36a0f56d151a8be0ab03c6b405b8587cff9aca18a9a5f72401505ad3948e407e",
+      "after_sha256": "0362504553ec188017a5dcc24f542ba13bf22316e11dcab6de70cd3fa03c6f48"
+    },
+    {
+      "path": "tests/test_live_market_api.py",
+      "purpose": "Unavailable current price with preserved ledger and quote attribution.",
+      "before_sha256": "7b144436f1efd23734d8adc7af5de78fdba73d5b0dbb41b3c4442ec8fa2ebb17",
+      "after_sha256": "8568760924d2bba385340ccd9b3960b402cb66b31046ce785807d2392d2df73d"
+    },
+    {
+      "path": "tests/test_phase_a_authority_and_lineage.py",
+      "purpose": "Synthetic research projection, Day 8 features, UI action binding and claim rejection.",
+      "before_sha256": null,
+      "after_sha256": "37a17cf7ff2d70a2036899f83fc67b3207f9394a28e606edefc16860964170bc"
+    },
+    {
+      "path": "tests/test_phase_a_native_transport.py",
+      "purpose": "Native body and handshake deadlines, TLS, proxy, authorization headers, size limits and cleanup.",
+      "before_sha256": null,
+      "after_sha256": "4ceec62757ce6073ad8b08c5002ea1f1b889a095cbccec1d043f6e904ee860f5"
+    },
+    {
+      "path": "tests/test_portfolio_advice_explanations.py",
+      "purpose": "Independent rules and fail-closed commentary for every trade direction.",
+      "before_sha256": "cbc743f6ba26e581653cfa3104f42f24ef476d8c777f49a63964d91d67256200",
+      "after_sha256": "98ec95572b13afdcefc29a95909c35329795dfd6dfa09d4a68cf8efa24f75e07"
+    },
+    {
+      "path": "tests/test_portfolio_ai_cooldown.py",
+      "purpose": "Bounded transient failure and recovery with the native provider fixture.",
+      "before_sha256": "67b39f7977c0d618e01dff601a83b5915998ac6f8cc4c9c1f73e0ec402671656",
+      "after_sha256": "e433e2270583f9836dd941c93ae23e2bfee047c75949ff53acaf5ab8c30768a4"
+    },
+    {
+      "path": "tests/test_portfolio_ai_response_contract.py",
+      "purpose": "Compatible completed envelopes, local strict schema and output-budget checks.",
+      "before_sha256": "882a29acc5dd2909687195eceb7ece56c8c476d5848d76237dce18d2fe6f3884",
+      "after_sha256": "9bfd98d861d20c2f5487569cdc9f665817f717adb0456af1ea0f8035a49f43ba"
+    },
+    {
+      "path": "tests/test_portfolio_explanation_integrity.py",
+      "purpose": "Route-level action and policy precedence, quote accounting and fallback provenance.",
+      "before_sha256": "0fb9f8e24884c0d48f80d72e605d1140f7047eb108fdaf9999d7a3b49de84685",
+      "after_sha256": "5d4c31a29b906ecbe753fffd352c2662c400b99676c9630d801ecccf94e63817"
+    },
+    {
+      "path": "tests/test_portfolio_modal_guidance.py",
+      "purpose": "Run the rendered modal with approved and adversarial synthetic guidance.",
+      "before_sha256": "dc6280f8119c2b7e02737687821c1dda800b21bc543dbcf0b3fc3078750c5f63",
+      "after_sha256": "bbeff9aa4bf57f996aa1ab65334ee5d49d57218640648bf5b8a5dc2d63a9c455"
+    },
+    {
+      "path": "tests/test_portfolio_progressive.py",
+      "purpose": "Cancellation, contention, snapshot identity and zero duplicate commentary observations.",
+      "before_sha256": "da31483bfc8413ac197b2f903d52fef9619326bb9617ac6727c593934f0c7e70",
+      "after_sha256": "8483ce15189f41e4ea9105920d4e42a717b2d07329957d1a681fd208940a1703"
+    },
+    {
+      "path": "tests/test_portfolio_request_timing.py",
+      "purpose": "Instrument the current synthetic HTTP call in route-level timing regressions.",
+      "before_sha256": "e78c4e0d8707e2457dcfa8639cc09c190b26f159229118a58a13828c9840b977",
+      "after_sha256": "5bf3777a6d9d79ebddb2b43c89f215bf5706c31f33ee6bc56419fa054647e14e"
+    },
+    {
+      "path": "tests/test_portfolio_stream_gunicorn.py",
+      "purpose": "Use the current provider fixture in the Unix-socket Gunicorn stream test.",
+      "before_sha256": "73f20951215d796e1b0cee4f1f9e8e986492804c9981af69cfe639d3c6f0eccf",
+      "after_sha256": "1573fd8990f1f84a67ddd398510483f17abcc172274ea5abf4d466d8afed14b8"
+    },
+    {
+      "path": "tests/test_portfolio_watchlist_latency.py",
+      "purpose": "Preserve eligible outputs across failures and isolate competing clients with distinct SQLite connections.",
+      "before_sha256": "994c4f3cbcc7ec1a0890ba748c328d179840c07d926d2c5b2032abd29b3dd8bf",
+      "after_sha256": "9752036676bb1d9aef3d38b7b62ce582d52cd6a6fd16b310ac0233ed048bd686"
+    }
+  ],
+  "evidence_only_files": [
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_implementation_report.md",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_owner_configuration_evidence.json",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_change_manifest.json",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_model_profiles.json",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_offline_validation_results.json",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_authority_and_lineage_assessment.md",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_alpha_atlas_integrity_verification.json",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_render_cutover_plan.md",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_rollback_verification.md",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_remaining_gates.md",
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_evidence_manifest.json"
+  ],
+  "commit_binding": "All code is bound to implementation_commit. Subsequent commits add only the listed evidence. Resolve those commit IDs using git log implementation_commit..PR_HEAD; the final PR head is recorded in GitHub and the completion report."
+}

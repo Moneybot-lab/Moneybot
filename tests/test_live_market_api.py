@@ -112,9 +112,10 @@ def test_initial_live_metadata_preserves_lots_accounting_and_existing_quote_call
     assert summary["lifetime_gain_loss"] == 125 and summary["position_totals"][0]["open_shares"] == 3
     app.extensions["market_data_service"].available = False
     unavailable = client.get("/api/user-watchlist").get_json()["enriched_items"]
-    assert {item["current_price"] for item in unavailable} == {100.0, 125.0}  # Existing bookkeeping basis fallback.
+    assert {item["current_price"] for item in unavailable} == {None}
+    assert all(item["advice"] is None and item["deterministic_portfolio"] is None for item in unavailable)
     assert all(item["live_market"]["price"] is None and item["live_market"]["is_stale"] for item in unavailable)
     assert all("price_unavailable" in item["live_market"]["quality_flags"] for item in unavailable)
-    assert all("entry_price_fallback" in item["live_market"]["quality_flags"] for item in unavailable)
-    assert all(item["live_market"]["source"] == "portfolio_entry_price" and item["live_market"]["observed_source"] == "massive" for item in unavailable)
-    assert all(item["live_market"]["source_mode"] == "last_known" and item["live_market"]["event_timestamp"] is None for item in unavailable)
+    assert all("entry_price_fallback" not in item["live_market"]["quality_flags"] for item in unavailable)
+    assert all(item["live_market"]["source"] == "massive" for item in unavailable)
+    assert all(item["live_market"]["source_mode"] == "rest" for item in unavailable)

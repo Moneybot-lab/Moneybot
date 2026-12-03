@@ -1,0 +1,130 @@
+{
+  "authorization_sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+  "prices_usd_per_million_uncached_input_and_total_output": {
+    "gpt-6-luna": [
+      "0.10",
+      "0.50"
+    ],
+    "gpt-6.1-terra": [
+      "1.00",
+      "5.00"
+    ]
+  },
+  "pricing_source": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "http_status": 200,
+    "sha256": "432daad44eba4b9fab3ced8bd72d58c15bbb28080d4e4742dfa0a8644f87e00d",
+    "retrieved_utc": "2026-12-02T04:27:29+00:00",
+    "retrieved_date_denver": "2026-12-01"
+  },
+  "model_pricing_cross_checks": [
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna.md",
+      "http_status": 200,
+      "sha256": "b8ae32391b54f60c1c14026959908bcf7ec0776b53d2f9cf6b1cdcb01da85df8",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+      "http_status": 200,
+      "sha256": "a45d279e6b3cd7855f777030f80f093c9131671a36d682f132fdfff6363c4566",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    }
+  ],
+  "cache_threshold_source": {
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+    "http_status": 200,
+    "sha256": "3bf64f39b928469d39b246cf83d87e2e9e7e529712219c562a93a8fbd24f1698",
+    "retrieved_utc": "2026-12-02T04:28:31+00:00",
+    "retrieved_date_denver": "2026-12-01"
+  },
+  "controls": "Global Standard service_tier=default, no premiums, tools or other billable services. Verified total input must be <=1000 including instructions and strict schema. This is below the documented 1024-visible-token cacheable threshold. Reserve at uncached rates and count reasoning inside total output once. Reverify project routing, entitlements, current rates and complete input counts before admission.",
+  "formula": "USD = (max_input * uncached_input_price_per_million + total_output_limit * output_price_per_million) / 1000000",
+  "fixture_reservations": [
+    {
+      "fixture": "Q1",
+      "model": "gpt-6-luna",
+      "max_input_tokens": 1000,
+      "max_output_tokens": 220,
+      "conditional_reservation_usd": "0.00021",
+      "conditional_nano_usd": 210000,
+      "reserved_nano_usd": 0
+    },
+    {
+      "fixture": "Q2",
+      "model": "gpt-6-luna",
+      "max_input_tokens": 1000,
+      "max_output_tokens": 220,
+      "conditional_reservation_usd": "0.00021",
+      "conditional_nano_usd": 210000,
+      "reserved_nano_usd": 0
+    },
+    {
+      "fixture": "Q3",
+      "model": "gpt-6-luna",
+      "max_input_tokens": 1000,
+      "max_output_tokens": 220,
+      "conditional_reservation_usd": "0.00021",
+      "conditional_nano_usd": 210000,
+      "reserved_nano_usd": 0
+    },
+    {
+      "fixture": "Q4",
+      "model": "gpt-6-luna",
+      "max_input_tokens": 1000,
+      "max_output_tokens": 220,
+      "conditional_reservation_usd": "0.00021",
+      "conditional_nano_usd": 210000,
+      "reserved_nano_usd": 0
+    },
+    {
+      "fixture": "P5",
+      "model": "gpt-6.1-terra",
+      "max_input_tokens": 1000,
+      "max_output_tokens": 420,
+      "conditional_reservation_usd": "0.00310",
+      "conditional_nano_usd": 3100000,
+      "reserved_nano_usd": 0
+    },
+    {
+      "fixture": "P6",
+      "model": "gpt-6.1-terra",
+      "max_input_tokens": 1000,
+      "max_output_tokens": 420,
+      "conditional_reservation_usd": "0.00310",
+      "conditional_nano_usd": 3100000,
+      "reserved_nano_usd": 0
+    },
+    {
+      "fixture": "P7",
+      "model": "gpt-6.1-terra",
+      "max_input_tokens": 1000,
+      "max_output_tokens": 420,
+      "conditional_reservation_usd": "0.00310",
+      "conditional_nano_usd": 3100000,
+      "reserved_nano_usd": 0
+    },
+    {
+      "fixture": "P8",
+      "model": "gpt-6.1-terra",
+      "max_input_tokens": 1000,
+      "max_output_tokens": 420,
+      "conditional_reservation_usd": "0.00310",
+      "conditional_nano_usd": 3100000,
+      "reserved_nano_usd": 0
+    }
+  ],
+  "contract_max_input": 8000,
+  "contract_max_output": 3360,
+  "contract_max_cost_usd": "0.01364",
+  "planned_max_input": 8000,
+  "planned_max_output": 2560,
+  "planned_max_cost_usd": "0.01324",
+  "authorized_ceiling_usd": "0.02000",
+  "actual_reserved_usd": "0.00000",
+  "calculated_expenditure_usd": "0.00000",
+  "provider_billing_report": null,
+  "observation": "Zero outbound inference requests. Project-specific Standard routing and token counts remain unverified. No spending-alert threshold is used for admission."
+}

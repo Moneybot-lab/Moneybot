@@ -4,6 +4,8 @@ import time
 from types import SimpleNamespace
 
 import pytest
+from curl_cffi import requests as responses_http
+from curl_cffi.requests import exceptions as response_errors
 import requests
 
 from moneybot import api as api_module
@@ -77,7 +79,11 @@ def portfolio(monkeypatch, tmp_path):
         "email": "synthetic@example.com", "password": "pw", "password_confirmation": "pw"}).status_code == 201
     assert client.post("/api/user-watchlist", json={"symbol": "AAPL", "buy_price": 100, "shares": 2}).status_code == 201
 
-    def fetch(action, ai):
+    def fetch(action, ai, *, entry=100):
+        from moneybot.models import WatchlistItem, db
+        with app.app_context():
+            WatchlistItem.query.one().buy_price = entry
+            db.session.commit()
         app.extensions["deterministic_quick_advisor"] = Deterministic(action) if isinstance(action, str) else action
         app.extensions["ai_advisor_service"] = ai
         response = client.get("/api/user-watchlist")
@@ -85,14 +91,15 @@ def portfolio(monkeypatch, tmp_path):
         row = response.get_json()["enriched_items"][0]
         assert row["score"] == 8.0
         assert row["current_price"] == 120.0
-        assert row["performance_percent"] == 20.0
-        assert row["performance_amount"] == 40.0
+        assert row["performance_percent"] == round((120-entry)/entry*100, 2)
+        assert row["performance_amount"] == 2*(120-entry)
         assert row["position_weight_percent"] == 100.0
-        if action:
+        if action and action != "INVALID":
             assert row["deterministic_portfolio"]["probability_up"] == 0.71
             assert row["deterministic_portfolio"]["confidence"] == 71.0
         return row
 
+    fetch.app = app
     fetch.client = client
     return fetch
 
@@ -101,7 +108,9 @@ def portfolio(monkeypatch, tmp_path):
                                       ("BUY", "SELL"), ("SELL", "BUY"), ("SELL", "HOLD")])
 def test_locked_action_retains_its_authoritative_reason(portfolio, locked, ai):
     row = portfolio(locked, Commentary(ai))
-    assert row["advice"] == locked
+    assert row["advice"] == row["ai_portfolio"]["advice"] == locked
+    assert row["decision_source"] == row["ai_portfolio"]["decision_source"] == "deterministic_model"
+    assert row["ai_portfolio"]["commentary_status"] == "unavailable"
     assert row["advice_reason"] == f"{locked}: authoritative synthetic reason."
 
 
@@ -126,8 +135,9 @@ def test_missing_locked_reason_does_not_inherit_another_decisions_reason(portfol
 
 def test_invalid_deterministic_action_cannot_donate_a_reason(portfolio):
     row = portfolio("INVALID", None)
-    assert row["advice"] == "HOLD"
-    assert row["advice_reason"] == "Live quote shows strong positive momentum today."
+    assert row["advice"] == "SELL" and row["decision_source"] == "rule_based"
+    assert row["deterministic_portfolio"] is None
+    assert row["advice_reason"].startswith("Position is extended")
 
 
 @pytest.mark.parametrize("failure", ["disabled", "cooldown", "timeout", "invalid", "incomplete"])
@@ -140,11 +150,11 @@ def test_locked_reason_survives_provider_failure_modes(portfolio, monkeypatch, f
     def post(*args, **kwargs):
         calls.append(kwargs)
         if failure == "timeout":
-            raise requests.Timeout("synthetic timeout")
+            raise response_errors.Timeout("synthetic timeout")
         raw = "invalid JSON" if failure == "invalid" else '{"advice":"SELL"}'
         return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"output_text": raw})
 
-    monkeypatch.setattr(requests, "post", post)
+    monkeypatch.setattr(responses_http, "post", post)
     row = portfolio("HOLD", svc)
     assert row["advice"] == "HOLD"
     assert row["advice_reason"] == "HOLD: authoritative synthetic reason."
@@ -152,10 +162,11 @@ def test_locked_reason_survives_provider_failure_modes(portfolio, monkeypatch, f
 
 
 @pytest.mark.parametrize("action", ["BUY", "HOLD", "SELL"])
-def test_unlocked_matching_commentary_keeps_existing_ai_path(portfolio, action):
+def test_unlocked_model_cannot_override_independent_rule(portfolio, action):
     row = portfolio(None, Commentary(action))
-    assert row["advice"] == action
-    assert row["advice_reason"] == f"{action}: independent synthetic commentary."
+    assert row["advice"] == row["ai_portfolio"]["advice"] == "SELL"
+    assert row["decision_source"] == "rule_based"
+    assert row["advice_reason"].startswith("Position is extended")
 
 
 def test_matching_ai_does_not_replace_a_locked_reason(portfolio):
@@ -172,15 +183,16 @@ def test_unlocked_disabled_fallback_keeps_existing_action_and_matching_reason(po
 
 def test_invalid_ai_action_cannot_replace_the_existing_reason(portfolio):
     row = portfolio(None, Commentary("INVALID", reason="SELL: unrelated advice."))
-    assert row["advice"] == "HOLD"
-    assert row["advice_reason"] == "Live quote shows strong positive momentum today."
+    assert row["advice"] == "SELL" and row["decision_source"] == "rule_based"
+    assert row["deterministic_portfolio"] is None
+    assert row["advice_reason"].startswith("Position is extended")
 
 
 @pytest.mark.parametrize("initial,quick", [("SELL", "BUY"), ("BUY", "HOLD OFF FOR NOW")])
 @pytest.mark.parametrize("locked", [False, True])
 def test_consistency_adjustment_replaces_obsolete_reason(portfolio, monkeypatch, initial, quick, locked):
     monkeypatch.setattr(api_module, "_quick_decision", lambda *args: {"recommendation": quick})
-    row = portfolio(initial if locked else None, Commentary(initial, reason="Obsolete independent action justification."))
+    row = portfolio(initial if locked else None, Commentary(initial, reason="Obsolete independent action justification."), entry=140 if initial=="BUY" else 100)
     assert row["advice"] == "HOLD"
     assert "Consistency adjustment:" in row["advice_reason"]
     assert "HOLD" in row["advice_reason"]
@@ -192,7 +204,7 @@ def test_consistency_adjustment_replaces_obsolete_reason(portfolio, monkeypatch,
 def test_real_suitability_adjustment_replaces_obsolete_buy_reason(portfolio, monkeypatch, locked):
     monkeypatch.setattr(api_module, "_personalize_action", REAL_PERSONALIZE_ACTION)
     monkeypatch.setattr(api_module, "_quick_decision", lambda *args: {"recommendation": "BUY"})
-    row = portfolio("BUY" if locked else None, Commentary("BUY"))
+    row = portfolio("BUY" if locked else None, Commentary("BUY"), entry=140)
     assert row["base_advice"] == "BUY"
     assert row["advice"] == "HOLD"
     assert row["suitability"]["changed"] is True

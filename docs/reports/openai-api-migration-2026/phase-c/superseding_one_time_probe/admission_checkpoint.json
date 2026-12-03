@@ -1,0 +1,68 @@
+{
+  "observed_at_utc": "2026-12-02T08:30:36.435697+00:00",
+  "evidence_checkpoint": "b3c7ee3adb22deb3a0bac712472c1ab4696b8cbf",
+  "superseding_authorization_sha256": "7667b39c3e76fd2c9769d3322944fe962e277943de0bea9e1acf2baaf4b94a73",
+  "retired_authorization": {
+    "sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+    "disposition": "PERMANENTLY_CLOSED_BY_OWNER",
+    "cumulative_attempts_verified": false,
+    "actual_spend_usd": null,
+    "potential_exposure_usd": "0.02"
+  },
+  "combined_authorized_exposure_usd": "0.04",
+  "new_ceiling_usd": "0.02",
+  "project_id_owner_attested": "proj_2mBzfjE75oKFmtS1rGBF3YiE",
+  "runtime": {
+    "environment_id": "ccarenv_b64_Y2NhcmVudl9iZDRiYWIzZGI4OTA4MTkxYmM5NTQ1YjhhZjc2M2NlYg",
+    "current_revision": "4",
+    "egress": "restricted, enforced",
+    "custom_allowed_hosts": [
+      "api.openai.com"
+    ],
+    "presets": [
+      "package_managers"
+    ],
+    "http_secret_binding": "PROBE_API_KEY",
+    "binding_ready": true,
+    "credential_domain": "api.openai.com",
+    "placeholder_present": true,
+    "https_proxy_present": true,
+    "api_host_bypasses_proxy": false
+  },
+  "new_ledger": {
+    "canonical_runtime_path": "/workspace/moneybot-probe-7667b39c3e76fd2c9769d3322944fe962e277943de0bea9e1acf2baaf4b94a73/ledger.json",
+    "initial_sha256": "96cef980f88cb0e71a66c33ce0282e584e261a43b6176774168f3c48a1a6e47a",
+    "admission": "CLOSED_PENDING_PREFLIGHT",
+    "initialization": "Created once in a new private directory under exclusive lock. File and directory entries synced before read-back. Runtime loss cancels unreconciled allowance. Never reconstruct from Git."
+  },
+  "exclusive_execution": "AWAITING_OWNER_CONFIRMATION",
+  "probe_status": "BLOCKED",
+  "openai_api_calls": 0,
+  "inference_attempts": 0,
+  "new_reserved_usd": "0.00",
+  "new_actual_usd": "0.00",
+  "provider_usage": null,
+  "aggregate_usage_reviewed": false,
+  "fixtures": {
+    "Q1": "NOT_EXECUTED",
+    "Q2": "NOT_EXECUTED",
+    "Q3": "NOT_EXECUTED",
+    "Q4": "NOT_EXECUTED",
+    "P5": "NOT_EXECUTED",
+    "P6": "NOT_EXECUTED",
+    "P7": "NOT_EXECUTED",
+    "P8": "NOT_EXECUTED"
+  },
+  "financial_quality": "NO_LIVE_OBSERVATIONS",
+  "remaining_preflight": [
+    "owner confirmation of stopped prior tasks and exclusive credential use",
+    "project authentication and model access",
+    "effective limits and available quota",
+    "effective Global Standard routing and current prices",
+    "nonbillable exact input counts and cumulative cost bound",
+    "one-shot sender and write-ahead reservation enforcement before opening admission"
+  ],
+  "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED",
+  "remaining_release_gates": "../production_release_readiness_checklist.md",
+  "historical_evidence": "../phase_c_evidence_manifest.json"
+}

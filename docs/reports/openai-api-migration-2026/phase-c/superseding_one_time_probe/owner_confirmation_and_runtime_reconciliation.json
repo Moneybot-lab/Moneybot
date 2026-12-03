@@ -1,0 +1,144 @@
+{
+  "checked_at_utc": "2026-12-02T15:39:49+00:00",
+  "prior_pr_head": "06ddc2e2d147e3a6bd4ca966db93863c80b98380",
+  "prior_checkpoint_sha256": "d58a2a8d0de43554b0a39a5a21a4c792a1046fd47a487c236aa61e9ea04f9c11",
+  "superseding_authorization_sha256": "7667b39c3e76fd2c9769d3322944fe962e277943de0bea9e1acf2baaf4b94a73",
+  "implementation_proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "application_commit": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "frozen_fixture_manifest_sha256": "c1bf676006c5214ff48dc0f367dc1e32ffb4a38bb1e2e277dd12d20825227275",
+  "owner_confirmation": {
+    "source": "MoneyBot Labs owner in this resume instruction",
+    "prior_phase_c_tasks_stopped": true,
+    "prior_tasks_dispatch_authority_revoked": true,
+    "designated_credential_exclusive_to_this_superseding_campaign": true,
+    "owner_confirmation_gate": "SATISFIED",
+    "secret_value_accessed": false
+  },
+  "retired_authorization": {
+    "sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+    "disposition": "PERMANENTLY_CLOSED_BY_OWNER",
+    "cumulative_attempts_verified": false,
+    "actual_spend_usd": null,
+    "potential_exposure_usd": "0.02"
+  },
+  "new_ledger_reconciliation": {
+    "designated_runtime_id": "ccarenv_b64_Y2NhcmVudl9iZDRiYWIzZGI4OTA4MTkxYmM5NTQ1YjhhZjc2M2NlYg",
+    "designated_revision_at_initialization": "4",
+    "canonical_path": "/workspace/moneybot-probe-7667b39c3e76fd2c9769d3322944fe962e277943de0bea9e1acf2baaf4b94a73/ledger.json",
+    "initial_sha256_from_checkpoint": "96cef980f88cb0e71a66c33ce0282e584e261a43b6176774168f3c48a1a6e47a",
+    "last_recorded_admission": "CLOSED_PENDING_PREFLIGHT",
+    "last_recorded_inference_attempts": 0,
+    "last_recorded_reserved_usd": "0.00",
+    "last_recorded_spend_usd": "0.00",
+    "attached_runtime_id": "ccarenv_b64_Y2NhcmVudl8wYmI5NWZkY2NjOWM4MTkxOTk3ODdkODk5NmY0ZmQzNA",
+    "attached_runtime_revision": "2",
+    "same_runtime": false,
+    "canonical_directory_present_here": false,
+    "canonical_ledger_present_here": false,
+    "current_ledger_sha256": null,
+    "current_cumulative_totals_verified": false,
+    "status": "BLOCKED_BEFORE_ADMISSION",
+    "recovery_action": "Stopped. No ledger creation, reset, restore, lock, admission change or reservation. No allowance can transfer to this runtime. If original runtime state is lost, the authorization cancels any remaining allowance that cannot be safely reconciled."
+  },
+  "credential_and_network": {
+    "observations_current": true,
+    "current_secret_bindings": 0,
+    "PROBE_API_KEY_ready_in_attached_runtime": false,
+    "placeholder_present_here": false,
+    "configured_https_proxy_present": true,
+    "api_openai_com_bypasses_proxy": false,
+    "attached_runtime_http_mode": "unrestricted",
+    "attached_runtime_policy_state": "enforced",
+    "previously_ready_binding_runtime": "ccarenv_b64_Y2NhcmVudl9iZDRiYWIzZGI4OTA4MTkxYmM5NTQ1YjhhZjc2M2NlYg",
+    "project_id_owner_attested": "proj_2mBzfjE75oKFmtS1rGBF3YiE",
+    "authenticated_project_identity_verified_this_run": false
+  },
+  "authenticated_preflight": {
+    "model_access": "NOT_EXECUTED",
+    "project_limits_and_billing_quota": "NOT_EXECUTED",
+    "effective_global_standard_routing": "NOT_EXECUTED",
+    "exact_input_counts": "NOT_EXECUTED",
+    "isolated_sender_and_live_reservation": "NOT_ADMITTED"
+  },
+  "live_probe_status": "BLOCKED",
+  "current_run": {
+    "openai_api_calls": 0,
+    "inference_attempts": 0,
+    "new_reservations_usd": "0.00",
+    "spend_incurred_usd": "0.00",
+    "provider_reported_token_usage": null,
+    "fixtures": [
+      {
+        "id": "Q1",
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "outcome": "NOT_EXECUTED"
+      },
+      {
+        "id": "Q2",
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "outcome": "NOT_EXECUTED"
+      },
+      {
+        "id": "Q3",
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "outcome": "NOT_EXECUTED"
+      },
+      {
+        "id": "Q4",
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "outcome": "NOT_EXECUTED"
+      },
+      {
+        "id": "P5",
+        "model": "gpt-6.1-terra",
+        "effort": "low",
+        "outcome": "NOT_EXECUTED"
+      },
+      {
+        "id": "P6",
+        "model": "gpt-6.1-terra",
+        "effort": "low",
+        "outcome": "NOT_EXECUTED"
+      },
+      {
+        "id": "P7",
+        "model": "gpt-6.1-terra",
+        "effort": "low",
+        "outcome": "NOT_EXECUTED"
+      },
+      {
+        "id": "P8",
+        "model": "gpt-6.1-terra",
+        "effort": "low",
+        "outcome": "NOT_EXECUTED"
+      }
+    ],
+    "financial_quality": "NO_LIVE_OBSERVATIONS"
+  },
+  "exposure_usd": {
+    "retired_campaign_conservative_exposure": "0.02",
+    "retired_campaign_actual": null,
+    "superseding_campaign_ceiling": "0.02",
+    "superseding_campaign_current_cumulative_actual": null,
+    "superseding_campaign_current_cumulative_reserved": null,
+    "combined_potential_exposure_ceiling": "0.04",
+    "combined_actual": null
+  },
+  "disposition": "Owner exclusivity confirmation recorded. No further approval or new campaign created. The designated, intact original superseding ledger is the sole possible source for reconciliation; a Git checkpoint cannot establish current cumulative spend. The original authorization remains permanently closed.",
+  "historical": {
+    "performance": "FAIL",
+    "offline_validation": "FAIL",
+    "root_cause": "ROOT_CAUSE_PARTIALLY_VERIFIED",
+    "performance_exception": "OWNER_ACCEPTED_FOR_CONTINUITY_REVIEW"
+  },
+  "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED",
+  "remaining_release_gates": "../production_release_readiness_checklist.md",
+  "production_changes": 0,
+  "deployments": 0,
+  "alpha_atlas_scoring_or_retraining": false,
+  "unlocked_portfolio_released": false
+}

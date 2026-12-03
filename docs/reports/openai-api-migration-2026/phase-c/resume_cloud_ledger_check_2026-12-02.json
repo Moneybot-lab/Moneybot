@@ -1,0 +1,70 @@
+{
+  "checkpoint": "591a791291bc6bc42373a807fb126075cc33fbf0",
+  "authorization_sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+  "approved_proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "checkpoint_manifest_sha256": "94aaa026b31742ab16f3511bae01326e3756ecc94e8c8f43e4cbc4e052bfa059",
+  "checkpoint_manifest_artifacts_verified": 12,
+  "owner_supplied_project_id": "proj_2mBzfjE75oKFmtS1rGBF3YiE",
+  "cloud_runtime": {
+    "observations_current": true,
+    "observed_spec_revision": "4",
+    "network_mode": "restricted",
+    "enforcement": "enforced",
+    "custom_allowed_hosts": [
+      "api.openai.com"
+    ],
+    "presets": [
+      "package_managers"
+    ],
+    "ready_binding": "PROBE_API_KEY",
+    "binding_domains": [
+      "api.openai.com"
+    ],
+    "nonempty_placeholder_present": true,
+    "https_proxy_configured": true,
+    "api_openai_com_proxy_bypass": false
+  },
+  "ledger": {
+    "checkpoint_handoff_sha256": "ae0a007fa9ed227995b13c4169d191e449856d31fed61b1e2ef89a113de3e77e",
+    "last_recorded_attempts": 0,
+    "last_recorded_reserved_usd": "0.00",
+    "last_recorded_spend_usd": "0.00",
+    "current_cumulative_totals_verified": false,
+    "continuity": "BLOCKED",
+    "finding": "The prior /workspace/work inventory location is absent. No separate canonical live ledger was identified in the new workspace. The pinned Git blob describes itself as a zero-attempt handoff. Cross-run reservations and exclusive admission cannot be verified.",
+    "recovery_required": "Make the existing authoritative ledger and its cross-run reservation history available under exclusive writer control for this authorization."
+  },
+  "fixture_builder_review": "The frozen constructor sets service_tier to default. Reservation requires that literal and the frozen body hash. Flex, Fast and Ultrafast are unavailable through this construction and reservation path. End-to-end sender enforcement and effective Standard routing remain unverified.",
+  "pending": [
+    "project authentication",
+    "effective model entitlements and rate limits",
+    "billing availability and Global Standard routing",
+    "exact input-token counts",
+    "isolated one-shot sender and exclusive ledger admission"
+  ],
+  "probe_status": "BLOCKED",
+  "this_resume": {
+    "openai_api_calls": 0,
+    "inference_attempts": 0,
+    "reserved_usd": "0.00",
+    "spending_usd": "0.00",
+    "reported_token_usage": null,
+    "fixture_outcomes": {
+      "Q1": "NOT_EXECUTED",
+      "Q2": "NOT_EXECUTED",
+      "Q3": "NOT_EXECUTED",
+      "Q4": "NOT_EXECUTED",
+      "P5": "NOT_EXECUTED",
+      "P6": "NOT_EXECUTED",
+      "P7": "NOT_EXECUTED",
+      "P8": "NOT_EXECUTED"
+    }
+  },
+  "historical": {
+    "performance": "FAIL",
+    "offline_validation": "FAIL",
+    "root_cause": "ROOT_CAUSE_PARTIALLY_VERIFIED"
+  },
+  "continuity_risk": "OWNER_ACCEPTED_FOR_CONTINUITY_REVIEW",
+  "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED"
+}

@@ -30,6 +30,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from advice_engine import compute_user_advice
 
+from .services.ai_advisor import (AI_FAILURE_REASONS, QUICK_ACTIONS, UNAVAILABLE,
+                                  portfolio_rule, valid_commentary)
 from .services.request_timing import call as timing_call, timed, mark
 from .services.portfolio_enrichment import admit, ObsoletePortfolio, MAX_ENRICHMENT_SECONDS
 from .extensions import db
@@ -643,12 +645,39 @@ def _verified_provider_stream_health(*, now: datetime, worker: dict[str, Any] | 
     }
 
 
-def _initial_live_quote_metadata(symbol: str, quote: dict[str, Any], *, displayed_price: Any = None) -> dict[str, Any]:
+def _observed_decision_price(quote, symbol):
+    flags = quote.get("quality_flags") or []
+    price = quote.get("price")
+    if (quote.get("price_source") == "entry_price" or "entry_price_fallback" in flags
+            or quote.get("symbol") and str(quote["symbol"]).upper() != symbol.upper()):
+        return None
+    return price if _valid_quote_price(price) else None
+
+
+def _decision_quote_available(quote, symbol, metadata=None):
+    """Legacy quotes can omit timestamps; reject explicit stale/substitute observations."""
+    price = metadata["price"] if metadata is not None else _observed_decision_price(quote, symbol)
+    if (price is None or quote.get("is_stale")
+            or quote.get("live_data_available") is False):
+        return False
+    flags = quote.get("quality_flags") or []
+    if any(f in flags for f in ("entry_price_fallback", "daily_close_not_realtime", "not_realtime", "stale")):
+        return False
+    if quote.get("event_timestamp") is not None:
+        if metadata is not None:
+            return not metadata["is_stale"]
+        stamp = _trusted_quote_timestamp(quote["event_timestamp"])
+        if stamp is None or quote_freshness(stamp, datetime.now(timezone.utc))[2]:
+            return False
+    return True
+
+
+def _initial_live_quote_metadata(symbol: str, quote: dict[str, Any]) -> dict[str, Any]:
     """Reuse initial enrichment's existing quote; never fetch for a status label."""
     now = datetime.now(timezone.utc)
     stamp = _trusted_quote_timestamp(quote.get("event_timestamp"))
     age_ms, market_session, stale, flags = quote_freshness(stamp, now)
-    price = quote.get("price") if _valid_quote_price(quote.get("price")) else None
+    price = _observed_decision_price(quote, symbol)
     quality_flags = list(dict.fromkeys([*(quote.get("quality_flags") or []), *flags]))
     if price is None:
         quality_flags.append("price_unavailable")
@@ -664,16 +693,6 @@ def _initial_live_quote_metadata(symbol: str, quote: dict[str, Any], *, displaye
         "is_degraded": stale or bool(quote.get("is_degraded")),
         "price_source": quote.get("price_source"), "quality_flags": quality_flags,
     }
-    if price is None and _valid_quote_price(displayed_price):
-        # Existing accounting uses entry basis when no quote is available.
-        # That bookkeeping amount must never inherit provider provenance.
-        metadata.update({
-            "source": "portfolio_entry_price", "source_mode": "last_known", "price_source": "entry_price",
-            "observed_source": source, "observed_source_mode": source_mode,
-            "observed_event_timestamp": metadata["event_timestamp"],
-            "event_timestamp": None, "age_ms": None,
-            "quality_flags": list(dict.fromkeys([*quality_flags, "entry_price_fallback"])),
-        })
     return metadata
 
 
@@ -1132,7 +1151,9 @@ def _clearview_decision_for_symbol(
 
 
 def _plain_english_recommendation(recommendation: str, reason: str) -> str:
-    rec = (recommendation or "HOLD").strip().upper()
+    rec = (recommendation or "").strip().upper()
+    if rec not in (*QUICK_ACTIONS, "HOLD OFF"):
+        return UNAVAILABLE
     raw_reason = (reason or "Signals are mixed right now.").strip()
 
     reason_text = raw_reason
@@ -1771,7 +1792,7 @@ def _watchlist_events(*, progressive=False):
         action = "HOLD"
         score = None
         reason = "Portfolio row generated from live quote data; deeper signal enrichment is deferred to Quick Ask."
-        if isinstance(change_percent, (int, float)):
+        if type(change_percent) in (int, float) and math.isfinite(change_percent):
             score = round(max(0.0, min(10.0, 5.0 + (float(change_percent) / 2.0))), 2)
             if change_percent >= 5.0:
                 action = "BUY"
@@ -1855,9 +1876,9 @@ def _watchlist_events(*, progressive=False):
         else:
             sentiment = "Neutral"
 
-        current_price = quote.get("price")
-        if not isinstance(current_price, (int, float)):
-            current_price = item.get("entry_price")
+        metadata = _initial_live_quote_metadata(item["symbol"], quote)
+        current_price = metadata["price"]
+        evidence_available = _decision_quote_available(quote, item["symbol"], metadata)
 
         entry_price = item.get("entry_price")
         shares = item.get("shares")
@@ -1900,7 +1921,7 @@ def _watchlist_events(*, progressive=False):
 
         deterministic_portfolio = cached_deterministic
         deterministic_locked = False
-        if initial and deterministic_svc is not None:
+        if initial and evidence_available and deterministic_svc is not None:
             try:
                 deterministic_portfolio = timing_call("advice.deterministic", deterministic_svc.predict_portfolio_position,
                     symbol=item["symbol"],
@@ -1927,36 +1948,24 @@ def _watchlist_events(*, progressive=False):
                 deterministic_locked = True
                 advice_reason = str((deterministic_portfolio or {}).get("advice_reason") or "").strip() or f"{advice}: Selected by the existing deterministic portfolio rules."
 
-        ai_portfolio = None
-        if run_ai and ai_svc is not None:
-            try:
-                ai_portfolio = ai_svc.enhance_portfolio_position(
-                    symbol=item["symbol"],
-                    entry_price=entry_price if isinstance(entry_price, (int, float)) else None,
-                    current_price=current_price if isinstance(current_price, (int, float)) else None,
-                    shares=shares_value,
-                    signal_data=signal,
-                )
-                ai_advice = str((ai_portfolio or {}).get("advice") or "").upper()
-                if (not deterministic_locked) and ai_advice in {"BUY", "HOLD", "SELL"}:
-                    advice = ai_advice
-                    # AI and application fallback reasons can accompany only their
-                    # own accepted action, never a locked deterministic decision.
-                    ai_reason = str((ai_portfolio or {}).get("advice_reason") or "").strip()
-                    advice_reason = ai_reason or f"{advice}: Portfolio advice selected {advice}; no supporting explanation was available."
-            except Exception:  # noqa: BLE001
-                ai_portfolio = None
-
-        if progressive and not initial:
-            check_current()
+        if not deterministic_locked:
+            deterministic_portfolio = None
+            if evidence_available:
+                rule_action, rule_reason = portfolio_rule(entry_price, current_price, signal.get("score"))
+                if rule_action:
+                    advice, advice_reason = rule_action, rule_reason
+                elif rsi is None and sentiment_score is None:
+                    advice, advice_reason = None, UNAVAILABLE
+            else:
+                advice, advice_reason = None, UNAVAILABLE
 
         quick_alignment_recommendation = None
         quick_alignment_source = "rule_based_quick_scale"
         try:
-            quick_alignment_payload = _quick_decision(signal, quote)
+            quick_alignment_payload = _quick_decision(signal, quote) if evidence_available and advice else {}
             quick_alignment_recommendation = str(
                 (quick_alignment_payload or {}).get("recommendation") or "",
-            ).upper()
+            ).upper() or None
         except Exception:  # noqa: BLE001
             quick_alignment_recommendation = None
 
@@ -1979,37 +1988,73 @@ def _watchlist_events(*, progressive=False):
         sector = sector_by_id.get(item["id"])
         sector_value = sector_market_values.get(str(sector or "").lower(), 0.0)
         sector_weight_percent = (sector_value / portfolio_market_value * 100.0) if sector and portfolio_market_value > 0 else None
-        personalized_decision = _personalize_action(
-            user_id=session["user_id"],
-            context=decision_context,
-            endpoint="user_watchlist",
-            symbol=item["symbol"],
-            base_action=base_advice,
-            forecast_horizon="portfolio_position",
-            current_price=current_price if isinstance(current_price, (int, float)) else None,
-            probability_up=(deterministic_portfolio or {}).get("probability_up"),
-            confidence=(deterministic_portfolio or {}).get("confidence"),
-            position_weight_percent=position_weight_percent,
-            sector=sector,
-            sector_weight_percent=sector_weight_percent,
-        )
-        suitability = personalized_decision.payload()
-        advice = personalized_decision.action
-        if suitability["changed"]:
-            policy_messages = " ".join(rule["message"] for rule in suitability["applied_rules"])
-            # The final policy outcome supersedes the earlier action's reason.
-            advice_reason = f"{advice}. Profile adjustment: {policy_messages}"
+        suitability = None
+        if advice is not None:
+            personalized_decision = _personalize_action(
+                user_id=session["user_id"],
+                context=decision_context,
+                endpoint="user_watchlist",
+                symbol=item["symbol"],
+                base_action=base_advice,
+                forecast_horizon="portfolio_position",
+                current_price=current_price if isinstance(current_price, (int, float)) else None,
+                probability_up=(deterministic_portfolio or {}).get("probability_up"),
+                confidence=(deterministic_portfolio or {}).get("confidence"),
+                position_weight_percent=position_weight_percent,
+                sector=sector,
+                sector_weight_percent=sector_weight_percent,
+            )
+            suitability = personalized_decision.payload()
+            advice = personalized_decision.action
+            if suitability["changed"]:
+                policy_messages = " ".join(rule["message"] for rule in suitability["applied_rules"])
+                # The final policy outcome supersedes the earlier action's reason.
+                advice_reason = f"{advice}. Profile adjustment: {policy_messages}"
+
+        decision_source = "rule_based" if advice else "unavailable"
+        if deterministic_locked:
+            decision_source = deterministic_portfolio.get("decision_source") or "deterministic_model"
+        ai_portfolio = None
+        if run_ai and ai_svc is not None:
+            reply = None
+            if advice:
+                try:
+                    reply = ai_svc.enhance_portfolio_position(
+                        symbol=item["symbol"], entry_price=entry_price, current_price=current_price,
+                        shares=shares_value, signal_data=signal, authoritative_action=advice)
+                except Exception:
+                    logging.warning("Portfolio commentary unavailable")
+            if not isinstance(reply, dict):
+                reply = {}
+            # Expose only fields bound to the final action, even for older extensions.
+            body = {k: (reply or {}).get(k) for k in ("advice", "advice_reason", "risk_notes", "next_checks")}
+            enhanced = (reply.get("mode") == "ai_enhanced" and valid_commentary(body, advice, True)
+                        and _decision_quote_available(quote, item["symbol"]))
+            ai_portfolio = {
+                "mode": "ai_enhanced" if enhanced else decision_source,
+                "decision_source": decision_source,
+                "commentary_status": "validated" if enhanced else "unavailable",
+                "advice": advice, "advice_reason": advice_reason,
+                "provider": reply.get("provider", "none") if enhanced else "none",
+                "model": reply.get("model", "none") if enhanced else "none",
+                **({"reason": reply["reason"]} if isinstance(reply.get("reason"), str) and reply["reason"] in AI_FAILURE_REASONS else {}),
+                "risk_notes": body["risk_notes"] if enhanced else [],
+                "next_checks": body["next_checks"] if enhanced else [],
+            }
+        if progressive and not initial:
+            check_current()
 
         row = {
                 **item,
                 "score": signal.get("score") if signal.get("score") is not None else signal.get("hybrid_score"),
                 "sentiment": sentiment,
                 "current_price": current_price,
-                "live_market": _initial_live_quote_metadata(item["symbol"], quote, displayed_price=current_price),
+                "live_market": metadata,
                 "today_change_percent": round(today_change_percent, 2) if isinstance(today_change_percent, (int, float)) else None,
                 "today_change_amount": round(today_change_amount, 2) if today_change_amount is not None else None,
                 "performance_percent": round(performance_percent, 2) if performance_percent is not None else None,
                 "performance_amount": round(performance_amount, 2) if performance_amount is not None else None,
+                "decision_source": decision_source,
                 "base_advice": base_advice,
                 "advice": advice,
                 "advice_reason": advice_reason,
@@ -2031,11 +2076,12 @@ def _watchlist_events(*, progressive=False):
                 "quick_alignment_source": quick_alignment_source,
             }
         if progressive:
-            row.update(enrichment_state=("pending" if not run_ai else
+            row.update(enrichment_state=("unavailable" if advice is None else "pending" if not run_ai else
                        "completed" if (ai_portfolio or {}).get("mode") == "ai_enhanced" else "fallback"),
                        advice_as_of=advice_as_of, portfolio_view_id=view_id)
-        if decision_logger is not None:
-            watchlist_source = (deterministic_portfolio or {}).get("decision_source") or "rule_based"
+        # Progressive commentary updates the same observation; Day 8 consumes actions.
+        if initial and decision_logger is not None and advice is not None:
+            watchlist_source = decision_source
             decision_logger.log(
                 endpoint="user_watchlist",
                 symbol=item.get("symbol"),
@@ -2085,7 +2131,7 @@ def _watchlist_events(*, progressive=False):
 
         return row
 
-    pending = progressive and ai_svc is not None and bool(getattr(ai_svc, "enabled", False))
+    pending = progressive and bool(getattr(ai_svc, "enabled", False)) and getattr(ai_svc, "portfolio_enabled", True)
     if progressive:
         check_current()
     for item in base_items:
@@ -2101,6 +2147,8 @@ def _watchlist_events(*, progressive=False):
     yield {"type": "snapshot", "view_id": view_id, **snapshot}
     if pending:
         for item, initial_row in zip(base_items, enriched_items):
+            if initial_row["advice"] is None:
+                continue
             try:
                 check_current()
                 row = build_row(item, initial=False, cached_deterministic=initial_row["deterministic_portfolio"])
@@ -2110,7 +2158,7 @@ def _watchlist_events(*, progressive=False):
             db.session.rollback()
             # Only advice may update after first paint. Never overwrite a newer
             # live quote, quantities, prices, charts or valuation with this snapshot.
-            fields = ("id", "symbol", "advice", "base_advice", "advice_reason", "suitability",
+            fields = ("id", "symbol", "advice", "decision_source", "base_advice", "advice_reason", "suitability",
                       "profile_version", "profile_complete", "ai_portfolio", "enrichment_state",
                       "advice_as_of", "portfolio_view_id")
             yield {"type": "advice", "view_id": view_id, "item": {key: row[key] for key in fields}}
@@ -2683,8 +2731,10 @@ def quick_ask():
         "history_schema_version": history_payload.get("schema_version"),
         "mixed_sources": bool(history_payload.get("mixed_sources") or ((quote_data.get("source") or quote_data.get("quote_source")) != history_payload.get("source"))),
     }
+    quote_available = (_decision_quote_available(quote_data, symbol)
+                       and signal_data.get("symbol") == symbol)
     decision = None
-    if deterministic_svc is not None:
+    if quote_available and deterministic_svc is not None:
         try:
             decision = deterministic_svc.predict_quick_decision(
                 signal_data=signal_data,
@@ -2730,27 +2780,21 @@ def quick_ask():
         except Exception:  # noqa: BLE001
             logging.exception("Deterministic Quick Ask prediction failed for symbol=%s", symbol)
             decision = None
-    if decision is None:
-        decision = _quick_decision(signal_data, quote_data)
-
-    ai_payload = None
-    if ai_svc is not None:
-        try:
-            ai_payload = ai_svc.enhance_quick_decision(
-                symbol=symbol,
-                quick_decision=decision,
-                signal_data=signal_data,
-                quote_data=quote_data,
-            )
-        except Exception:  # noqa: BLE001
-            logging.exception("AI Quick Ask enhancement failed for symbol=%s", symbol)
-            ai_payload = None
-
-    ai_mode = (ai_payload or {}).get("mode")
+    if not decision or decision.get("recommendation") not in QUICK_ACTIONS:
+        technical = signal_data.get("technical") if isinstance(signal_data.get("technical"), dict) else {}
+        sentiment = signal_data.get("sentiment") if isinstance(signal_data.get("sentiment"), dict) else {}
+        has_signal = any(type(value) in (int, float) and math.isfinite(value) for value in
+                         (signal_data.get("score"), signal_data.get("hybrid_score"), technical.get("rsi"),
+                          technical.get("macd_histogram"), sentiment.get("score")))
+        if quote_available and (has_signal or signal_data.get("action") in ("BUY", "STRONG BUY")):
+            decision = _quick_decision(signal_data, quote_data)
+        else:
+            decision = {"recommendation": None, "rationale": UNAVAILABLE, "decision_source": "unavailable",
+                        "probability_up": None, "confidence": None, "current_price": _observed_decision_price(quote_data, symbol)}
 
     personalization = None
     user_id = session.get("user_id")
-    if user_id:
+    if user_id and decision["recommendation"]:
         context = _decision_context_for_user(int(user_id))
         quick_base = "BUY" if str(decision.get("recommendation") or "").upper() in {"BUY", "STRONG BUY"} else ("SELL" if str(decision.get("recommendation") or "").upper() == "SELL" else "HOLD")
         personalized = _personalize_action(
@@ -2760,7 +2804,39 @@ def quick_ask():
         )
         personalization = personalized.payload()
 
-    if decision_logger is not None:
+    final_action = (personalization or {}).get("action") or decision["recommendation"]
+    ai_payload = None
+    if ai_svc is not None and final_action:
+        if user_id:
+            cache_scope = f"user:{user_id}"
+        else:
+            if "ai_cache_scope" not in session:
+                session["ai_cache_scope"] = uuid.uuid4().hex
+            cache_scope = session["ai_cache_scope"]
+        displayed = dict(decision, recommendation=final_action, cache_scope=cache_scope)
+        if final_action != decision["recommendation"]:
+            displayed["rationale"] = f"Profile suitability selected {final_action}."
+        try:
+            ai_payload = ai_svc.enhance_quick_decision(
+                symbol=symbol, quick_decision=displayed, signal_data=signal_data, quote_data=quote_data)
+        except Exception:
+            logging.warning("Quick Ask commentary unavailable")
+    reply = ai_payload if isinstance(ai_payload, dict) else {}
+    body = {k: reply.get(k) for k in ("narrative", "risk_notes", "next_checks")}
+    if (reply.get("mode") == "ai_enhanced" and valid_commentary(body, final_action, False)
+            and _decision_quote_available(quote_data, symbol)):
+        ai_payload = dict(body, mode="ai_enhanced", provider=reply.get("provider"), model=reply.get("model"))
+    else:
+        mode = reply.get("mode")
+        reason = reply.get("reason")
+        ai_payload = {
+            "mode": mode if mode in ("skipped_low_signal", "rule_based") and final_action else "unavailable",
+            "reason": reason if isinstance(reason, str) and reason in AI_FAILURE_REASONS else "unverified_commentary" if final_action else "missing_authority",
+            "narrative": "AI explanation unavailable.", "risk_notes": [], "next_checks": [],
+            "provider": "none", "model": "none",
+        }
+    ai_mode = (ai_payload or {}).get("mode")
+    if decision_logger is not None and decision["recommendation"]:
         decision_logger.log(
             endpoint="quick_ask",
             symbol=symbol,
@@ -2797,6 +2873,9 @@ def quick_ask():
 
     quick_score, signal_score, model_score, score_basis = _quick_score_payload(signal_data, decision)
 
+    if not final_action:
+        quick_score, signal_score, model_score, score_basis = None, None, None, None
+
     return jsonify(
         {
             "data": {
@@ -2808,6 +2887,9 @@ def quick_ask():
                 "signal_score": signal_score,
                 "model_score": model_score,
                 "ai": ai_payload,
+                **({"base_rationale": decision.get("rationale"),
+                    "rationale": f"Profile suitability selected {final_action}."}
+                   if final_action and final_action != decision.get("recommendation") else {}),
                 "ai_status": "working" if ai_mode == "ai_enhanced" else "fallback",
                 "ai_mode": ai_mode,
                 "personalization": personalization,

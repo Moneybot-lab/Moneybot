@@ -1,0 +1,199 @@
+{
+  "authorization_sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+  "fixture_manifest_sha256": "c1bf676006c5214ff48dc0f367dc1e32ffb4a38bb1e2e277dd12d20825227275",
+  "pinned": {
+    "refs": {
+      "audited_main": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+      "application": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+      "phase_a": "ee961b84ccb9fbcd8c5820cba71ab4adb40b319e",
+      "phase_a1": "c5b41ec21bbb9f9c54e2921f1b180400f55b1d2c",
+      "protocol": "8d2522022e8009fdbea19763d4ec7a77a60aa803",
+      "phase_a2": "9d36742a9d10c13bf53de6e5e57604de551d44f4",
+      "audit": "bf6002b7c1c15441bb42056d32a3c947569bd9d1"
+    },
+    "original_proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+    "phase_a2_protocol_sha256": "2dbcc0e27d9640bf62660dda6b82badc87a800f40017a658af132e6035a504b8",
+    "proposal_validation_plan_sha256": "479626b72a20ed76b610dae637ff2ba313fa2c8ad3592a0c2657e1ea4af511a2",
+    "manifests": {
+      "audit_manifest.json": {
+        "sha256": "68f583e91997a05fb0760fed8724b8ee17aed7b541af2087aba32fa00b95756d",
+        "verified_referenced_artifacts": 9
+      },
+      "phase_a_evidence_manifest.json": {
+        "sha256": "ee613936df2df4006ffc24e27f5c217ebecb2afe5f0ebdadd74f8a8e475daebc",
+        "verified_referenced_artifacts": 10
+      },
+      "phase_a1_evidence_manifest.json": {
+        "sha256": "1382312c300f3842ca327c2dc77a4fa2e666fec7da73db02727446095c31c488",
+        "verified_referenced_artifacts": 9
+      },
+      "phase_a2_evidence_manifest.json": {
+        "sha256": "f5285a2b1cb5b394e3f32ea7bee439bdbbdaf36d608b477c472330af2a6da1ad",
+        "verified_referenced_artifacts": 13
+      }
+    },
+    "verified_existing_files": 658,
+    "prior_path_hashes_sha256": "2d43a4e535342c3abaa7cafc9bfaa90f98698ed80ac110ed489e38e38dd3acfc",
+    "immutable_audit_file_count": 10,
+    "phase_a_application_source_tree_unchanged": true,
+    "prior_file_mismatches": []
+  },
+  "official_docs": {
+    "luna": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna.md",
+      "http_status": 200,
+      "sha256": "b8ae32391b54f60c1c14026959908bcf7ec0776b53d2f9cf6b1cdcb01da85df8",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    },
+    "terra": {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md",
+      "http_status": 200,
+      "sha256": "a45d279e6b3cd7855f777030f80f093c9131671a36d682f132fdfff6363c4566",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    },
+    "pricing": {
+      "url": "https://developers.openai.com/api/docs/pricing.md",
+      "http_status": 200,
+      "sha256": "432daad44eba4b9fab3ced8bd72d58c15bbb28080d4e4742dfa0a8644f87e00d",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    },
+    "responses": {
+      "url": "https://developers.openai.com/api/reference/resources/responses/methods/create.md",
+      "http_status": 200,
+      "sha256": "3f430f6b8af448c9d243db5d92d80cf1e331f9e98154a751e4a718452f26a9d3",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    },
+    "reasoning": {
+      "url": "https://developers.openai.com/api/docs/guides/reasoning.md",
+      "http_status": 200,
+      "sha256": "f0c480788b035a289f34aef88a58cb48abead8abd82194ae8f68b110d5971bfa",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    },
+    "limits": {
+      "url": "https://developers.openai.com/api/docs/guides/rate-limits.md",
+      "http_status": 200,
+      "sha256": "54d71691e2c20b889c87b04fdc7dfca65d26e87a3cf1a2cb1c73b805f9451238",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    },
+    "schema": {
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs.md",
+      "http_status": 200,
+      "sha256": "da739d67ce27464f9855a9b55a75a3d38a68b23fc7c69be2c04a9a48ea630b64",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    },
+    "count": {
+      "url": "https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens/methods/count.md",
+      "http_status": 200,
+      "sha256": "8b7569a8e2a9b30c201e42fe6c9571bf9bcc2fbb39e365bd1e544902bb1b72f4",
+      "retrieved_utc": "2026-12-02T04:27:29+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    },
+    "caching": {
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+      "http_status": 200,
+      "sha256": "3bf64f39b928469d39b246cf83d87e2e9e7e529712219c562a93a8fbd24f1698",
+      "retrieved_utc": "2026-12-02T04:28:31+00:00",
+      "retrieved_date_denver": "2026-12-01"
+    }
+  },
+  "model_support": [
+    {
+      "id": "gpt-6-luna",
+      "reasoning": "low",
+      "supported_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "responses": true,
+      "strict_structured_outputs": true,
+      "permitted_returned_model": "gpt-6-luna",
+      "reference": "https://developers.openai.com/api/docs/models/gpt-6-luna.md"
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "reasoning": "low",
+      "supported_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "responses": true,
+      "strict_structured_outputs": true,
+      "permitted_returned_model": "gpt-6.1-terra",
+      "reference": "https://developers.openai.com/api/docs/models/gpt-6.1-terra.md"
+    }
+  ],
+  "status": "BLOCKED",
+  "live_admission": "BLOCKED",
+  "project_identity_verified": false,
+  "explicit_probe_project_supplied": false,
+  "model_entitlements_verified": false,
+  "actual_project_rate_limits": null,
+  "credential_binding": "No explicitly designated probe credential or project binding was available. Checked environment key names only. No secret value, production key, Render setting or private credential store was accessed.",
+  "actual_project_global_standard_only": null,
+  "verified_standard_rates_nano_usd_per_token": {
+    "gpt-6-luna": [
+      100,
+      500
+    ],
+    "gpt-6.1-terra": [
+      1000,
+      5000
+    ]
+  },
+  "verified_input_tokens_by_body_sha256": {},
+  "mandatory_checks": {
+    "1_exact_ids": "PASS_PUBLIC_DOCS",
+    "2_reasoning": "PASS_PUBLIC_DOCS",
+    "3_responses": "PASS_PUBLIC_DOCS",
+    "4_standard_prices": "PASS_PUBLIC_DOCS",
+    "5_project_identity": "BLOCKED_NO_OWNER_DESIGNATED_PROJECT",
+    "6_entitlements": "UNVERIFIED",
+    "7_rate_limits": "UNVERIFIED_PROJECT_EFFECTIVE_RPM_TPM",
+    "8_credential": "BLOCKED_NO_DEDICATED_BINDING",
+    "9_tokens": "OUTPUT_CAPS_VERIFIED_INPUT_COUNTS_PENDING",
+    "10_cost": "CONDITIONAL_GLOBAL_STANDARD_BOUND_VERIFIED_PROJECT_ROUTING_PENDING",
+    "11_request_count": "PASS_OFFLINE_ATOMIC_WRITE_AHEAD_RESERVATION_NEGATIVE_AND_CONCURRENT_CONTROLS; LIVE_ADMISSION_CLOSED",
+    "12_synthetic": "PASS_OFFLINE_FIXTURE_CONSTRUCTION",
+    "13_retries_and_fallback": "ONE_BODY_PER_SLOT_NO_FALLBACK_NO_LIVE_SENDER_IN_THIS_STAGE"
+  },
+  "example_public_rates_are_not_project_limits": true,
+  "provider_input_count": "No authenticated token count was submitted. Before inference obtain an exact model-specific count bound to the frozen payload, including instructions and the text.format schema. The official non-generation input-count API supports these fields. Use only verified nonbillable counting with the designated project or a reliable matching offline counter. If this cannot be established, leave the fixture blocked.",
+  "future_dispatch": "Isolated one-shot raw POST to https://api.openai.com/v1/responses only for generation. Pin TLS verification and reject redirects, retries, fallback, proxies to unrelated hosts, tools, background and streaming. Do not use the production service retry loop. Verify actual returned model, service_tier, completed status, refusal/incomplete state, usage, matching strict schema, pin local validation and per-fixture ground truth before accepting. Any ambiguous attempt remains reserved. No live sender was invoked.",
+  "project_instructions": [
+    "Name the authorized nonproduction OpenAI project by nonsecret project ID and confirm the isolated runner is the intended consumer.",
+    "Using the owner’s OpenAI project settings, provide redacted effective enabled model IDs, project and applicable organization RPM/TPM limits, usable quota/billing and global Standard routing without region/FedRAMP or tier surcharges.",
+    "Make an existing scoped project credential available through the runner’s secret injection facility (for example OPENAI_API_KEY scoped to this probe). Provide only the binding name and nonsecret project ID. Never send the key through chat, repository, PR or logs.",
+    "Before dispatch, bind reliable input counts to each exact fixture hash, verify request count and cost admission and the singleton persistent ledger, then use the existing eight-attempt/$0.02 authorization. Reconcile any earlier attempts first. A changed scope, price exceeding the limit, unknown ledger or unverified credential leaves admission closed."
+  ],
+  "verified_project_id": null,
+  "dedicated_credential_binding_verified": false,
+  "isolated_one_shot_sender_verified": false,
+  "singleton_ledger_reconciled": false,
+  "offline_reservation_controls": {
+    "source": "probe_controls.py",
+    "source_sha256": "d48654c8e82c74f36eb2821dc67d82a87562205f36f13daff6cd0750011ada02",
+    "offline_launcher": "scripts/run_openai_phase_a_offline.py",
+    "result": "PASS: real evidence ledger unchanged at zero. Disposable ledger blocked all eight before preflight; rejected changed model/budget/flags, absent and >1000 counts, and non-Standard routing; four racing processes reserved one slot once; reopening preserved uncertain reservations and rejected reuse; eight reservations capped at 4/model, 8,000 input, 2,560 output and $0.01324. No network calls.",
+    "additional_negative_controls": [
+      "opening only the summary flags left dispatch blocked",
+      "missing effective project rate limits blocked reservation"
+    ],
+    "live_transport_verified": false,
+    "test_copy_only": true
+  }
+}

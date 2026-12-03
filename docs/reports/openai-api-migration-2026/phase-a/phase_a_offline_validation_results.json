@@ -1,0 +1,3190 @@
+{
+  "implementation_commit": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "audited_main": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+  "proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "status": "FAIL",
+  "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED",
+  "final_regression": {
+    "run": "resume-final",
+    "tests": 542,
+    "passed": 542,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 61.772,
+    "junit_sha256": "a29dc2a81bd0bc145ec4e917f66964432fed86bf6b1ef905fa325a88ccad45d4",
+    "failed_ids": [],
+    "error_ids": [],
+    "skip_ids": []
+  },
+  "selected_modules": [
+    {
+      "module": "tests/test_ai_advisor_service.py",
+      "cases": 56
+    },
+    {
+      "module": "tests/test_app_factory.py",
+      "cases": 57
+    },
+    {
+      "module": "tests/test_portfolio_ai_response_contract.py",
+      "cases": 19
+    },
+    {
+      "module": "tests/test_portfolio_ai_cooldown.py",
+      "cases": 6
+    },
+    {
+      "module": "tests/test_portfolio_advice_explanations.py",
+      "cases": 31
+    },
+    {
+      "module": "tests/test_portfolio_explanation_integrity.py",
+      "cases": 30
+    },
+    {
+      "module": "tests/test_portfolio_modal_guidance.py",
+      "cases": 25
+    },
+    {
+      "module": "tests/test_portfolio_progressive.py",
+      "cases": 21
+    },
+    {
+      "module": "tests/test_portfolio_progressive_ui.py",
+      "cases": 33
+    },
+    {
+      "module": "tests/test_dashboard_api.py",
+      "cases": 102
+    },
+    {
+      "module": "tests/test_portfolio_watchlist_latency.py",
+      "cases": 4
+    },
+    {
+      "module": "tests/test_live_market_api.py",
+      "cases": 4
+    },
+    {
+      "module": "tests/test_portfolio_request_timing.py",
+      "cases": 19
+    },
+    {
+      "module": "tests/test_historical_evidence.py",
+      "cases": 48
+    },
+    {
+      "module": "tests/test_push_notifications_api.py",
+      "cases": 11
+    },
+    {
+      "module": "tests/test_decision_log.py",
+      "cases": 5
+    },
+    {
+      "module": "tests/test_phase_a_authority_and_lineage.py",
+      "cases": 38
+    },
+    {
+      "module": "tests/test_suitability_policy.py",
+      "cases": 10
+    },
+    {
+      "module": "tests/test_trade_signal.py",
+      "cases": 2
+    },
+    {
+      "module": "tests/test_alpha_atlas_feature_contract.py",
+      "cases": 9
+    },
+    {
+      "module": "tests/test_portfolio_lot_migration.py",
+      "cases": 1
+    },
+    {
+      "module": "tests/test_portfolio_stream_gunicorn.py",
+      "cases": 1
+    },
+    {
+      "module": "tests/test_phase_a_native_transport.py",
+      "cases": 10
+    }
+  ],
+  "commands": {
+    "source_copy": "Copy the candidate checkout into a disposable directory named Moneybot. Use the pinned requirements, Linux libseccomp, Node, curl, Gunicorn and OpenSSL.",
+    "tests": "python scripts/run_openai_phase_a_offline.py -m pytest --disable-warnings -q --tb=short tests/test_ai_advisor_service.py tests/test_app_factory.py tests/test_portfolio_ai_response_contract.py tests/test_portfolio_ai_cooldown.py tests/test_portfolio_advice_explanations.py tests/test_portfolio_explanation_integrity.py tests/test_portfolio_modal_guidance.py tests/test_portfolio_progressive.py tests/test_portfolio_progressive_ui.py tests/test_dashboard_api.py tests/test_portfolio_watchlist_latency.py tests/test_live_market_api.py tests/test_portfolio_request_timing.py tests/test_historical_evidence.py tests/test_push_notifications_api.py tests/test_decision_log.py tests/test_phase_a_authority_and_lineage.py tests/test_suitability_policy.py tests/test_trade_signal.py tests/test_alpha_atlas_feature_contract.py tests/test_portfolio_lot_migration.py tests/test_portfolio_stream_gunicorn.py tests/test_phase_a_native_transport.py --junitxml=<output>/phase-resume-final.xml",
+    "benchmark": "For each target (audited checkout and application commit): taskset -c 0 python scripts/run_openai_phase_a_offline.py scripts/benchmark_openai_phase_a.py <target-checkout> <candidate-checkout> <output.json>",
+    "integrity": "Compare captured SHA-256 with git show <base>:<path>, git show <application>:<path> and final worktree bytes for all 616 original paths."
+  },
+  "diagnosis": "Initial failures included obsolete free trade-selection tests. The baseline control reproduced stale page assertions and a modal harness dependency. Intermediate runs exposed a concurrent in-memory SQLite fixture failure, native HTTP status diagnostic classification, and a proxy fixture that did not exercise CONNECT. The candidate configuration, harnesses and protocol-level tests address these. See run-by-run failed test IDs.",
+  "historical_and_final_test_runs": [
+    {
+      "run": "initial",
+      "tests": 369,
+      "passed": 244,
+      "failures": 125,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 55.557,
+      "junit_sha256": "c9f24cb207d1c81775ac5e5fd84fb2840ac953db57153b9a4e9fa22540de21f4",
+      "failed_ids": [
+        "tests.test_ai_advisor_service::test_enhance_quick_decision_parses_openai_json",
+        "tests.test_ai_advisor_service::test_enhance_quick_decision_uses_cooldown_after_failure",
+        "tests.test_ai_advisor_service::test_openai_response_falls_back_to_output_content_text",
+        "tests.test_ai_advisor_service::test_openai_response_strips_markdown_fences",
+        "tests.test_ai_advisor_service::test_enhance_quick_decision_uses_cache_for_same_inputs",
+        "tests.test_ai_advisor_service::test_enhance_quick_decision_skips_ai_for_low_signal_context",
+        "tests.test_ai_advisor_service::test_openai_response_handles_text_object_value",
+        "tests.test_ai_advisor_service::test_openai_response_handles_output_json",
+        "tests.test_ai_advisor_service::test_openai_response_handles_output_parsed",
+        "tests.test_ai_advisor_service::test_openai_response_retries_with_relaxed_reasoning_when_first_attempt_empty",
+        "tests.test_ai_advisor_service::test_openai_response_retries_once_after_timeout",
+        "tests.test_ai_advisor_service::test_enhance_portfolio_position_downgrades_buy_when_recovery_is_weak",
+        "tests.test_ai_advisor_service::test_enhance_portfolio_position_upgrades_hold_to_sell_on_overextended_peak",
+        "tests.test_ai_advisor_service::test_openai_response_retries_when_first_payload_is_truncated_json",
+        "tests.test_ai_advisor_service::test_enhance_quick_decision_does_not_enter_cooldown_on_unparseable_payload",
+        "tests.test_app_factory::test_home_page_includes_model_ops_snapshot",
+        "tests.test_app_factory::test_portfolio_page_uses_base_items_when_enrichment_is_empty",
+        "tests.test_dashboard_api::test_quick_ask_returns_json_fallback_when_market_provider_fails",
+        "tests.test_dashboard_api::test_quick_ask_includes_ai_fallback_payload_when_ai_not_configured",
+        "tests.test_dashboard_api::test_quick_ask_uses_ai_extension_when_present",
+        "tests.test_dashboard_api::test_run_daily_ops_executes_and_returns_output",
+        "tests.test_dashboard_api::test_run_weekly_model_refresh_executes_and_returns_output",
+        "tests.test_dashboard_api::test_user_watchlist_uses_ai_portfolio_advice_when_available",
+        "tests.test_dashboard_api::test_user_watchlist_keeps_deterministic_portfolio_advice_when_ai_is_enabled",
+        "tests.test_dashboard_api::test_watchlist_ai_narrative_does_not_claim_model_provenance",
+        "tests.test_portfolio_ai_response_contract::test_supported_response_variants_succeed_first_time[envelope0]",
+        "tests.test_portfolio_ai_response_contract::test_supported_response_variants_succeed_first_time[envelope1]",
+        "tests.test_portfolio_ai_response_contract::test_supported_response_variants_succeed_first_time[envelope2]",
+        "tests.test_portfolio_ai_response_contract::test_supported_response_variants_succeed_first_time[envelope3]",
+        "tests.test_portfolio_ai_response_contract::test_supported_response_variants_succeed_first_time[envelope4]",
+        "tests.test_portfolio_ai_response_contract::test_supported_response_variants_succeed_first_time[envelope5]",
+        "tests.test_portfolio_ai_response_contract::test_invalid_first_response_retries_once_then_success_without_cooldown[bad0-ai.incomplete]",
+        "tests.test_portfolio_ai_response_contract::test_invalid_first_response_retries_once_then_success_without_cooldown[bad1-ai.invalid_json]",
+        "tests.test_portfolio_ai_response_contract::test_invalid_first_response_retries_once_then_success_without_cooldown[bad2-ai.missing_fields]",
+        "tests.test_portfolio_ai_response_contract::test_invalid_first_response_retries_once_then_success_without_cooldown[bad3-ai.invalid_fields]",
+        "tests.test_portfolio_ai_response_contract::test_invalid_first_response_retries_once_then_success_without_cooldown[bad4-ai.invalid_fields]",
+        "tests.test_portfolio_ai_response_contract::test_invalid_first_response_retries_once_then_success_without_cooldown[bad5-ai.invalid_fields]",
+        "tests.test_portfolio_ai_response_contract::test_invalid_first_response_retries_once_then_success_without_cooldown[bad6-ai.invalid_json]",
+        "tests.test_portfolio_ai_response_contract::test_invalid_first_response_retries_once_then_success_without_cooldown[bad7-ai.unsuccessful_status]",
+        "tests.test_portfolio_ai_response_contract::test_invalid_first_response_retries_once_then_success_without_cooldown[bad8-ai.invalid_envelope]",
+        "tests.test_portfolio_ai_response_contract::test_exhausted_invalid_pause_is_portfolio_only_and_recovers",
+        "tests.test_portfolio_ai_response_contract::test_exhausted_provider_failure_remains_bounded[failure0-2]",
+        "tests.test_portfolio_ai_response_contract::test_exhausted_provider_failure_remains_bounded[failure1-2]",
+        "tests.test_portfolio_ai_response_contract::test_exhausted_provider_failure_remains_bounded[failure2-1]",
+        "tests.test_portfolio_ai_response_contract::test_exhausted_provider_failure_remains_bounded[failure3-1]",
+        "tests.test_portfolio_ai_response_contract::test_exhausted_provider_failure_remains_bounded[failure4-2]",
+        "tests.test_portfolio_ai_cooldown::test_exhausted_transient_failures_enter_existing_cooldown[timeout]",
+        "tests.test_portfolio_ai_cooldown::test_exhausted_transient_failures_enter_existing_cooldown[server_error]",
+        "tests.test_portfolio_ai_cooldown::test_successful_retry_does_not_enter_cooldown[timeout]",
+        "tests.test_portfolio_ai_cooldown::test_successful_retry_does_not_enter_cooldown[server_error]",
+        "tests.test_portfolio_ai_cooldown::test_cooldown_does_not_share_position_advice_between_service_instances",
+        "tests.test_portfolio_ai_cooldown::test_cooldown_diagnostic_is_bounded_and_contains_no_position_data",
+        "tests.test_portfolio_advice_explanations::test_postprocessed_portfolio_action_replaces_obsolete_model_explanation[weak-buy-to-hold]",
+        "tests.test_portfolio_advice_explanations::test_postprocessed_portfolio_action_replaces_obsolete_model_explanation[strong-drawdown-sell-to-hold]",
+        "tests.test_portfolio_advice_explanations::test_postprocessed_portfolio_action_replaces_obsolete_model_explanation[strong-drawdown-hold-to-buy]",
+        "tests.test_portfolio_advice_explanations::test_postprocessed_portfolio_action_replaces_obsolete_model_explanation[extended-hold-to-sell]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_action_preserves_hold_selection_without_unattributed_buy_reason[null]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_action_preserves_hold_selection_without_unattributed_buy_reason[invalid-enum]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_action_preserves_hold_selection_without_unattributed_buy_reason[numeric]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_action_preserves_hold_selection_without_unattributed_buy_reason[list]",
+        "tests.test_portfolio_advice_explanations::test_missing_model_action_preserves_hold_selection_without_unattributed_buy_reason",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[None-BUY]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[None-HOLD]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[None-SELL]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[-BUY]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[-HOLD]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[-SELL]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[   -BUY]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[   -HOLD]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[   -SELL]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[42-BUY]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[42-HOLD]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[42-SELL]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[model_reason4-BUY]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[model_reason4-HOLD]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[model_reason4-SELL]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[model_reason5-BUY]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[model_reason5-HOLD]",
+        "tests.test_portfolio_advice_explanations::test_invalid_model_reason_uses_explicit_rule_fallback[model_reason5-SELL]",
+        "tests.test_portfolio_advice_explanations::test_missing_model_reason_uses_explicit_rule_fallback[BUY]",
+        "tests.test_portfolio_advice_explanations::test_missing_model_reason_uses_explicit_rule_fallback[HOLD]",
+        "tests.test_portfolio_advice_explanations::test_missing_model_reason_uses_explicit_rule_fallback[SELL]",
+        "tests.test_portfolio_advice_explanations::test_unchanged_valid_model_advice_preserves_matching_commentary[BUY-Buy with controlled position sizing under the supplied signals.]",
+        "tests.test_portfolio_advice_explanations::test_unchanged_valid_model_advice_preserves_matching_commentary[HOLD-Hold while monitoring the supplied signals.]",
+        "tests.test_portfolio_advice_explanations::test_unchanged_valid_model_advice_preserves_matching_commentary[SELL-Sell with controlled position sizing under the supplied signals.]",
+        "tests.test_portfolio_advice_explanations::test_unchanged_valid_model_advice_preserves_matching_commentary[ sell -Sell with controlled position sizing under the supplied signals.]",
+        "tests.test_portfolio_advice_explanations::test_empty_provider_object_keeps_existing_hold_default_with_matching_explanation",
+        "tests.test_portfolio_explanation_integrity::test_invalid_deterministic_action_cannot_donate_a_reason",
+        "tests.test_portfolio_explanation_integrity::test_unlocked_matching_commentary_keeps_existing_ai_path[BUY]",
+        "tests.test_portfolio_explanation_integrity::test_unlocked_matching_commentary_keeps_existing_ai_path[HOLD]",
+        "tests.test_portfolio_explanation_integrity::test_unlocked_matching_commentary_keeps_existing_ai_path[SELL]",
+        "tests.test_portfolio_explanation_integrity::test_invalid_ai_action_cannot_replace_the_existing_reason",
+        "tests.test_portfolio_explanation_integrity::test_consistency_adjustment_replaces_obsolete_reason[False-BUY-HOLD OFF FOR NOW]",
+        "tests.test_portfolio_explanation_integrity::test_real_suitability_adjustment_replaces_obsolete_buy_reason[False]",
+        "tests.test_portfolio_modal_guidance::test_locked_hold_modal_rejects_independent_trading_guidance[BUY]",
+        "tests.test_portfolio_modal_guidance::test_locked_hold_modal_rejects_independent_trading_guidance[SELL]",
+        "tests.test_portfolio_modal_guidance::test_locked_hold_modal_rejects_independent_trading_guidance[HOLD]",
+        "tests.test_portfolio_modal_guidance::test_consistency_adjusted_hold_modal_rejects_old_trading_guidance[BUY-HOLD OFF FOR NOW]",
+        "tests.test_portfolio_modal_guidance::test_consistency_adjusted_hold_modal_rejects_old_trading_guidance[SELL-BUY]",
+        "tests.test_portfolio_modal_guidance::test_suitability_adjusted_hold_modal_rejects_buy_guidance",
+        "tests.test_portfolio_modal_guidance::test_postprocessed_ai_action_modal_rejects_original_guidance[BUY-HOLD-1.5-90.0]",
+        "tests.test_portfolio_modal_guidance::test_postprocessed_ai_action_modal_rejects_original_guidance[SELL-HOLD-8.0-90.0]",
+        "tests.test_portfolio_modal_guidance::test_postprocessed_ai_action_modal_rejects_original_guidance[HOLD-BUY-8.0-90.0]",
+        "tests.test_portfolio_modal_guidance::test_postprocessed_ai_action_modal_rejects_original_guidance[HOLD-SELL-6.0-118.0]",
+        "tests.test_portfolio_modal_guidance::test_unverified_guidance_is_neutral_even_when_action_labels_match[BUY]",
+        "tests.test_portfolio_modal_guidance::test_unverified_guidance_is_neutral_even_when_action_labels_match[HOLD]",
+        "tests.test_portfolio_modal_guidance::test_unverified_guidance_is_neutral_even_when_action_labels_match[SELL]",
+        "tests.test_portfolio_modal_guidance::test_explicitly_compatible_neutral_guidance_is_preserved[Momentum can reverse quickly.-Watch RSI and volume.-BUY]",
+        "tests.test_portfolio_modal_guidance::test_explicitly_compatible_neutral_guidance_is_preserved[Momentum can reverse quickly.-Watch RSI and volume.-HOLD]",
+        "tests.test_portfolio_modal_guidance::test_explicitly_compatible_neutral_guidance_is_preserved[Momentum can reverse quickly.-Watch RSI and volume.-SELL]",
+        "tests.test_portfolio_modal_guidance::test_explicitly_compatible_neutral_guidance_is_preserved[Keep strict risk controls and position sizing.-Reassess after earnings.-BUY]",
+        "tests.test_portfolio_modal_guidance::test_explicitly_compatible_neutral_guidance_is_preserved[Keep strict risk controls and position sizing.-Reassess after earnings.-HOLD]",
+        "tests.test_portfolio_modal_guidance::test_explicitly_compatible_neutral_guidance_is_preserved[Keep strict risk controls and position sizing.-Reassess after earnings.-SELL]",
+        "tests.test_portfolio_modal_guidance::test_missing_or_malformed_guidance_uses_neutral_monitoring[None]",
+        "tests.test_portfolio_modal_guidance::test_missing_or_malformed_guidance_uses_neutral_monitoring[invalid1]",
+        "tests.test_portfolio_modal_guidance::test_missing_or_malformed_guidance_uses_neutral_monitoring[invalid2]",
+        "tests.test_portfolio_modal_guidance::test_missing_or_malformed_guidance_uses_neutral_monitoring[42]",
+        "tests.test_portfolio_modal_guidance::test_missing_or_malformed_guidance_uses_neutral_monitoring[BUY now]",
+        "tests.test_portfolio_modal_guidance::test_missing_or_malformed_guidance_uses_neutral_monitoring[invalid5]",
+        "tests.test_portfolio_progressive::test_initial_snapshot_precedes_ai_and_final_financial_advice_parity[missing_market]",
+        "tests.test_portfolio_watchlist_latency::test_retry_storm_repair_preserves_complete_portfolio[timeout]",
+        "tests.test_portfolio_watchlist_latency::test_retry_storm_repair_preserves_complete_portfolio[server_error]",
+        "tests.test_portfolio_watchlist_latency::test_partial_market_failure_preserves_other_positions_and_entry_provenance",
+        "tests.test_portfolio_watchlist_latency::test_authentication_skip_route_and_accounts_during_cooldown",
+        "tests.test_live_market_api::test_initial_live_metadata_preserves_lots_accounting_and_existing_quote_call_budget"
+      ],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "baseline",
+      "tests": 5,
+      "passed": 0,
+      "failures": 5,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 1.782,
+      "junit_sha256": "6842ed31293f379321121290b05ac35f238a0a9eccf2d91612224b356b348d45",
+      "failed_ids": [
+        "tests.test_app_factory::test_home_page_includes_model_ops_snapshot",
+        "tests.test_app_factory::test_portfolio_page_uses_base_items_when_enrichment_is_empty",
+        "tests.test_portfolio_modal_guidance::test_locked_hold_modal_rejects_independent_trading_guidance[BUY]",
+        "tests.test_portfolio_modal_guidance::test_locked_hold_modal_rejects_independent_trading_guidance[SELL]",
+        "tests.test_portfolio_modal_guidance::test_locked_hold_modal_rejects_independent_trading_guidance[HOLD]"
+      ],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "mid",
+      "tests": 431,
+      "passed": 427,
+      "failures": 4,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 54.3,
+      "junit_sha256": "ab52bad8032ec291f41505ad9167c84a789d39251f1cc37c72cd66d21411e024",
+      "failed_ids": [
+        "tests.test_app_factory::test_home_page_includes_model_ops_snapshot",
+        "tests.test_app_factory::test_portfolio_page_uses_base_items_when_enrichment_is_empty",
+        "tests.test_portfolio_watchlist_latency::test_retry_storm_repair_preserves_complete_portfolio[timeout]",
+        "tests.test_portfolio_watchlist_latency::test_retry_storm_repair_preserves_complete_portfolio[server_error]"
+      ],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "next",
+      "tests": 512,
+      "passed": 510,
+      "failures": 2,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 62.452,
+      "junit_sha256": "11fbca86e5e51385d5e916448e956d8a4562bd3bfd0d704991b44da2b4775313",
+      "failed_ids": [
+        "tests.test_app_factory::test_home_page_includes_model_ops_snapshot",
+        "tests.test_app_factory::test_portfolio_page_uses_base_items_when_enrichment_is_empty"
+      ],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "final",
+      "tests": 527,
+      "passed": 526,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 62.259,
+      "junit_sha256": "8b33f491000e0b4ae54a2ea15b10cd87062c2b76a6928db05379886f80c7f6da",
+      "failed_ids": [
+        "tests.test_portfolio_watchlist_latency::test_authentication_skip_route_and_accounts_during_cooldown"
+      ],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "release",
+      "tests": 528,
+      "passed": 528,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 62.245,
+      "junit_sha256": "493fb26f2bbc6fb5f212d642eb85a24eb89969f081dac45246324207f214eeca",
+      "failed_ids": [],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "verified",
+      "tests": 531,
+      "passed": 531,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 63.959,
+      "junit_sha256": "e81e9a8f9eb2331507c5e6e060000089a5b0d5c5df88d094ef4d8c123d8c7dca",
+      "failed_ids": [],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "transfer",
+      "tests": 81,
+      "passed": 81,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 0.917,
+      "junit_sha256": "f0727277c42fdb2b91bd3460c705aaf6032b8ce1547b0a828e2a52a3a3394623",
+      "failed_ids": [],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "complete",
+      "tests": 532,
+      "passed": 531,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 61.851,
+      "junit_sha256": "bb4b8adbfdb374f820f0f73789e2a38dc3aaa356cd504ec3389b7d5c7b898938",
+      "failed_ids": [
+        "tests.test_portfolio_request_timing::test_sampled_full_route_is_equivalent_and_reports_exact_stages[server_error]"
+      ],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "native",
+      "tests": 85,
+      "passed": 84,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 2.587,
+      "junit_sha256": "a4ec0174441cbd835f7a1c6b3882559677a2de07d25e0334661caa23f88bd01c",
+      "failed_ids": [
+        "tests.test_phase_a_native_transport::test_proxy_connect_omits_origin_authorization"
+      ],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "native-recheck",
+      "tests": 10,
+      "passed": 10,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 0.523,
+      "junit_sha256": "ddbbf51f6afc065173daf7ea732e31d10e2a2bce24e311bfddacc713531a5f92",
+      "failed_ids": [],
+      "error_ids": [],
+      "skip_ids": []
+    },
+    {
+      "run": "resume-final",
+      "tests": 542,
+      "passed": 542,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "seconds": 61.772,
+      "junit_sha256": "a29dc2a81bd0bc145ec4e917f66964432fed86bf6b1ef905fa325a88ccad45d4",
+      "failed_ids": [],
+      "error_ids": [],
+      "skip_ids": []
+    }
+  ],
+  "unexecuted_repository_modules_and_static_test_functions": {
+    "tests/test_advice_engine.py": [
+      "test_profitable_with_reversal_is_sell",
+      "test_profitable_no_reversal_is_hold",
+      "test_dip_oversold_improving_is_buy",
+      "test_loss_but_oversold_is_hold",
+      "test_missing_data_is_hold_with_reason",
+      "test_sentiment_boost_adds_confidence_and_trigger_text",
+      "test_negative_sentiment_reduces_confidence"
+    ],
+    "tests/test_alpha_atlas_v31_integration.py": [
+      "test_trainer_refuses_missing_canonical_inputs",
+      "test_declared_matrix_is_bounded_and_safe",
+      "test_recipe_selection_has_no_holdout_argument",
+      "test_holdout_cannot_open_before_recipe_freeze",
+      "test_missing_massive_key_generates_no_candidate",
+      "test_track_b_summary_keeps_v31_separate_and_never_promotes",
+      "test_workflow_keeps_v31_out_of_incompatible_v4_lineage",
+      "test_end_to_end_freezes_before_holdout_and_binds_certification",
+      "test_bootstrap_reports_metric_specific_unavailable_evidence",
+      "test_bootstrap_normal_case_preserves_all_metric_results"
+    ],
+    "tests/test_alpha_atlas_v31_quantitative.py": [
+      "test_weighted_standard_uses_model_sample_weights",
+      "test_zero_variance_and_winsorized_serving_are_safe",
+      "test_legacy_artifact_loading_keeps_legacy_scaler",
+      "test_target_metadata_separates_binary_label_from_evaluation_buckets",
+      "test_threshold_report_discloses_economic_support_requirement",
+      "test_distribution_and_extreme_audits_preserve_rows_and_provenance",
+      "test_calibration_stability_rejects_material_fold_regression"
+    ],
+    "tests/test_alpha_atlas_v3_features.py": [
+      "test_exact_backward_market_calculations_and_order",
+      "test_training_builder_uses_same_shared_values_and_future_return_only_as_label",
+      "test_allowlist_rejects_every_event_output_or_future_feature",
+      "test_fit_period_only_fill_values_are_reused",
+      "test_dry_runs_contract_certification_and_live_advisor_are_non_degenerate",
+      "test_missing_history_and_all_fill_vector_fail_safe",
+      "test_market_feature_selector_excludes_forbidden_event_fields",
+      "test_manual_promotion_version_progression_remains_unbounded"
+    ],
+    "tests/test_alpha_atlas_v3_track_b_integration.py": [
+      "test_one_canonical_decision_target_is_used_by_track_b_and_v3",
+      "test_v3_contract_persists_authoritative_target_metadata",
+      "test_missing_massive_api_key_fails_before_generating_candidate",
+      "test_dry_run_rejects_non_massive_history",
+      "test_track_b_workflow_keeps_v3_out_of_incompatible_v4_lineage",
+      "test_track_b_summary_surfaces_real_v3_review_metrics",
+      "test_track_b_summary_reports_missing_key_skip_without_fake_candidate"
+    ],
+    "tests/test_alpha_atlas_v4_acquisition_amendment.py": [
+      "test_corrected_budget_and_cross_document_consistency",
+      "test_dependencies_adjustment_and_stages_are_explicit",
+      "test_prior_versions_are_preserved_and_v3_records_account_evidence",
+      "test_exact_validator_module_execution_without_inherited_pythonpath"
+    ],
+    "tests/test_alpha_atlas_v4_baseline_registration.py": [
+      "test_complete_registration_binds_inputs_without_performance",
+      "test_altered_hash_fails",
+      "test_oof_integrity_failures_are_reported",
+      "test_purge_violation_blocks",
+      "test_affected_dependency_window_blocks",
+      "test_unavailable_typed_identity_is_unknown_not_zero",
+      "test_exact_module_entrypoint_generates_registration_only",
+      "test_manual_workflow_is_registration_only_and_pinned",
+      "test_nested_execution_prices_fix_false_all_row_missing",
+      "test_returns_present_without_prices_does_not_claim_price_evidence",
+      "test_missing_costs_differ_from_explicit_zero_and_already_net",
+      "test_partial_identifier_coverage_and_summary_do_not_imply_zero_overall",
+      "test_typed_mapping_match_without_dated_applicability_is_subset_unknown",
+      "test_prior_registration_is_preserved_and_correction_gets_new_hash",
+      "test_other_scope_numeric_policy_is_recorded_but_not_borrowed",
+      "test_complete_returns_without_bound_producer_trace_are_not_labeled_gross",
+      "test_bound_producer_trace_and_price_formula_verify_gross_semantics",
+      "test_point_in_time_symbol_id_name_does_not_overstate_security_identity",
+      "test_identity_dependency_windows_include_features_labels_and_execution",
+      "test_cross_symbol_point_id_collision_is_conflicting_not_supported"
+    ],
+    "tests/test_alpha_atlas_v4_canonical_observations.py": [
+      "test_identical_economics_from_multiple_endpoints_collapse_once",
+      "test_request_metadata_does_not_change_canonical_id",
+      "test_deprecated_prior_state_feature_is_rejected_from_v2_model_contract",
+      "test_prior_state_multiplicity_does_not_change_metrics_ranking_or_bootstrap",
+      "test_input_order_does_not_change_outputs_or_ids",
+      "test_economically_material_key_changes_remain_distinct",
+      "test_ticker_alias_collapses_through_point_in_time_identity",
+      "test_conflicting_material_duplicates_fail_closed",
+      "test_conflict_diagnostic_reports_all_fields_and_sanitized_ranges",
+      "test_mixed_or_incompatible_versions_fail_closed",
+      "test_counts_and_unit_sample_weight_are_reported",
+      "test_v4_training_weight_ignores_endpoint_multiplicity_diagnostics",
+      "test_endpoint_multiplicity_cannot_change_metrics",
+      "test_endpoint_multiplicity_cannot_narrow_bootstrap_interval",
+      "test_date_block_bootstrap_reports_canonical_blocks",
+      "test_top_k_contains_no_duplicate_canonical_observation",
+      "test_canonical_utilities_reject_duplicate_ids_instead_of_silent_deduplication",
+      "test_score_fan_out_scores_once_and_preserves_score",
+      "test_v2_production_comparison_lineage_remains_pinned",
+      "test_materialization_writes_observation_map_manifest_and_diagnostics",
+      "test_materialization_writes_bounded_diagnostic_before_conflict_exit"
+    ],
+    "tests/test_alpha_atlas_v4_cohort_ranking.py": [
+      "test_fixed_top_five_signed_calculations_and_semantics",
+      "test_partial_pass_group_is_wholly_ineligible_and_denominator_is_all_members",
+      "test_multiplicity_does_not_change_equal_group_weight",
+      "test_incompatible_timings_are_separate_and_cohorts_equal_weighted",
+      "test_empty_selection_and_undefined_denominators_are_retained",
+      "test_fold_aggregate_reconciliation_and_equal_defined_fold_weights",
+      "test_frozen_gates_and_malformed_values_fail_closed",
+      "test_exact_proposal_evidence_hashes_and_lineage_validate",
+      "test_mismatched_hashes_and_audit_lineage_fail_closed",
+      "test_malformed_json_and_cli_real_scoring_gate_emit_audit",
+      "test_outcome_free_ties_are_deterministic_and_input_order_invariant",
+      "test_outcome_free_partial_pass_empty_and_separate_windows",
+      "test_altered_clarification_hash_is_rejected",
+      "test_input_audit_workflow_is_manual_read_only_and_no_performance",
+      "test_assignment_fold_and_holdout_contracts_fail_closed",
+      "test_input_audit_exact_module_entrypoint_without_pythonpath_preserves_failure",
+      "test_full_capture_legitimate_out_of_scope_candidates_are_validated_then_projected",
+      "test_capture_scope_reports_missing_authorized_fold_and_unknown_source_candidate",
+      "test_fold_representation_normalization_rejects_invalid_and_collisions",
+      "test_failure_after_byte_verification_preserves_input_provenance",
+      "test_registered_outcome_arithmetic_uses_group_then_cohort_weights",
+      "test_outcome_changes_do_not_change_audited_membership_and_missing_blocks",
+      "test_membership_identity_and_weights_must_match_exactly",
+      "test_aggregate_requires_all_three_folds_and_preserves_direction",
+      "test_changed_or_unauthorized_execution_hash_fails_closed",
+      "test_scoring_workflow_and_entrypoint_are_separate_and_manual",
+      "test_execution_exact_module_entrypoint_without_pythonpath_fails_closed",
+      "test_recorded_authorized_result_is_complete_nonpromotional_and_reconciled",
+      "test_target_score_alignment_review_is_checksum_bound_and_bounded",
+      "test_alignment_review_producer_source_pins_match_git_objects"
+    ],
+    "tests/test_alpha_atlas_v4_concentration_diagnostics.py": [
+      "test_reporting_weight_formulas_and_metrics_match_hand_calculation",
+      "test_repeating_one_group_changes_observation_view_but_preserves_balanced_estimand",
+      "test_mixed_labels_empty_single_class_and_invalid_scores_are_honest",
+      "test_concentration_omission_uses_counts_not_outcomes_and_does_not_mutate",
+      "test_artifact_only_path_enforces_provenance_and_writes_reports"
+    ],
+    "tests/test_alpha_atlas_v4_delisted_coverage.py": [
+      "test_agu_hls_boundary_uses_bounded_prior_sessions_and_labels_scope",
+      "test_no_eligible_sessions_is_distinct_from_missing_provider_data",
+      "test_genuine_missing_data_on_eligible_sessions_remains_failure",
+      "test_temporal_strata_survive_excess_identity_candidates",
+      "test_identity_types_are_preserved_and_cik_is_not_security_chain_proof",
+      "test_blocked_result_has_actionable_non_null_reasons_and_count_discrepancy",
+      "test_exact_prior_report_can_be_preserved_without_reclassification",
+      "test_incomplete_pagination_fails_closed_without_running_probes",
+      "test_workflow_is_manual_bounded_read_only_and_always_uploads",
+      "test_cli_blocked_output_has_reason_code_and_nonzero_exit"
+    ],
+    "tests/test_alpha_atlas_v4_development_diagnostics.py": [
+      "test_calibration_fixture_matches_independent_calculation",
+      "test_invalid_empty_and_single_class_are_reported",
+      "test_fixed_bounded_threshold_grid_and_empty_selection",
+      "test_generation_enforces_development_membership_provenance_and_reconciliation",
+      "test_real_capture_runner_covers_frozen_candidates_and_folds_without_holdout"
+    ],
+    "tests/test_alpha_atlas_v4_development_diagnostics_workflow.py": [
+      "test_manual_workflow_is_read_only_bounded_and_uploads_one_artifact",
+      "test_workflow_uses_existing_artifact_only_and_checks_frozen_hashes"
+    ],
+    "tests/test_alpha_atlas_v4_group_return_registration.py": [
+      "test_registration_is_complete_review_only_and_bound_to_accepted_review",
+      "test_group_target_model_and_features_are_single_fixed_contract",
+      "test_split_selection_aggregation_and_screen_are_frozen",
+      "test_registration_checksum_manifest_excludes_itself_and_verifies"
+    ],
+    "tests/test_alpha_atlas_v4_group_return_regression.py": [
+      "test_group_aggregation_equal_observation_and_equal_group_weight",
+      "test_hand_calculated_mean_loss_ridge_unpenalized_intercept",
+      "test_registered_svd_fallback",
+      "test_training_only_preprocessing_and_validation_outcome_independence",
+      "test_malformed_groups_duplicate_assignments_and_temporal_crossings_fail",
+      "test_equivalent_timezone_representations_are_same_instant_but_real_difference_blocks",
+      "test_missing_and_timezone_ambiguous_timestamps_fail_closed",
+      "test_temporal_order_violation_is_not_normalized_away",
+      "test_complete_timing_audit_collects_all_issues_without_outcomes",
+      "test_ties_and_input_order_are_deterministic_and_missing_outcomes_do_not_reselect",
+      "test_effective_target_metadata_and_unauthorized_alpha",
+      "test_exact_cli_module_entry_point",
+      "test_registration_and_authorization_are_hash_bound"
+    ],
+    "tests/test_alpha_atlas_v4_historical_coverage_diagnostics.py": [
+      "test_corrected_summary_separates_representative_followups_and_distinct_tickers",
+      "test_corrected_summary_handles_failures_and_variable_counts",
+      "test_gap_diagnostic_reports_exact_missing_duplicate_and_out_of_window_dates",
+      "test_identity_diagnostic_retains_typed_identifier_without_claiming_chain",
+      "test_historical_identity_date_uses_listing_interval_and_unresolved_metadata",
+      "test_identity_without_dates_does_not_issue_unsupported_reference_request",
+      "test_missing_list_date_uses_utc_ended_timestamp_and_bounded_sessions",
+      "test_missing_list_date_executes_reference_and_preserves_bounded_failures",
+      "test_class_specific_transitions_and_conflicting_type_metadata_stay_separate",
+      "test_explicit_twenty_case_scope_excludes_unrelated_source_candidates",
+      "test_listing_metadata_pagination_completes_and_deduplicates",
+      "test_target_limit_exhaustion_preserves_partial_results",
+      "test_decision_time_availability_requires_precise_timestamps",
+      "test_kaii_gap_classification_separates_evidence_types",
+      "test_exact_gap_evidence_keeps_price_trading_and_valuation_separate",
+      "test_targeted_404_is_preserved_with_url_and_does_not_erase_other_cases",
+      "test_diagnostic_workflow_is_exact_bounded_manual_and_always_uploads"
+    ],
+    "tests/test_alpha_atlas_v4_holdout_isolation.py": [
+      "test_v4_holdout_mutations_do_not_change_fitting_or_selection"
+    ],
+    "tests/test_alpha_atlas_v4_narrow_diagnostic.py": [
+      "test_ticker_date_groups_equal_weight_despite_unequal_rows_and_reconcile",
+      "test_horizons_and_execution_windows_form_separate_cohorts",
+      "test_abstention_no_selection_and_undefined_denominators_are_retained",
+      "test_changed_specification_or_input_hash_is_rejected",
+      "test_plan_byte_and_content_hashes_are_distinct_and_both_enforced",
+      "test_changed_plan_content_or_embedded_hash_fails_semantic_validation",
+      "test_duplicate_assignment_rejected",
+      "test_fold_aggregation_is_equal_weight_and_retains_undefined_fold",
+      "test_audit_entrypoint_runs_membership_and_grouping_without_scoring",
+      "test_audit_entrypoint_preserves_structured_hash_failure",
+      "test_probability_baseline_uses_only_fold_training_partition_and_signed_direction",
+      "test_gross_weighting_partial_selection_and_empty_cohort_are_cash_not_dropped",
+      "test_candidate_aggregate_equal_weights_folds_and_preserves_undefined",
+      "test_execution_entrypoint_fails_closed_on_unapproved_audit_without_scoring",
+      "test_manual_execution_workflow_is_pinned_read_only_and_not_automatic",
+      "test_json_round_trip_histogram_normalizes_representation_only",
+      "test_histogram_gate_rejects_altered_missing_extra_or_invalid",
+      "test_histogram_normalizer_rejects_colliding_keys",
+      "test_execution_cli_passes_reloaded_audit_and_scores_synthetic_fixture"
+    ],
+    "tests/test_alpha_atlas_v4_phase0.py": [
+      "test_fill_policy_uses_fit_only_and_is_deterministic",
+      "test_replay_uses_production_date_aligned_beta_with_missing_sessions",
+      "test_replay_accepts_partial_history_and_preserves_reconstructable_nulls",
+      "test_replay_matches_shared_train_serve_price_vs_sma_calculation",
+      "test_spy_returns_use_spy_timeline_while_beta_remains_date_aligned",
+      "test_each_walk_forward_fit_is_independent_of_later_fold",
+      "test_v4_apply_rejects_a_policy_from_an_incompatible_feature_contract",
+      "test_feature_registry_exactly_reconciles_43_plus_5",
+      "test_exact_reconstruction_and_fail_closed_variants",
+      "test_exact_reconstruction_accepts_matching_null_features",
+      "test_missing_context_action_and_execution_lineage_fail_closed",
+      "test_split_near_decision_requires_point_in_time_action_availability",
+      "test_historical_split_execution_proves_availability_without_provider_timestamp",
+      "test_stale_context_ticker_identity_holiday_and_early_close",
+      "test_temporal_certification_is_hash_bound_and_never_trusts_legacy_boolean",
+      "test_lineage_free_current_style_row_is_not_reconstructable",
+      "test_v31_freeze_and_workflow_remain_non_promoting_and_separate",
+      "test_committed_registries_and_closeout_reports_are_deterministic"
+    ],
+    "tests/test_alpha_atlas_v4_phase1_discovery.py": [
+      "test_static_discovery_writes_no_data_and_does_not_authorize_backfill",
+      "test_hard_limits_are_enforced",
+      "test_non_read_methods_are_rejected",
+      "test_request_page_and_byte_limits_stop_cleanly",
+      "test_response_and_total_byte_limits_do_not_consume_partial_page",
+      "test_runtime_limit_is_enforced",
+      "test_rate_limit_retry_has_bounded_backoff",
+      "test_identity_conflicts_reused_tickers_and_sector_gaps_fail_closed",
+      "test_discovery_workflow_is_manual_and_cannot_backfill_or_train",
+      "test_static_cli_materializes_complete_safe_artifact_set"
+    ],
+    "tests/test_alpha_atlas_v4_phase1_preflight_workflow.py": [
+      "test_preflight_workflow_is_manual_bounded_and_serialized",
+      "test_preflight_workflow_maps_existing_secret_without_logging_it",
+      "test_preflight_workflow_never_backfills_trains_or_deploys",
+      "test_preflight_workflow_always_summarizes_and_uploads_safe_reports"
+    ],
+    "tests/test_alpha_atlas_v4_phase1_readiness.py": [
+      "test_source_inventory_schema_is_stable_and_complete",
+      "test_preflight_is_dry_by_default_and_missing_credentials_fail_closed",
+      "test_preflight_covers_representative_cases_and_classifies_incomplete",
+      "test_probe_schema_classifies_missing_incomplete_and_ambiguous",
+      "test_inaccessible_source_and_sanitization",
+      "test_effective_dated_identity_events_are_accepted",
+      "test_current_state_and_weak_identity_fail_closed",
+      "test_calendar_regular_holiday_and_early_close_contract",
+      "test_authoritative_48_mapping_and_hash_are_deterministic",
+      "test_duplicate_collapse_weight_and_conflict_rejection",
+      "test_backfill_plan_is_deterministic_blocked_and_does_not_execute",
+      "test_manual_preflight_workflow_contract",
+      "test_live_evidence_propagates_to_every_generated_report",
+      "test_cross_artifact_contradiction_fails_closed"
+    ],
+    "tests/test_alpha_atlas_v4_prospective_snapshot.py": [
+      "test_deadline_inclusive_and_everything_after_late",
+      "test_late_correction_cannot_replace_eligible_and_lexical_tie_break",
+      "test_receipt_is_not_inferred_and_stale_precedence",
+      "test_cache_only_never_invokes_lazy_fetch",
+      "test_universe_and_full_reconciliation",
+      "test_atomic_immutable_corruption_restart_and_budget",
+      "test_concurrent_lock_fails",
+      "test_forbidden_fields_and_calendar_boundaries",
+      "test_persistent_root_required",
+      "test_exact_cli_without_pythonpath",
+      "test_no_real_collection_mode",
+      "test_artifact_checksums_are_relative_and_verify_after_packaging",
+      "test_proposed_universe_is_source_bound_and_not_approved",
+      "test_readiness_report_is_fail_closed_and_records_hosted_smoke"
+    ],
+    "tests/test_alpha_atlas_v4_ranking_experiment_proposal.py": [
+      "test_proposal_is_complete_review_only_and_hash_pinned",
+      "test_roster_semantics_and_old_rule_are_preserved",
+      "test_selection_is_outcome_independent_and_missing_evidence_blocks",
+      "test_checksum_manifest_matches_every_report",
+      "test_closure_records_zero_exposure_not_success"
+    ],
+    "tests/test_alpha_atlas_v4_shared_decision_feasibility.py": [
+      "test_boundary_equality_qualifies_and_after_is_rejected",
+      "test_utc_normalization_and_calendar_callback_boundary",
+      "test_unknown_availability_and_freshness_fail_closed",
+      "test_stale_and_deterministic_snapshot_tie",
+      "test_opportunity_and_cohort_reconciliation_includes_empty_cohort",
+      "test_expected_opportunity_without_snapshot_is_missing",
+      "test_split_conflicts_are_reported_not_repaired"
+    ],
+    "tests/test_alpha_atlas_v4_stage_a_acquisition.py": [
+      "test_plan_deduplicates_shared_context_and_fixed_window",
+      "test_plan_rejects_missing_identity_sector_and_bad_hash",
+      "test_pagination_completion_and_unsafe_url",
+      "test_incomplete_page_cap_and_retries_count",
+      "test_endpoint_specific_validation_rejects_adjusted_history",
+      "test_ledger_restart_uncertain_corruption_and_budget",
+      "test_recurring_budget_is_per_session_and_cumulative_persists",
+      "test_timing_dst_holiday_deadline_and_crossing",
+      "test_split_arithmetic_forward_reverse_multiple_and_boundaries",
+      "test_adjustment_rejects_adjusted_and_preserves_revisions",
+      "test_provider_correction_appends_and_links_revision",
+      "test_feature_window_fail_closed",
+      "test_storage_backup_restore_corruption_and_limits",
+      "test_handoff_missing_visible_and_complete_eligible",
+      "test_real_mode_unavailable_and_cli_zero_network"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_approval.py": [
+      "test_approved_output_passes_real_live_preflight_without_clients",
+      "test_approval_requires_exact_prepared_pin_scope_revision_and_unexpired_interval",
+      "test_approval_cli_is_offline_and_no_clobber"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_monitor.py": [
+      "test_valid_health_and_three_phase_comparisons",
+      "test_malformed_or_mismatched_health_is_unknown",
+      "test_missing_stale_disconnected_and_identity_unknown",
+      "test_restart_boundaries_do_not_produce_negative_deltas",
+      "test_counter_reset_without_restart_and_nonincreasing_timestamp",
+      "test_missing_phase_is_never_invented",
+      "test_resource_isolation_and_wrong_filesystem_attribution",
+      "test_filesystem_path_does_not_establish_shared_mount",
+      "test_authorization_exact_binding_and_scope",
+      "test_invalid_authorization_cannot_enable_passive_read",
+      "test_forbidden_output_paths",
+      "test_invalid_passive_authorization_precedes_redis_and_environment",
+      "test_no_clobber_and_synthetic_runtime_paths",
+      "test_bounded_storage_and_sample_limit",
+      "test_capacity_failure_and_interrupt_are_incomplete",
+      "test_integrity_manifest_tampering_and_abrupt_incomplete",
+      "test_secret_fields_and_exception_text_never_archived",
+      "test_synthetic_deterministic_and_no_credentials_or_provider_calls",
+      "test_cli_is_manual_and_missing_live_authorization_is_blocked",
+      "test_read_only_adapter_surface_and_routing_isolation",
+      "test_adapter_only_get_with_retries_disabled",
+      "test_adapter_errors_are_redacted_and_snapshot_size_is_bounded",
+      "test_clock_regression_is_incomplete",
+      "test_dirty_source_revision_cannot_authorize_passive_mode",
+      "test_schema_validation_rejects_wrong_version_even_with_matching_checksums",
+      "test_redis_unsafe_url_options_rejected_before_any_construction",
+      "test_redis_ambiguous_or_unsupported_urls_are_rejected",
+      "test_actual_redis_py_url_precedence_reproduces_original_p1_without_network",
+      "test_real_pool_retains_auth_tls_db_and_enforces_bounds_without_network",
+      "test_real_redis_connection_handshake_only_auth_select_no_ping_or_client_commands",
+      "test_rejected_redis_url_exception_never_exposes_credentials",
+      "test_reader_closes_its_explicit_pool_without_network",
+      "test_legacy_metadata_unknown_without_fabrication",
+      "test_missing_invalid_revision_never_verified",
+      "test_matching_metadata_is_self_reported_not_attestation",
+      "test_lifecycle_or_revision_boundary_blocks_phase_and_cross_phase_averaging",
+      "test_revision_change_at_phase_boundary_does_not_allow_cross_revision_comparison",
+      "test_invalid_worker_start_remains_unknown",
+      "test_present_but_unbound_identity_and_invalid_revision_do_not_certify_or_leak"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_operational.py": [
+      "test_authorization_hash_binding_and_expiry_reject_before_transport",
+      "test_missing_or_ineffective_sector_blocks_before_transport",
+      "test_identity_history_quarantine_and_resolution_failure",
+      "test_massive_transport_bound_one_exchange_no_redirect_or_secret",
+      "test_s3_configuration_version_checksum_and_exact_restore",
+      "test_s3_missing_config_checksum_and_partial_failure",
+      "test_complete_runner_backup_restore_caps_and_zero_live",
+      "test_primary_and_backup_caps",
+      "test_deadline_crossing_and_attempt_ledger_restart",
+      "test_offline_cli_no_credentials_metadata_or_pythonpath",
+      "test_stage_a_remains_synthetic_only",
+      "test_identity_endpoint_mapping_shape_is_preserved_raw_and_normalized_for_gate",
+      "test_operational_attempt_cap_and_credential_redaction",
+      "test_concrete_boto_client_uses_explicit_credentials_and_disables_sdk_retries",
+      "test_every_s3_call_is_reserved_before_sdk_invocation_and_exact_count",
+      "test_s3_uncertain_restart_is_preserved_without_reissue",
+      "test_s3_public_access_encryption_and_owner_are_required",
+      "test_fixed_fixture_is_expired_after_deadline_before_any_client_creation",
+      "test_runtime_guard_stops_unsafe_headroom",
+      "test_s3_operation_budget_expected_maximum_and_cap",
+      "test_operational_cli_rejects_unapproved_authorization_without_clients",
+      "test_proposed_fixture_is_parameterized_but_dated_sector_evidence_blocks",
+      "test_experimental_proxy_is_not_membership_and_requires_owner_acceptance",
+      "test_operational_window_runs_outside_premarket_but_never_becomes_prospective",
+      "test_operational_validity_frozen_window_and_duplicate_claim_fail_closed",
+      "test_operational_incomplete_session_and_wrong_purpose_are_rejected",
+      "test_owner_reported_config_exact_bindings_and_owner_binder",
+      "test_invalid_owner_prefix_escape_and_exact_credential_names",
+      "test_installed_iam_policy_matches_sdk_calls_without_broad_permissions",
+      "test_failed_http_attempt_then_success_is_in_backup_inventory",
+      "test_partial_acquisition_failure_is_checkpointed_without_repeat",
+      "test_maximum_object_and_byte_accounting_conflict_is_fail_closed",
+      "test_partial_backup_failure_remains_local_and_is_not_retried"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_post_deploy_authorization.py": [
+      "test_real_binder_output_to_actual_live_preflight_regression",
+      "test_altered_bindings_fail_actual_preflight",
+      "test_missing_setup_and_altered_source_hash_fail_actual_preflight",
+      "test_approval_state_internal_external_and_deployed_revision_checks",
+      "test_interval_validation_and_exact_expiry",
+      "test_hash_semantics_formatting_and_no_overwrite",
+      "test_cli_and_inspector_report_three_hashes"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_recovery.py": [
+      "test_credentials_fail_before_claim_factory_or_ledger",
+      "test_exact_legacy_incident_inspection_and_corruption_blocks",
+      "test_prior_massive_or_continuation_blocks_and_claim_is_one_use",
+      "test_end_to_end_preparation_and_guarded_synthetic_continuation",
+      "test_recovery_wrong_pin_revision_interval_and_no_overwrite",
+      "test_initialization_failure_reports_completed_s3_without_masking",
+      "test_owner_approved_recovery_finalizer_binds_cutoff_scope_and_real_preflight",
+      "test_owner_approval_rejects_later_cutoff_and_wrong_pin",
+      "test_recovery_approval_cli_never_overwrites"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_replay.py": [
+      "test_demonstrated_abbreviated_rows_normalize_with_provenance_and_dst",
+      "test_normalizer_rejects_units_sessions_duplicates_adjustment_and_bad_values",
+      "test_feature_alignment_and_split_adjustment_share_canonical_rows",
+      "test_end_to_end_saved_replay_is_offline_immutable_and_tamper_fails",
+      "test_replay_cli_no_clobber_before_reading_inputs"
+    ],
+    "tests/test_alpha_atlas_v4_stage_b_setup.py": [
+      "test_stage_b_package_arithmetic_and_manifest",
+      "test_stage_b_validator_exact_module_without_pythonpath"
+    ],
+    "tests/test_alpha_atlas_v4_temporal_split.py": [
+      "test_long_canonical_dataset_produces_nonempty_date_grouped_split",
+      "test_input_order_request_multiplicity_and_outcomes_do_not_change_plan",
+      "test_mixed_five_and_ten_session_intervals_use_actual_exits_without_overlap",
+      "test_embargo_counts_exchange_sessions_not_weekends_or_holidays",
+      "test_closest_feasible_boundary_is_deterministic_and_records_rejections",
+      "test_invalid_or_mixed_temporal_data_fails_closed",
+      "test_short_valid_dataset_returns_controlled_no_candidate",
+      "test_excessive_request_collapse_is_visible_but_not_model_weight",
+      "test_plan_and_input_hashes_are_verified",
+      "test_challenger_consumes_exact_frozen_v4_plan",
+      "test_v4_walk_forward_is_grouped_deterministic_and_holdout_isolated",
+      "test_v4_walk_forward_purges_same_day_exit_and_decision_to_entry_overlap",
+      "test_five_session_horizon_crosses_weekend_and_market_holiday",
+      "test_v4_walk_forward_zero_history_and_bad_timing_fail_closed",
+      "test_walk_forward_session_mapping_handles_sunday_holiday_and_market_phases",
+      "test_walk_forward_session_mapping_honors_dst_and_early_close",
+      "test_embargo_counts_exchange_sessions_not_observed_dates",
+      "test_missing_observed_session_counts_without_removing_extra_group",
+      "test_embargo_exhaustion_is_explicitly_unusable",
+      "test_walk_forward_rejects_missing_or_ambiguous_calendar_evidence"
+    ],
+    "tests/test_alpha_atlas_v4_timing_contract.py": [
+      "test_valid_premarket_timing_record",
+      "test_valid_regular_session_timing_record",
+      "test_valid_after_hours_timing_record",
+      "test_rejects_naive_datetimes",
+      "test_rejects_feature_cutoff_after_decision",
+      "test_rejects_decision_not_before_label_start",
+      "test_rejects_invalid_entry_label_exit_ordering",
+      "test_schema_version_serialization",
+      "test_missing_required_provenance_fails_closed",
+      "test_all_provenance_fields_are_constructor_fields"
+    ],
+    "tests/test_alpha_atlas_v4_track_b_timestamp_leakage.py": [
+      "test_premarket_uses_only_previous_completed_daily_session",
+      "test_premarket_excludes_current_session_final_symbol_ohlcv",
+      "test_premarket_market_context_uses_same_previous_session_cutoff",
+      "test_premarket_label_is_entry_open_to_fifth_session_close",
+      "test_regular_session_excludes_current_daily_bar_and_derivatives",
+      "test_regular_session_context_obeys_symbol_feature_cutoff",
+      "test_regular_session_label_starts_at_next_eligible_open",
+      "test_after_hours_requires_proven_current_bar_availability",
+      "test_after_hours_label_starts_at_next_eligible_open",
+      "test_unix_normalization_preserves_the_decision_instant",
+      "test_outcome_market_date_uses_new_york_date_when_utc_date_differs",
+      "test_builder_event_day_uses_new_york_date_across_dst_boundary",
+      "test_market_date_helpers_are_deterministic_but_not_availability_proof",
+      "test_weekend_and_holiday_do_not_create_fictional_market_bars",
+      "test_official_early_close_ends_regular_session_at_1300_eastern",
+      "test_stale_symbol_bar_fails_closed",
+      "test_missing_required_spy_and_regime_context_fails_closed",
+      "test_stale_spy_and_regime_context_fails_closed",
+      "test_missing_required_entry_open_fails_closed",
+      "test_contract_rejects_feature_source_after_cutoff",
+      "test_missing_forward_price_rejects_row",
+      "test_premarket_split_requires_point_in_time_action_availability",
+      "test_split_in_forward_horizon_is_adjusted_and_provenanced",
+      "test_new_listing_with_insufficient_history_fails_closed",
+      "test_ticker_change_without_point_in_time_identity_mapping_fails_closed",
+      "test_delisting_or_missing_terminal_price_fails_closed",
+      "test_market_calendar_safe_basics_cover_premarket_holiday_weekend_and_dst",
+      "test_load_market_history_keeps_daily_date_but_does_not_claim_availability",
+      "test_unix_normalization_accepts_supported_epoch_units",
+      "test_unix_normalization_rejects_nonfinite_impossible_or_ambiguous_values",
+      "test_regular_session_boundary_has_v4_timing_and_provenance"
+    ],
+    "tests/test_alpha_atlas_v4_track_b_workflow_order.py": [
+      "test_v4_workflow_orders_build_validate_canonicalize_clean_and_feature_store",
+      "test_workflow_freezes_split_plan_and_controls_insufficient_coverage",
+      "test_cleaner_consumes_only_declared_canonical_output",
+      "test_paths_are_run_scoped_and_do_not_reference_former_cleaner_input",
+      "test_canonical_validation_fails_closed",
+      "test_failure_summary_is_sanitized_and_recommends_canonicalization",
+      "test_upload_keeps_canonical_evidence_and_failure_summary_on_failure",
+      "test_builder_has_optimized_timeout_and_performance_telemetry",
+      "test_v2_production_boundary_and_v4_no_promotion_are_unchanged"
+    ],
+    "tests/test_alpha_atlas_v4_valuation_coverage.py": [
+      "test_confirmed_missing_pattern_and_complete_recovery_preserve_rows",
+      "test_partial_empty_wrong_semantics_and_tampering_fail_closed",
+      "test_access_failures_remain_distinguishable"
+    ],
+    "tests/test_alpha_atlas_v4_weighting_experiment.py": [
+      "test_registered_two_arm_execution_reproduces_baseline_and_preserves_artifacts",
+      "test_registration_hash_and_missing_fold_fail_closed"
+    ],
+    "tests/test_alpha_atlas_v4_weighting_fill_evidence.py": [
+      "test_policy_serialization_training_only_matrix_identity_and_no_holdout",
+      "test_ambiguous_policy_fails_closed",
+      "test_corrected_state_mutation_fails"
+    ],
+    "tests/test_alpha_atlas_v4_weighting_model_reload.py": [
+      "test_explicit_mapping_save_load_and_named_reordering",
+      "test_loader_rejects_missing_duplicate_or_dimensionally_wrong_mapping",
+      "test_legacy_valid_ten_feature_artifact_still_loads",
+      "test_no_fit_replay_uses_exact_captured_fold_fill_policy"
+    ],
+    "tests/test_audit_massive_historical_entitlement.py": [
+      "test_dry_run_is_deterministic_and_performs_no_requests",
+      "test_hard_request_and_byte_caps_are_enforced",
+      "test_successful_probe_is_bounded_and_sanitized",
+      "test_error_classifications_are_distinct",
+      "test_retry_limit_and_rate_limit_classification",
+      "test_timeout_classification_obeys_retry_limit",
+      "test_storage_estimates_use_stable_formulas_and_order",
+      "test_retry_never_exceeds_global_request_cap",
+      "test_byte_cap_stops_oversized_response_without_counting_download",
+      "test_execute_without_credentials_makes_no_request",
+      "test_committed_inventory_json_is_deterministic_and_sanitized"
+    ],
+    "tests/test_autofill_daily_report_script.py": [
+      "test_build_daily_report_markdown_includes_core_sections"
+    ],
+    "tests/test_backtest_challenger_suite.py": [
+      "test_date_block_bootstrap_is_deterministic_and_conservative",
+      "test_pareto_frontier_retains_tradeoffs_and_drops_dominated_candidate",
+      "test_backtest_challenger_suite_scores_every_model_with_gates_and_benchmarks",
+      "test_backtest_challenger_suite_rehydrates_derived_app_signal_features",
+      "test_candidate_usage_scope_and_gate_fields_keep_ranking_out_of_promotion",
+      "test_cross_sectional_economics_do_not_pseudo_compound_and_fail_closed",
+      "test_economic_metrics_are_duplicate_and_order_invariant",
+      "test_date_local_ranking_is_primary_and_costs_are_position_based"
+    ],
+    "tests/test_challenger_shadow.py": [
+      "test_promising_shadow_candidates_require_gates_and_no_routing",
+      "test_log_challenger_shadow_decisions_never_enables_routing"
+    ],
+    "tests/test_check_massive_flatfiles_env.py": [
+      "test_load_massive_flatfiles_env_uses_safe_defaults_and_redacts_secret_state",
+      "test_load_massive_flatfiles_env_reports_missing_credentials",
+      "test_build_aws_cli_command_uses_endpoint_bucket_and_prefix"
+    ],
+    "tests/test_clean_training_snapshot.py": [
+      "test_clean_training_snapshot_rejects_stale_unadjusted_schema",
+      "test_clean_training_snapshot_rejects_raw_v4_before_canonicalization",
+      "test_cleaner_rejects_deprecated_prior_state_model_feature",
+      "test_clean_training_snapshot_drops_bad_rows_and_writes_quality_outputs"
+    ],
+    "tests/test_corporate_action_normalization.py": [
+      "test_ctnt_reverse_split_adjusts_price_volume_and_return",
+      "test_forward_split_and_multiple_factors_compose",
+      "test_stock_dividend_with_explicit_ratio_uses_same_share_basis_math",
+      "test_future_split_normalizes_label_but_cannot_change_features",
+      "test_split_on_prediction_date_is_effective_for_feature_history",
+      "test_ctnt_boundary_recomputes_canonical_features_before_emission",
+      "test_split_cache_sort_and_hash_are_deterministic",
+      "test_massive_split_fetch_supports_next_url_pagination",
+      "test_track_b_materializes_splits_before_canonical_rows"
+    ],
+    "tests/test_day10_threshold_selection.py": [
+      "test_average_optional_return_handles_missing_massive_return_1d",
+      "test_chronological_training_periods_are_disjoint_and_leave_final_test_untouched",
+      "test_chronological_training_periods_allocate_whole_dense_event_dates",
+      "test_future_labels_outcomes_and_realized_returns_are_never_features",
+      "test_feature_selection_prefers_massive_lagged_technical_and_relative_features",
+      "test_threshold_search_uses_track_b_profit_grid_and_records_big_loss_guardrail",
+      "test_threshold_selection_keeps_current_threshold_when_support_is_too_thin",
+      "test_flat_optimum_prefers_broad_plateau_over_isolated_peak"
+    ],
+    "tests/test_day11_big_loss_penalty.py": [
+      "test_decide_blocks_candidate_big_loss_false_positive_when_production_has_zero",
+      "test_decide_keeps_zero_big_loss_candidate_eligible",
+      "test_stored_cmi_regression_example_remains_a_hard_promotion_block",
+      "test_decide_blocks_symbol_or_date_concentrated_candidate_utility",
+      "test_decide_blocks_candidate_requiring_feature_risk_review",
+      "test_production_promotion_requires_every_conservative_gate",
+      "test_candidate_behavior_labels_high_utility_selective_candidate"
+    ],
+    "tests/test_day11_canonical_v2_regression.py": [
+      "test_canonical_v2_requires_complete_corporate_action_evidence",
+      "test_lineage_matching_binds_artifacts_and_holdout_to_same_split_hash",
+      "test_asof_return_names_need_manifest_proof_and_future_names_stay_blocked",
+      "test_value_leakage_audit_remains_a_hard_failure"
+    ],
+    "tests/test_day11_clone_walk_forward.py": [
+      "test_no_op_clone_summary_marks_nearly_identical_predictions_as_clone",
+      "test_no_op_clone_summary_allows_materially_different_predictions",
+      "test_walk_forward_consistency_requires_multiple_passing_windows",
+      "test_walk_forward_consistency_passes_when_all_evaluated_windows_pass",
+      "test_walk_forward_validation_splits_dataframe_windows"
+    ],
+    "tests/test_day11_phase1_certification.py": [
+      "test_future_feature_leakage_audit_rejects_label_and_realized_features",
+      "test_future_feature_leakage_audit_rejects_value_matched_return_feature",
+      "test_future_feature_leakage_audit_rejects_unlagged_return_5d_feature",
+      "test_feature_leakage_value_audit_exposes_value_checks",
+      "test_feature_availability_report_counts_nulls_and_fill_rate",
+      "test_training_source_report_requires_massive_manifest_and_leakage_guard",
+      "test_training_source_report_rejects_legacy_track_b_snapshot",
+      "test_phase_1_certification_reports_all_required_checks",
+      "test_phase_1_gate_warns_when_production_raw_price_drives_positive_rows"
+    ],
+    "tests/test_day11_report_expansion.py": [
+      "test_prediction_error_examples_include_threshold_overlap_and_symbol_date_rows",
+      "test_comparison_scope_report_marks_narrow_or_incompatible_comparison_invalid",
+      "test_invalid_default_filled_production_status_is_not_promotion_eligible",
+      "test_segmented_feature_coverage_does_not_fail_market_features_for_sparse_echo",
+      "test_feature_name_value_audit_allows_lagged_returns_but_reports_production_future_like_schema",
+      "test_feature_name_value_audit_allows_asof_market_returns_only_with_manifest_proof",
+      "test_promotion_decision_labels_promote_hold_watch_and_no_op_clone",
+      "test_threshold_optimizer_selects_best_guardrailed_utility_threshold",
+      "test_threshold_optimizer_keeps_current_threshold_when_support_is_too_thin",
+      "test_threshold_support_never_substitutes_total_big_gain_rows_for_selected_trades",
+      "test_flat_optimum_keeps_current_threshold_inside_near_optimal_plateau",
+      "test_paired_date_bootstrap_requires_positive_candidate_utility_delta",
+      "test_threshold_guardrails_reject_too_few_positive_predictions",
+      "test_threshold_guardrails_reject_symbol_and_date_concentration",
+      "test_threshold_stability_rejects_one_lucky_threshold_window",
+      "test_feature_risk_audit_flags_raw_price_dominating_positive_predictions"
+    ],
+    "tests/test_day11_scoring_lanes.py": [
+      "test_ranking_lane_requires_top_k_return_objective_drawdown_and_big_loss_rate",
+      "test_ranking_lane_passes_only_when_ranking_metrics_beat_or_match_production_risk"
+    ],
+    "tests/test_day12_materialize_outcomes_script.py": [
+      "test_select_visible_rows_prefers_evaluated_rows_and_returns_list_slice",
+      "test_select_visible_rows_falls_back_to_recent_raw_rows",
+      "test_massive_preferred_history_uses_massive_before_yfinance",
+      "test_day12_materializer_uses_history_cache_for_repeated_symbol_date"
+    ],
+    "tests/test_day13_calibration_report_script.py": [
+      "test_calibration_summary_computes_brier_and_bins",
+      "test_calibration_rows_from_events_skips_non_mature_events",
+      "test_history_preload_filters_ineligible_calibration_events",
+      "test_calibration_summary_recommends_slope_adjustment_when_overconfident",
+      "test_calibration_summary_reports_effective_calibrated_brier_for_underconfident_predictions",
+      "test_calibration_rows_exclude_null_probability_and_quote_only",
+      "test_mixed_decision_warning_uses_all_scanned_types",
+      "test_horizon_isolation_excludes_mismatch_and_unknown",
+      "test_signal_completeness_requires_finite_meaningful_features",
+      "test_day13_massive_first_outcome_and_diagnostics",
+      "test_day13_outcome_falls_back_to_yfinance_with_diagnostics"
+    ],
+    "tests/test_day13_recalibrate_script.py": [
+      "test_build_recalibration_plan_applies_bounded_intercept_delta_when_rollout_enabled",
+      "test_build_recalibration_plan_skips_when_rows_below_threshold",
+      "test_build_recalibration_plan_applies_bounded_slope_delta_when_rollout_enabled",
+      "test_build_recalibration_plan_includes_effective_brier_and_defaults_to_canary",
+      "test_recalibration_plan_is_horizon_specific_and_keeps_provider_diagnostics"
+    ],
+    "tests/test_day14_generate_daily_report_script.py": [
+      "test_build_report_text_prefills_known_metrics_and_keeps_takeaway_placeholders",
+      "test_build_report_text_handles_missing_data_with_warnings_and_na"
+    ],
+    "tests/test_day1_refresh_artifact_script.py": [
+      "test_build_day1_commands_uses_absolute_script_paths",
+      "test_existing_model_version_reads_candidate_version"
+    ],
+    "tests/test_decision_log_export.py": [
+      "test_unbounded_export_crosses_old_boundary",
+      "test_verified_seed_bootstrap_then_unchanged_and_growth",
+      "test_changed_historical_byte_fails_for_same_or_longer_source",
+      "test_truncated_source_and_decreased_record_count_fail",
+      "test_missing_or_corrupt_checkpoint_fails",
+      "test_interrupted_stream_does_not_advance_and_atomic_commit_does",
+      "test_generator_fails_if_snapshot_is_truncated_after_analysis",
+      "test_checkpoint_write_failure_preserves_previous",
+      "test_concurrent_commits_are_monotonic",
+      "test_duplicate_audit_distinguishes_exact_repeats_and_conflicts",
+      "test_duplicate_audit_normalizes_json_but_not_repeated_observations"
+    ],
+    "tests/test_decision_snapshot_and_loop_scripts.py": [
+      "test_decision_snapshot_structure_valid",
+      "test_decision_logger_writes_snapshot",
+      "test_day8_builder_skips_immature_rows",
+      "test_day8_builder_outputs_labeled_rows_with_snapshot_fields",
+      "test_day8_builder_backward_compatible_without_snapshot",
+      "test_day8_symbol_quality_filter_normalizes_and_rejects",
+      "test_day8_symbol_quality_filter_uses_bad_symbol_cache",
+      "test_day8_records_yfinance_failures_in_bad_symbol_cache",
+      "test_day10_uses_return_buckets_for_gain_target",
+      "test_day11_return_bins_drive_gain_evaluation",
+      "test_day10_bucket_sample_weights_prioritize_tail_outcomes",
+      "test_day11_bucket_signal_rates_track_big_loss_and_big_gain",
+      "test_day11_threshold_and_ranking_search_track_capped_top_k_returns",
+      "test_day11_equal_weight_benchmark_groups_events_before_compounding",
+      "test_day10_candidate_trainer_fails_if_rows_below_min",
+      "test_day10_prepares_fallback_numeric_features_when_snapshot_features_missing",
+      "test_day10_keeps_persisted_app_signal_features_for_backtests",
+      "test_day10_trains_when_feature_columns_exist",
+      "test_day10_keeps_default_threshold_when_support_is_insufficient",
+      "test_day10_trains_with_sparse_feature_columns_no_complete_raw_rows",
+      "test_day11_compare_detects_profit_aware_win_and_loss",
+      "test_day11_compare_blocks_worse_tail_bucket_behavior",
+      "test_day11_profit_utility_promotes_high_precision_candidate",
+      "test_day11_compare_handles_missing_model_file_gracefully",
+      "test_day14_promotion_only_runs_when_allowed",
+      "test_model_probability_event_serializes_consistent_forecast_horizon",
+      "test_logger_resolves_legacy_model_horizon_but_does_not_label_rule_row"
+    ],
+    "tests/test_deterministic_advisor.py": [
+      "test_predict_quick_decision_uses_builtin_fallback_when_artifact_missing",
+      "test_predict_quick_decision_returns_structured_payload",
+      "test_predict_quick_decision_rationale_uses_loaded_alpha_atlas_version",
+      "test_predict_quick_decision_rejects_fully_unavailable_features",
+      "test_predict_portfolio_position_returns_hold_when_context_missing",
+      "test_predict_portfolio_position_can_return_sell_on_weak_prob_and_profit",
+      "test_predict_quick_decision_supports_threshold_overrides",
+      "test_predict_portfolio_position_supports_threshold_overrides",
+      "test_predict_quick_decision_applies_probability_calibration",
+      "test_probability_calibration_canary_rollout_does_not_apply_at_zero_percent",
+      "test_predict_quick_decision_respects_rollout_controls",
+      "test_predict_shadow_decision_returns_payload_even_when_rollout_blocks",
+      "test_predict_portfolio_position_uses_shadow_in_rollout_dry_run",
+      "test_predict_portfolio_position_supports_separate_rollout_percentage",
+      "test_prediction_includes_embedded_forecast_horizon_without_changing_probability",
+      "test_forecast_identity_comes_from_inference_and_survives_portfolio_adjustment",
+      "test_quote_only_inference_is_explicitly_ineligible",
+      "test_evidence_serialization_failure_preserves_user_recommendation",
+      "test_unknown_model_version_cannot_qualify_from_day1_schema"
+    ],
+    "tests/test_deterministic_model.py": [
+      "test_engineer_features_creates_expected_columns",
+      "test_attach_labels_and_training_matrix_produce_rows",
+      "test_train_logistic_baseline_is_deterministic_and_predicts_probabilities",
+      "test_fit_probability_calibration_improves_brier_or_retains_identity",
+      "test_fit_probability_calibration_retains_identity_for_single_class_period"
+    ],
+    "tests/test_flat_feature_store_script.py": [
+      "test_materialize_flat_feature_store_writes_manifest_splits_and_partitions"
+    ],
+    "tests/test_forecast_horizon.py": [
+      "test_explicit_artifact_forecast_horizon_resolves",
+      "test_artifact_horizon_days_resolves",
+      "test_true_one_day_artifact_resolves",
+      "test_proven_legacy_model_contract_resolves_to_five_days",
+      "test_unknown_and_malformed_horizons_fail_safe"
+    ],
+    "tests/test_gate_check_script.py": [
+      "test_portfolio_gate_accepts_calibration_rows_as_5d_evidence",
+      "test_quick_75_to_100_gate_waits_for_60_5d_evidence_rows",
+      "test_quick_75_to_100_gate_accepts_calibration_rows_as_5d_evidence",
+      "test_quick_10_to_25_gate_requires_current_10_percent",
+      "test_quick_25_to_50_gate_passes_with_current_25_percent",
+      "test_portfolio_10_to_25_gate_passes_with_current_10_percent",
+      "test_portfolio_25_to_50_gate_requires_current_25_percent"
+    ],
+    "tests/test_historical_validation.py": [
+      "test_dataset_manifest_checksum_is_reproducible_and_auditable",
+      "test_validation_metrics_include_calibration_friction_churn_and_data_quality",
+      "test_promotion_gates_block_low_sample_unsafe_or_unreviewed_candidates",
+      "test_historical_report_promotes_only_when_all_blocking_gates_pass",
+      "test_invalid_probability_cannot_be_reinterpreted_as_percentage_or_clipped"
+    ],
+    "tests/test_historical_validation_api.py": [
+      "test_historical_validation_endpoint_requires_ops_token",
+      "test_historical_validation_endpoint_returns_report_and_model_health_summary",
+      "test_historical_validation_endpoint_reports_missing_artifact"
+    ],
+    "tests/test_ingest_massive_flatfiles_script.py": [
+      "test_dated_ingest_dir_sanitizes_prefix_into_immutable_date_tree",
+      "test_ingest_massive_flatfiles_dry_run_writes_redacted_manifest",
+      "test_ingest_massive_flatfiles_refuses_existing_destination",
+      "test_build_sync_command_uses_massive_endpoint_bucket_and_no_secret_values",
+      "test_build_subprocess_env_maps_massive_secrets_to_aws_client_vars"
+    ],
+    "tests/test_inspect_historical_coverage_evidence.py": [
+      "test_source_run_mismatches_fail",
+      "test_artifact_metadata_mismatches_fail",
+      "test_download_digest_is_mandatory",
+      "test_unsafe_member_paths_are_rejected",
+      "test_links_and_case_ambiguous_names_are_rejected",
+      "test_encrypted_and_unsupported_compression_members_are_rejected",
+      "test_missing_exact_top_level_report_fails",
+      "test_reports_are_preserved_and_rendered_as_literal_fenced_text",
+      "test_manual_workflow_uses_builtin_token_and_never_runs_diagnostics"
+    ],
+    "tests/test_investor_profile_api.py": [
+      "test_investor_profile_requires_authentication",
+      "test_get_investor_profile_creates_incomplete_profile_with_safe_effective_defaults",
+      "test_update_investor_profile_normalizes_values_completes_profile_and_records_revision",
+      "test_update_investor_profile_rejects_invalid_and_unknown_fields",
+      "test_update_investor_profile_requires_current_version_and_returns_latest_profile",
+      "test_no_op_profile_update_does_not_increment_version_or_add_revision",
+      "test_profile_revisions_are_isolated_to_authenticated_user",
+      "test_incomplete_profile_softens_portfolio_buy_and_exposes_policy_trace",
+      "test_completed_aggressive_profile_can_preserve_portfolio_buy",
+      "test_authenticated_quick_ask_uses_shared_personalization_contract",
+      "test_model_health_reports_profile_counts_and_policy_metrics",
+      "test_revision_history_prunes_records_outside_configured_retention",
+      "test_portfolio_aggregates_duplicate_sectors_with_partial_holdings",
+      "test_quick_ask_uses_rest_snapshot_and_only_portfolio_registers_stream_demand",
+      "test_market_stream_health_requires_auth_and_returns_shadow_status"
+    ],
+    "tests/test_kaii_trade_condition_evaluation.py": [
+      "test_mixed_conditions_use_restrictive_no_and_keep_scopes_separate",
+      "test_unknown_condition_fails_closed_without_overriding_known_rule",
+      "test_saved_january_scope_explains_ohlc_only_under_current_rules",
+      "test_february_full_day_query_is_narrow_and_does_not_repeat_regular_session",
+      "test_february_formatter_distinguishes_returned_trades_from_complete_empty_response",
+      "test_support_packet_retains_source_hashes_and_provider_questions",
+      "test_workflow_module_entrypoint_prepares_complete_packet_without_pythonpath",
+      "test_manual_workflow_is_pinned_and_does_not_rerun_identity_diagnostics"
+    ],
+    "tests/test_live_market.py": [
+      "test_live_quote_resolver_prefers_fresh_stream_state",
+      "test_live_quote_resolver_uses_rest_when_stream_is_stale",
+      "test_controlled_trigger_debounces_then_deduplicates_recommendation_state",
+      "test_controlled_trigger_hysteresis_after_hours_cooldown_and_emergency_switch",
+      "test_sse_encoding_sets_event_id_retry_and_compact_json"
+    ],
+    "tests/test_live_quote_reliability_repairs.py": [
+      "test_unusable_newer_trade_cannot_hide_healthy_other_channel",
+      "test_stale_tie_is_filtered_before_legacy_channel_priority",
+      "test_newest_eligible_price_event_wins_independently_of_receipt",
+      "test_invalid_stream_prices_use_rest_without_becoming_live",
+      "test_invalid_rest_prices_remain_unavailable_even_if_provider_claims_fresh",
+      "test_untrusted_rest_timestamps_never_establish_freshness",
+      "test_rest_age_is_recomputed_on_each_resolution_without_mutating_payload",
+      "test_price_time_and_current_market_context_remain_explicit_in_each_session",
+      "test_session_or_exchange_date_transition_invalidates_previous_context",
+      "test_daily_close_cannot_become_live_from_recent_ticker_timestamp",
+      "test_trade_only_recovery_keeps_actual_price_provenance_and_no_invented_nbbo",
+      "test_recovery_uses_selected_trade_time_and_not_quote_container_time",
+      "test_recovery_missing_actual_price_timestamp_remains_stale",
+      "test_crossed_quote_does_not_hide_healthy_trade",
+      "test_invalid_nbbo_component_does_not_confer_eligibility_on_positive_midpoint",
+      "test_receipt_time_cannot_make_unknown_stream_price_time_fresh",
+      "test_future_stream_price_timestamp_is_stale_and_cannot_mask_current_aggregate",
+      "test_invalid_fresh_stream_data_can_transition_to_null_without_inventing_price",
+      "test_stateless_resolver_does_not_create_global_monotonic_price_memory"
+    ],
+    "tests/test_live_sse_reliability_repairs.py": [
+      "test_older_observation_retains_newer_price_and_incoming_diagnostics",
+      "test_newer_valid_observation_delivers_in_either_direction_and_price_direction",
+      "test_equal_timestamp_ambiguous_changed_price_fails_closed_until_newer_event",
+      "test_equal_timestamp_same_price_source_and_quality_changes_are_deliverable",
+      "test_untrusted_event_time_cannot_establish_newer_observation",
+      "test_unavailable_or_invalid_price_retains_numeric_value_with_unavailability_diagnostic",
+      "test_initial_unavailable_quote_is_delivered_without_creating_valid_ordering_memory",
+      "test_initial_untrusted_timestamp_is_not_an_ordering_watermark",
+      "test_session_boundary_preserves_last_known_until_fresh_context_then_resets",
+      "test_delivery_fingerprint_ignores_clock_age_ids_and_receipt_but_tracks_meaningful_fields",
+      "test_provider_health_requires_current_timestamped_worker_schema",
+      "test_unverified_or_stale_provider_health_is_unknown",
+      "test_actual_sse_same_event_id_status_only_null_updates_cleanup_and_no_advice",
+      "test_actual_sse_preserves_controlled_minute_bar_trigger_and_event_name",
+      "test_actual_sse_health_read_budget_one_per_heartbeat_and_never_browser_inferred",
+      "test_actual_sse_uses_post_resolution_clock_for_new_market_observations",
+      "test_api_quote_is_stateless_and_does_not_inherit_sse_history",
+      "test_initial_enrichment_metadata_uses_existing_quote_and_fails_closed_without_time"
+    ],
+    "tests/test_live_ui.py": [
+      "test_home_quick_ask_uses_rest_without_live_status_noise_and_keeps_profile_adjustment_ui",
+      "test_market_cards_format_index_levels_and_usd_instruments_with_absolute_change",
+      "test_portfolio_has_live_price_pnl_reconnect_and_controlled_refresh_ui"
+    ],
+    "tests/test_market_data_providers.py": [
+      "test_success_snapshot_normalizes_nbbo_trade_timestamps_and_price_selection",
+      "test_partial_snapshot_uses_minute_close_and_marks_incomplete_nbbo",
+      "test_stale_snapshot_is_never_labeled_live_by_market_data_service_contract",
+      "test_http_errors_map_forbidden_and_rate_limit_with_backoff",
+      "test_aggregate_contract_is_split_adjusted_and_second_rest_is_explicitly_unsupported",
+      "test_exchange_calendar_handles_holiday_weekend_and_daylight_saving_sessions",
+      "test_normalized_snapshot_payload_is_reproducible_and_cache_avoids_duplicate_calls",
+      "test_endpoint_coverage_uses_documented_massive_rest_paths",
+      "test_corporate_action_adjustment_factors_are_preserved_without_double_adjusting_bars",
+      "test_normalized_fallback_with_old_timestamp_is_stale"
+    ],
+    "tests/test_market_data_service.py": [
+      "test_get_quote_uses_runtime_finnhub_key",
+      "test_get_quote_uses_finnhub_token_alias",
+      "test_get_quote_falls_back_to_yfinance_without_finnhub_key",
+      "test_get_market_indices_prefers_finnhub_quote_data",
+      "test_market_symbols_bypass_massive_stock_snapshots",
+      "test_get_quote_stops_yfinance_retries_on_rate_limit",
+      "test_get_signal_uses_recent_history_when_quote_missing",
+      "test_get_signal_still_skips_when_quote_and_recent_history_missing",
+      "test_get_market_indices_uses_quote_when_history_rate_limited",
+      "test_get_market_indices_never_substitutes_demo_values_for_failed_quotes",
+      "test_get_market_indices_accepts_valid_quote_marked_stale_by_trading_threshold",
+      "test_get_market_indices_rejects_quote_older_than_four_days_and_isolates_exceptions",
+      "test_get_quote_uses_massive_primary_when_configured",
+      "test_get_quote_uses_massive_minute_trade_when_day_close_zero",
+      "test_get_quote_falls_back_to_finnhub_when_massive_unavailable",
+      "test_get_stable_watchlist_updates_score_and_transparency",
+      "test_get_wells_picks_replaces_non_qualifying_stocks",
+      "test_get_company_snapshot_uses_backoff_after_rate_limit",
+      "test_get_company_snapshot_skips_placeholder_news",
+      "test_get_quote_uses_twelve_data_when_massive_and_finnhub_unavailable",
+      "test_get_quote_fallback_diagnostics_include_twelve_data_fields",
+      "test_get_quote_caches_finnhub_403_per_symbol",
+      "test_get_quote_applies_twelve_data_rate_limit_backoff",
+      "test_get_hot_momentum_buys_uses_deterministic_scores_when_enabled",
+      "test_get_hot_momentum_buys_falls_back_when_deterministic_disabled",
+      "test_get_hot_momentum_buys_strips_deterministic_boilerplate_rationale",
+      "test_get_hot_momentum_buys_uses_shadow_decision_when_rollout_dry_run",
+      "test_get_hot_momentum_buys_labels_score_basis_and_avoids_static_score_floor",
+      "test_get_hot_momentum_buys_exposes_live_signal_score_basis",
+      "test_get_hot_momentum_buys_does_not_let_hold_model_empty_rule_candidates",
+      "test_dynamic_hot_momentum_candidates_reads_yahoo_screeners",
+      "test_get_breakout_radar_includes_dynamic_early_breakout_scanner_names",
+      "test_get_breakout_radar_includes_recent_notification_seed_symbols",
+      "test_get_hot_momentum_buys_uses_curated_seed_when_live_score_is_missing",
+      "test_get_hot_momentum_buys_includes_apld_and_oklo",
+      "test_get_hot_momentum_buys_enforces_score_floor_when_market_not_down",
+      "test_get_signal_can_skip_company_snapshot",
+      "test_get_price_history_prefers_split_adjusted_massive_bars",
+      "test_massive_close_series_drives_normalized_technical_indicators",
+      "test_market_data_service_does_not_label_stale_massive_daily_close_live",
+      "test_stable_watchlist_keeps_company_transparency_when_quote_signal_is_unavailable",
+      "test_hot_momentum_keeps_ranked_seed_fallback_when_live_data_is_unavailable",
+      "test_get_quote_single_flights_concurrent_cache_misses",
+      "test_get_signal_single_flights_concurrent_cache_misses",
+      "test_actionable_lists_hard_gate_recommendation_and_price",
+      "test_quality_swing_buy_can_qualify_without_eight_percent_move",
+      "test_breakout_discovers_at_three_percent_and_requires_snapshot",
+      "test_relative_volume_materially_increases_breakout_score"
+    ],
+    "tests/test_market_stream.py": [
+      "test_parser_normalizes_all_subscribed_event_types",
+      "test_parser_normalizes_quote_and_trade_scalar_conditions",
+      "test_parser_preserves_quote_and_trade_list_conditions",
+      "test_parser_defaults_missing_quote_and_trade_conditions_to_empty_lists",
+      "test_worker_does_not_raise_type_error_for_scalar_conditions",
+      "test_parser_rejects_malformed_unknown_and_wildcard_events",
+      "test_authentication_acknowledgement_is_required",
+      "test_status_frames_update_worker_heartbeat_timestamp",
+      "test_subscription_manager_reference_counts_caps_and_forbids_wildcards",
+      "test_reconcile_subscribes_unsubscribes_and_restores_actual_after_reconnect",
+      "test_duplicate_out_of_order_gap_coalescing_and_rest_recovery",
+      "test_sequence_gap_recovery_is_queued_deduped_and_does_not_block_processing",
+      "test_redis_ttl_and_abandoned_browser_demand_expire",
+      "test_shadow_comparison_records_discrepancy_without_changing_rest_consumers",
+      "test_worker_config_defaults_to_disabled_shadow_and_bounded_budget",
+      "test_load_at_symbol_budget_keeps_state_and_lag_bounded",
+      "test_subscription_acknowledgement_is_checked_when_enabled",
+      "test_redis_repository_uses_versioned_keys_ttl_pubsub_and_demand_expiry",
+      "test_disconnect_marks_stale_recovers_from_rest_and_enters_backoff",
+      "test_worker_health_exposes_connection_diagnostics_without_credentials",
+      "test_reconnect_backoff_caps_attempt_before_float_overflow",
+      "test_worker_lifecycle_metadata_stable_unique_utc_and_secret_free",
+      "test_worker_source_revision_validated_once_without_affecting_processing",
+      "test_worker_reconnect_keeps_lifecycle_but_changes_connection_epoch",
+      "test_stream_startup_passes_only_render_commit_metadata",
+      "test_worker_lifecycle_timestamp_normalizes_timezone_to_utc"
+    ],
+    "tests/test_massive_baseline_model.py": [
+      "test_massive_baseline_trains_from_cleaned_inputs_and_excludes_unsafe_features",
+      "test_duplicate_weights_are_inverse_group_counts",
+      "test_day10_cleaned_mode_builds_candidate_market_no_echo_v1",
+      "test_feature_policy_rejects_future_echo_and_endpoint_fields",
+      "test_massive_comparator_is_selected_but_legacy_default_fill_remains_diagnostic"
+    ],
+    "tests/test_massive_decision_training_rows.py": [
+      "test_build_training_rows_uses_only_asof_features_and_future_label",
+      "test_market_loader_hashes_each_source_file_once_and_reuses_row_identity",
+      "test_duplicate_requests_reuse_selected_rows_and_canonical_lineage",
+      "test_build_training_rows_adds_phase_1_technical_features",
+      "test_row_update_has_no_undefined_aligned_return_temporaries",
+      "test_build_training_rows_adds_symbol_signal_history_counts",
+      "test_write_rows_creates_reproducible_join_manifest",
+      "test_load_market_history_normalizes_massive_nanosecond_window_start",
+      "test_load_market_history_filters_to_decision_symbols_and_date_window",
+      "test_load_market_history_skips_out_of_window_dated_paths"
+    ],
+    "tests/test_model_metadata.py": [
+      "test_artifact_metadata_round_trip"
+    ],
+    "tests/test_moneybot_package_init.py": [
+      "test_importing_service_module_does_not_import_app_factory",
+      "test_package_create_app_lazy_export_still_works"
+    ],
+    "tests/test_next_generation_challengers.py": [
+      "test_generates_five_distinct_research_only_families",
+      "test_generation_refuses_invalid_comparison"
+    ],
+    "tests/test_offline_pipeline_smoke.py": [
+      "test_massive_offline_training_pipeline_smoke"
+    ],
+    "tests/test_ops_reliability.py": [
+      "test_newest_limit_counts_blank_and_malformed_lines",
+      "test_large_no_eligible_log_preserves_scan_cap_and_never_downloads",
+      "test_projection_preserves_calibration_math_and_all_diagnostics",
+      "test_provider_failures_preserve_last_good_calibration",
+      "test_cache_reuses_history_extends_older_ranges_and_bounds_memory",
+      "test_invalid_prices_are_not_calibration_observations",
+      "test_atomic_write_failure_preserves_previous_artifact",
+      "test_subprocess_exit_and_signal_diagnostics",
+      "test_subprocess_output_is_bounded",
+      "test_timeout_kills_descendant_and_releases_lock",
+      "test_shared_lock_blocks_concurrent_daily_and_weekly",
+      "test_duplicate_receipts_include_failures_and_new_key_can_recover",
+      "test_missing_fresh_status_cannot_claim_success",
+      "test_daily_calibration_failure_preserves_independent_results_and_skips_dependents",
+      "test_weekly_propagates_daily_failed_stage_and_skips_validation",
+      "test_scalar_outcome_cache_survives_scan_expansion",
+      "test_interrupted_receipt_does_not_execute_again",
+      "test_worker_death_keeps_execution_locked_until_supervisor_deadline",
+      "test_weekly_validation_gate_conclusion",
+      "test_abrupt_exit_after_partial_success_status_is_not_success",
+      "test_evicted_preloaded_history_keeps_original_full_range",
+      "test_nested_timeout_cleans_tree_before_independent_stage",
+      "test_execution_lock_covers_nested_descendant_cleanup",
+      "test_outer_deadline_cleans_nested_sessions_even_after_worker_death",
+      "test_daily_cleanup_failure_aborts_independent_stages",
+      "test_api_cleanup_failure_is_explicit_and_not_replayed",
+      "test_early_wrapper_exit_adopts_and_cleans_orphans",
+      "test_unconfirmed_cleanup_keeps_fence_until_watchdog_cleans",
+      "test_pidfd_signals_only_matching_process_identity",
+      "test_cleanup_does_not_trust_empty_proc_snapshot",
+      "test_weekly_report_operational_failure_never_becomes_gate_success",
+      "test_weekly_blocked_report_status_survives_idempotency_replay"
+    ],
+    "tests/test_outcome_history_provider.py": [
+      "test_normalized_start_timestamp_uses_massive_without_fallback",
+      "test_legacy_timestamp_aliases_still_use_massive",
+      "test_empty_massive_response_falls_back_with_diagnostics",
+      "test_malformed_massive_bars_fall_back_with_parse_diagnostics",
+      "test_massive_exception_is_visible_and_nonfatal",
+      "test_numeric_history_timestamp_units_preserve_session",
+      "test_provider_diagnostics_do_not_grow_with_symbol_universe"
+    ],
+    "tests/test_outcome_tracking.py": [
+      "test_normalize_action_reads_recommendation_and_advice",
+      "test_classify_outcome_handles_positive_and_negative_actions",
+      "test_summarize_outcome_rows_reports_accuracy_and_average_returns",
+      "test_close_values_handles_dataframe_close_column",
+      "test_evaluate_decision_events_builds_rows_with_outcomes",
+      "test_evaluate_decision_events_handles_lookup_errors_as_skipped",
+      "test_rows_with_horizon_return_keeps_horizons_separate",
+      "test_evaluate_decision_events_tracks_live_paper_pnl_fields",
+      "test_select_recent_unique_rows_collapses_same_day_duplicate_visible_decisions",
+      "test_summarize_paper_pnl_by_action_groups_recommendations",
+      "test_history_cache_calculates_5d_from_six_trading_closes_across_holiday",
+      "test_history_cache_includes_yahoo_exclusive_end_date_padding",
+      "test_history_cache_returns_none_for_insufficient_closes",
+      "test_history_cache_reuses_symbol_date_download_for_all_horizons_and_events",
+      "test_paper_path_extremes_include_zero_baseline_for_long_and_inverse",
+      "test_symbol_level_preload_downloads_once_per_symbol_and_spy_once",
+      "test_same_day_events_do_not_download_history"
+    ],
+    "tests/test_outcome_tracking_normalize_ts.py": [
+      "test_normalize_unix_ts_accepts_numeric_inputs",
+      "test_normalize_unix_ts_rejects_invalid_inputs"
+    ],
+    "tests/test_page6_report_script.py": [
+      "test_page6_report_script_writes_manifest_metrics_and_blocked_gates"
+    ],
+    "tests/test_portfolio_resolver_offline_investigation.py": [
+      "test_recent_receipt_does_not_refresh_old_event",
+      "test_regular_session_cutover_uses_event_age_at_15_seconds",
+      "test_event_time_wins_over_newer_receipt_and_price_channel_priority",
+      "test_newest_marked_stale_candidate_masks_older_healthy_candidate",
+      "test_equal_timestamp_recovery_quote_can_be_masked_by_stale_trade",
+      "test_trade_only_rest_recovery_price_is_not_used_as_quote_midpoint",
+      "test_rest_freshness_flags_are_trusted_without_recomputing_event_age",
+      "test_fallback_to_delayed_healthy_stream_can_regress_price_and_event_timestamp",
+      "test_pre_after_and_closed_thresholds_use_event_session",
+      "test_session_boundary_uses_event_session_not_current_session",
+      "test_stream_accepts_finite_nonpositive_price_as_live",
+      "test_snapshot_trade_precedence_differs_from_stream_freshest_event_selection",
+      "test_recent_ticker_updated_cannot_mark_stale_selected_price_as_fresh",
+      "test_selected_trade_with_missing_timestamp_has_unknown_freshness",
+      "test_outer_service_cache_recomputes_freshness_after_threshold",
+      "test_transport_retries_are_bounded_and_errors_negative_cached",
+      "test_forbidden_error_is_not_retried_and_is_negative_cached",
+      "test_unusable_success_snapshot_has_short_bounded_negative_cache",
+      "test_repeated_thin_resolution_shares_outer_cache_while_active_avoids_rest",
+      "test_independent_service_instances_do_not_share_cache",
+      "test_full_fallback_cascade_has_bounded_application_attempts_and_outer_cache"
+    ],
+    "tests/test_portfolio_ui_offline_investigation.py": [
+      "test_initial_watchlist_row_without_live_metadata_is_labelled_live_unknown",
+      "test_fresh_rest_without_stream_is_rendered_live_instead_of_rest_source",
+      "test_stale_rest_is_rendered_stale",
+      "test_stale_stream_with_fresh_rest_has_rest_fallback_label",
+      "test_fresh_aggregate_survives_old_trade_and_requires_no_rest",
+      "test_thin_symbol_old_trade_is_not_proof_of_provider_disconnect",
+      "test_provider_disconnected_health_is_not_included_in_ui_quote_status",
+      "test_connected_provider_with_no_symbol_event_is_still_not_known_to_ui",
+      "test_actual_sse_route_suppresses_same_id_fresh_to_stale_transition",
+      "test_browser_sse_error_keeps_price_and_row_label_without_rest_fetch",
+      "test_heartbeat_overwrites_stale_quote_banner_without_revalidating_rows",
+      "test_mixed_portfolio_partial_update_hides_other_rows_staleness",
+      "test_mixed_portfolio_full_batch_marks_banner_degraded",
+      "test_missing_quote_price_cannot_replace_last_known_value_or_row_metadata",
+      "test_sse_reconnect_heartbeat_recovers_banner_without_new_quotes",
+      "test_sse_error_then_heartbeat_then_fresh_quote_updates_retained_stale_row",
+      "test_restart_closes_old_eventsource_and_retains_scope_and_symbols",
+      "test_quote_updates_do_not_change_advice_or_schedule_ai_refresh",
+      "test_duplicate_portfolio_lots_still_aggregate_without_new_payload_fields",
+      "test_browser_connection_and_verified_provider_state_are_independent",
+      "test_unverified_or_expired_provider_health_is_unknown",
+      "test_provider_metadata_expires_locally_without_reusing_healthy_claim",
+      "test_provider_reconnect_recovery_needs_a_new_quote_to_restore_price_quality",
+      "test_missing_price_and_absent_last_known_value_render_unavailable",
+      "test_invalid_nonpositive_price_is_unavailable_and_cannot_replace_valid_value",
+      "test_status_only_update_keeps_price_time_and_diagnostics_separate",
+      "test_session_transition_metadata_and_status_do_not_refresh_advice",
+      "test_actual_grouped_row_render_preserves_unrealized_realized_lifetime_and_advice",
+      "test_browser_cleanup_closes_eventsource_without_refresh_or_recreation",
+      "test_actual_normalized_http_fallback_quote_retains_source_mode_and_rest_label",
+      "test_fallback_daily_close_is_stale_even_when_timestamp_is_recent",
+      "test_unknown_or_purchase_fallback_never_invents_rest_transport",
+      "test_actual_initial_entry_basis_metadata_is_not_presented_as_market_last_known",
+      "test_heartbeat_ages_fresh_price_when_quote_delivery_stalls"
+    ],
+    "tests/test_prepare_challenger_promotion.py": [
+      "test_prepare_challenger_promotion_selects_gate_cleared_logistic_model",
+      "test_prepare_challenger_promotion_writes_losing_report_when_no_model_clears_gates",
+      "test_prepare_challenger_promotion_never_uses_ranking_lane_win",
+      "test_prepare_challenger_promotion_uses_only_pareto_retained_models"
+    ],
+    "tests/test_price_freshness_repairs.py": [
+      "test_strictly_positive_price_keeps_trade_provenance",
+      "test_invalid_stock_prices_cannot_be_normalized_as_live",
+      "test_selected_price_uses_only_its_own_timestamp",
+      "test_undated_trade_preserves_precedence_but_never_borrows_quote_time",
+      "test_fresh_nbbo_retains_its_price_time_when_old_trade_is_ineligible",
+      "test_invalid_or_crossed_nbbo_cannot_supply_live_stock_price",
+      "test_large_finite_nbbo_cannot_overflow_into_infinite_midpoint",
+      "test_price_freshness_in_each_market_session",
+      "test_new_context_cannot_make_old_session_price_current",
+      "test_unknown_or_future_event_timestamp_cannot_establish_freshness",
+      "test_daily_close_is_last_known_even_with_recent_ticker_update",
+      "test_provider_raw_cache_reages_without_refetch_or_rewriting_receipt",
+      "test_outer_cache_is_independent_and_immutable_with_normal_expiry",
+      "test_unusable_snapshot_negative_cache_expires_and_valid_price_recovers",
+      "test_yahoo_daily_history_cannot_borrow_recent_market_time"
+    ],
+    "tests/test_production_servability.py": [
+      "test_healthy_candidate_is_certified_and_bound_to_artifact",
+      "test_time_unsafe_and_circular_features_fail_closed",
+      "test_frozen_upstream_probability_can_be_certified",
+      "test_structural_contract_failures_are_rejected",
+      "test_day14_requires_certification_even_with_force_and_promotes_next_version"
+    ],
+    "tests/test_render_config.py": [
+      "test_render_web_service_uses_gunicorn_not_flask_dev_server"
+    ],
+    "tests/test_run_alpha_atlas_v4_shared_decision_feasibility.py": [
+      "test_valid_metadata_only_invocation",
+      "test_structured_expired_source_failure",
+      "test_structured_archive_digest_and_missing_input_failures",
+      "test_module_entry_point_has_no_inherited_pythonpath"
+    ],
+    "tests/test_run_daily_ops_script.py": [
+      "test_daily_ops_workflow_has_layered_bounded_timeouts",
+      "test_daily_ops_workflow_prints_200_body_and_succeeds",
+      "test_daily_ops_workflow_prints_500_body_and_fails",
+      "test_daily_ops_workflow_transport_failure_remains_failure",
+      "test_build_daily_ops_commands_includes_autofill_and_expected_scripts",
+      "test_build_daily_ops_commands_can_skip_day1_refresh",
+      "test_run_daily_ops_command_streams_large_output_to_disk",
+      "test_run_daily_ops_main_reports_failed_command_diagnostics",
+      "test_day13_scripts_bootstrap_project_root_for_imports",
+      "test_both_workflows_have_truthful_diagnostics_without_post_retries"
+    ],
+    "tests/test_run_simulated_load_test.py": [
+      "test_summarize_reports_200_virtual_users",
+      "test_run_load_test_uses_configured_endpoint",
+      "test_database_probe_requests_are_unique_per_user",
+      "test_database_flow_uses_database_timeout_and_ramp_up",
+      "test_database_flow_stops_after_auth_setup_failure",
+      "test_rate_limit_token_is_sent_as_header",
+      "test_parse_args_rejects_empty_rate_limit_token",
+      "test_main_fails_when_p95_exceeds_threshold",
+      "test_database_setup_first_keeps_auth_setup_out_of_measured_report"
+    ],
+    "tests/test_run_track_b_offline.py": [
+      "test_track_b_workflow_defines_required_shell_environment_and_aws_compatibility",
+      "test_manual_promotion_workflow_requires_servability_certification",
+      "test_expected_no_candidate_marker_is_narrow",
+      "test_servability_certification_path_is_available_to_main_summary",
+      "test_main_reads_certification_after_commands_without_name_error",
+      "test_main_records_expected_no_candidate_as_successful_no_promotion",
+      "test_main_preserves_primary_artifacts_when_next_generation_is_no_op",
+      "test_main_does_not_hide_unrelated_command_failure",
+      "test_build_track_b_commands_uses_offline_artifacts_only",
+      "test_build_track_b_commands_can_skip_dataset_limit"
+    ],
+    "tests/test_run_weekly_model_refresh_script.py": [
+      "test_build_weekly_refresh_commands_runs_refresh_then_daily_bundle",
+      "test_run_weekly_model_refresh_bootstraps_project_root_for_imports"
+    ],
+    "tests/test_runtime_paths.py": [
+      "test_runtime_paths_use_persistent_data_dir",
+      "test_runtime_paths_fall_back_to_runtime_dir",
+      "test_runtime_paths_default_to_local_data",
+      "test_runtime_paths_fallback_to_local_when_configured_path_unwritable"
+    ],
+    "tests/test_serving_feature_contract.py": [
+      "test_blocked_artifacts_never_score_or_create_forecasts",
+      "test_invalid_learned_state_is_blocked",
+      "test_day1_complete_partial_and_unavailable",
+      "test_reload_cannot_retain_previous_contract_and_logs_are_bounded",
+      "test_full_v3_preserves_serialized_order_and_existing_missing_gate"
+    ],
+    "tests/test_settings_page.py": [
+      "test_settings_page_renders_investor_profile_questionnaire",
+      "test_settings_javascript_uses_versioned_profile_api_and_handles_conflicts"
+    ],
+    "tests/test_stream_worker_offline_investigation.py": [
+      "test_frame_processing_and_health_redis_commands_run_off_loop_with_yield",
+      "test_shadow_comparison_is_serial_and_adds_per_symbol_synthetic_latency",
+      "test_run_connection_drains_recv_during_background_shadow_cycle",
+      "test_installed_websockets_full_frame_queue_pauses_transport_until_consumer_drains",
+      "test_installed_websockets_keepalive_timeout_branch_with_synthetic_unread_pong",
+      "test_sequence_gap_counter_is_per_event_type_and_not_missing_event_count",
+      "test_queued_recovery_cooldown_also_limits_reconnect_bulk_recovery",
+      "test_shadow_and_queued_recovery_share_rest_concurrency_budget",
+      "test_reconnect_enqueues_recovery_before_backoff_and_preserves_ping_settings",
+      "test_default_rest_retry_cost_in_serial_shadow_uses_only_synthetic_time"
+    ],
+    "tests/test_stream_worker_reliability_repairs.py": [
+      "test_delayed_state_operation_yields_loop_and_ordered_writes_preserve_ttl",
+      "test_cancellation_keeps_state_admission_until_running_write_finishes",
+      "test_health_work_is_offloaded_and_cadence_does_not_repeat_info",
+      "test_large_frame_parser_and_every_write_leave_loop_schedulable",
+      "test_redis_demand_reads_writes_and_publish_all_use_single_state_thread",
+      "test_single_shadow_batch_keeps_receiving_with_slow_rest_and_stops_cleanly",
+      "test_recovery_cannot_replace_newer_stream_event_and_retains_actual_source",
+      "test_invalid_recovery_prices_never_replace_state",
+      "test_missing_recovery_time_and_older_recovery_are_rejected",
+      "test_untrustworthy_recovery_time_cannot_poison_later_valid_quote",
+      "test_shadow_work_budget_and_fresh_candidate_skip",
+      "test_shadow_deadline_cancels_wait_but_keeps_provider_slot_until_completion",
+      "test_higher_sequence_with_older_time_keeps_c6_classification_and_recovery_trigger",
+      "test_queued_recovery_cannot_stale_mark_new_stream_data_before_dequeue",
+      "test_shadow_rejects_stale_or_undated_rest_comparison",
+      "test_equal_timestamp_recovery_does_not_invent_quote_correction",
+      "test_shutdown_clears_unstarted_queue_jobs_and_drain_remains_safe",
+      "test_queue_overflow_stale_marker_cannot_invalidate_newer_frame",
+      "test_failed_shadow_does_not_consume_actual_recovery_cooldown",
+      "test_inflight_shadow_retains_one_queued_recovery_without_future_overwrite"
+    ],
+    "tests/test_temporal_validation.py": [
+      "test_purged_embargoed_split_uses_event_time_horizon_and_embargo",
+      "test_purged_embargoed_split_has_deterministic_row_fallback"
+    ],
+    "tests/test_train_challenger_suite.py": [
+      "test_chronological_order_prefers_event_date_over_mixed_timestamp_groups",
+      "test_unusable_walk_forward_fold_cannot_pass_validation",
+      "test_mistake_mining_uses_artifact_probabilities_and_threshold",
+      "test_mistake_slice_request_before_training_is_non_fatal_and_not_proxy_scored",
+      "test_specialized_training_inputs_reproduce_complete_recipe",
+      "test_train_challenger_suite_writes_multiple_offline_models_and_manifest",
+      "test_train_challenger_suite_excludes_unpersisted_derived_app_signal_features"
+    ],
+    "tests/test_v31_benchmark_recovery.py": [
+      "test_recovery_is_deterministic_and_never_invents_missing_fields",
+      "test_recovery_reports_empty_artifact_without_fabrication",
+      "test_manual_recovery_workflow_is_dispatch_only_and_targets_exact_runs"
+    ],
+    "tests/test_v4_baseline_supplement_resolver.py": [
+      "test_explicit_identity_path_wins_over_two_different_nested_copies",
+      "test_missing_intended_identity_fails_even_when_nested_basename_matches",
+      "test_expected_identity_hash_mismatch_is_actionable",
+      "test_actual_workflow_entrypoint_copies_exact_bytes_without_pythonpath",
+      "test_missing_or_mismatched_pinned_cost_path_preserves_actionable_inventory"
+    ],
+    "tests/test_v4_execute_weighting_experiment_workflow.py": [
+      "test_execute_workflow_is_manual_read_only_serialized_and_bounded",
+      "test_execute_workflow_is_bound_to_exact_reviewed_evidence",
+      "test_workflow_executes_only_existing_registration_and_keeps_failures_red"
+    ],
+    "tests/test_v4_hosted_portfolio_verification_freeze.py": [
+      "test_builds_exact_composite_freeze_idempotently",
+      "test_archive_hash_mismatch_fails",
+      "test_verification_json_hash_mismatch_fails",
+      "test_non_verified_result_fails",
+      "test_exact_source_binding",
+      "test_historical_track_b_failure_is_required",
+      "test_freeze_workflow_is_archival_idempotent_and_targets_verifier_sha"
+    ],
+    "tests/test_v4_portfolio_path.py": [
+      "test_daily_equity_has_initial_loss_known_drawdown_and_recovery",
+      "test_losing_trade_fees_and_slippage_are_charged_once_per_fill",
+      "test_overlap_repeats_duplicates_cash_sessions_and_event_order_are_deterministic",
+      "test_same_session_entries_cannot_use_later_close_exit_cash",
+      "test_decision_time_precedes_score_and_prior_loss_can_exhaust_cash",
+      "test_calendar_split_basis_and_missing_evidence_fail_closed",
+      "test_policy_and_input_lineage_hashes_change",
+      "test_abstention_produces_a_valid_cash_only_path_for_every_session",
+      "test_valuation_scope_uses_actual_holdings_and_does_not_change_execution",
+      "test_backtest_integration_writes_primary_path_and_keeps_routing_disabled"
+    ],
+    "tests/test_v4_ranking_zero_selection_investigation.py": [
+      "test_investigation_detects_threshold_misinterpretation_and_reconciles",
+      "test_missing_is_not_false_and_false_is_valid",
+      "test_selection_evidence_rejects_length_null_and_fractional_types",
+      "test_manual_investigation_workflow_is_pinned_and_never_scores",
+      "test_historical_source_paths_resolve_to_expected_blobs_and_bytes",
+      "test_missing_historical_path_is_specific",
+      "test_cli_preserves_specific_provenance_failure_report"
+    ],
+    "tests/test_v4_register_weighting_experiment_workflow.py": [
+      "test_workflow_is_manual_read_only_and_bounded",
+      "test_workflow_retrieves_exact_sources_and_never_falls_back_or_executes",
+      "test_workflow_validates_and_packages_registration_but_retains_failure"
+    ],
+    "tests/test_v4_valuation_certification.py": [
+      "test_real_phase0_certifies_independently_replayed_valuation_adjustments",
+      "test_missing_empty_and_partial_valuation_references_fail",
+      "test_wrong_embedded_source_values_fail_semantic_replay",
+      "test_wrong_source_security_fails_with_valid_bundle_hashes",
+      "test_joint_factor_and_adjusted_close_tamper_fails_independent_replay",
+      "test_missing_policy_is_diagnostic_but_required_action_integrity_remains_core"
+    ],
+    "tests/test_v4_verify_weighting_model_reload_workflow.py": [
+      "test_reload_workflow_is_manual_read_only_and_never_fits"
+    ],
+    "tests/test_v4_weighting_certification_freeze.py": [
+      "test_composes_separate_sources_without_mutating_archives",
+      "test_required_evidence_is_source_specific",
+      "test_corrected_state_hash_mismatch_fails",
+      "test_either_frozen_source_mismatch_fails",
+      "test_workflow_is_exact_composite_archive_and_idempotent"
+    ],
+    "tests/test_validate_decision_log_export.py": [
+      "test_retry_header_history_accepts_valid_final_200_export",
+      "test_final_502_fails_closed",
+      "test_malformed_jsonl_fails_closed",
+      "test_truncated_file_fails_closed",
+      "test_declared_size_or_count_mismatch_fails_closed",
+      "test_manifest_completeness_failures_are_rejected",
+      "test_historical_beginning_regression_fails_closed"
+    ],
+    "tests/test_verify_v4_hosted_portfolio.py": [
+      "test_valid_hosted_fixture_passes",
+      "test_local_or_synthetic_source_cannot_masquerade_as_hosted",
+      "test_exact_source_hash_binding_is_required",
+      "test_missing_portfolio_artifact_fails",
+      "test_fail_closed_mutations",
+      "test_ledger_and_cost_mismatches_fail",
+      "test_unrelated_diagnostic_failure_is_preserved_without_failing_portfolio",
+      "test_diagnostic_failure_intersecting_selected_holding_fails",
+      "test_phase0_core_failure_fails_independently",
+      "test_selected_portfolio_certificate_must_be_verified",
+      "test_run_equivalent_four_diagnostics_are_outside_selected_scope",
+      "test_evidence_only_workflow_is_pinned_and_cannot_rerun_track_b"
+    ]
+  },
+  "scope": "Uncollected modules are outside the selected offline regression; parameter-expanded counts are unknown for them. Research, scoring and operational workflows were excluded. Counts across historical runs overlap.",
+  "isolation": {
+    "platform": "Linux, default-allow seccomp with EPERM on socket(domain != AF_UNIX) and io_uring_setup. Installed before child exec. BPF inherited by child processes and threads.",
+    "checks": [
+      "Python socket(AF_INET) and socket(AF_INET6) return EPERM",
+      "native libc.socket on both domains returns EPERM",
+      "pinned libcurl rejects direct numeric IPv4 and IPv6 loopback HTTP connections",
+      "local Unix-domain synthetic HTTP/TLS and Gunicorn test fixtures succeed"
+    ],
+    "environment": "Explicit environment allowlist; disposable HOME, SQLite, runtime and persistence directories. No production keys forwarded. No real scoring artifact configured. Matched Portfolio harness additionally forbids scoring and forecast calls.",
+    "limits": "Unix-domain sockets remain available for named local fixtures. This does not establish host-wide network isolation, constrain unrelated processes, count all denied syscalls, or establish defense against a hostile local relay. Ordinary test subprocesses receive no inherited network descriptors."
+  },
+  "transport": {
+    "native_deadline": "TLS handshake stall with a 70 ms test connect limit and 450 ms shared budget terminated both attempts, consumed a decreasing remaining budget and closed both connections. Continuous 15 ms body writes with a 150 ms deadline did not evade the total transfer timeout.",
+    "requests": "Strict TLS verification, inherited proxy environment and NO_PROXY handling, origin Bearer only after TLS, redirect disabled, total and connect limits, 128 KiB cap including chunked/unannounced sizes, rejection of truncated envelopes, finite retries and nonsecret diagnostics.",
+    "local_proxy_test": "Proxy selection and CONNECT use actual libcurl, with a preconnected Unix fixture descriptor replacing Internet socket establishment. Only origin HTTP/TLS reaches the synthetic origin. The proxy fixture rejected CONNECT before a TLS tunnel.",
+    "cleanup": "Tests checked FD counts after success and failures, peer closure after timeout, stream cancellation and admission release. A synchronous in-flight call can complete or time out before control returns. No additional calls after disconnected stream iteration stops."
+  },
+  "T01": "PASS: explicit lane, legacy, invalid, missing and supported settings; before/at/after cutoff; all budgets/effort tuples.",
+  "T02": "PASS: completed Responses shapes, strict validation, malformed/ambiguous, refusal, status, model mismatch and truncation.",
+  "T03": "PASS: concurrent-safe isolated test storage, native deadline, permanent errors, finite transient retries and cooldown.",
+  "T04": "PASS: API and actual rendered modal/progressive UI, cancellation, concurrency, expired and deferred views.",
+  "T05": "PASS: personalized Quick Ask, Clearview threshold, stale/mismatched ticker/quote, missing score and constrained financial claims.",
+  "T06": "PASS for containment; unlocked Portfolio path disabled. Comparative financial acceptance requires quant owner.",
+  "T07": "PASS for selected dashboard, notification, status and allocation/ledger regressions. Zero authorized external dispatch.",
+  "T08": "PASS: synthetic projection, Day 8 with mocked future returns, no duplicate authoritative event, 616-file comparison.",
+  "T09": "FAIL: matched first-snapshot p95 threshold exceeded; see individual cohorts.",
+  "T10": "Automated claim and action checks pass; blinded domain/engineering evaluation and actual candidate reasoning remain outstanding.",
+  "benchmark": {
+    "baseline_sha": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+    "candidate_sha": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+    "checkout_binding": "Assertion on both imported API and advisor source paths in each process. Identical candidate fixture definition applied to both revisions.",
+    "settings": "20 repetitions per size and revision; 1/5/20/28 lots, at most 10 distinct symbols, sequential progressive view, 1 ms mock inference delay; 1/5/20 Quick/Clearview calls, up to 5 concurrent, cold then warm cache. Timings exclude application fixture creation. Quick/Clearview comparison measures the shared service fan-out.",
+    "perf_counter": "Real elapsed process timers with fixed synthetic market time. Linux CPU affinity 0. Percentiles follow the checked-in harness.",
+    "baseline": [
+      {
+        "lots": 1,
+        "repetitions": 20,
+        "snapshot_p50_ms": 7.511,
+        "snapshot_p95_ms": 8.764,
+        "first_commentary_p50_ms": 10.253,
+        "first_commentary_p95_ms": 11.451,
+        "last_commentary_p50_ms": 10.253,
+        "last_commentary_p95_ms": 11.451,
+        "attempts": 20,
+        "successes": 20
+      },
+      {
+        "lots": 5,
+        "repetitions": 20,
+        "snapshot_p50_ms": 12.57,
+        "snapshot_p95_ms": 17.764,
+        "first_commentary_p50_ms": 15.237,
+        "first_commentary_p95_ms": 20.475,
+        "last_commentary_p50_ms": 26.207,
+        "last_commentary_p95_ms": 30.941,
+        "attempts": 100,
+        "successes": 100
+      },
+      {
+        "lots": 20,
+        "repetitions": 20,
+        "snapshot_p50_ms": 24.795,
+        "snapshot_p95_ms": 33.363,
+        "first_commentary_p50_ms": 27.979,
+        "first_commentary_p95_ms": 37.707,
+        "last_commentary_p50_ms": 86.931,
+        "last_commentary_p95_ms": 96.606,
+        "attempts": 400,
+        "successes": 400
+      },
+      {
+        "lots": 28,
+        "repetitions": 20,
+        "snapshot_p50_ms": 28.08,
+        "snapshot_p95_ms": 35.233,
+        "first_commentary_p50_ms": 31.549,
+        "first_commentary_p95_ms": 38.88,
+        "last_commentary_p50_ms": 119.238,
+        "last_commentary_p95_ms": 134.362,
+        "attempts": 560,
+        "successes": 560
+      },
+      {
+        "clearview_symbols": 1,
+        "repetitions": 20,
+        "concurrency": 1,
+        "cold_view_p50_ms": 1.163,
+        "cold_view_p95_ms": 1.288,
+        "warm_view_p50_ms": 0.02,
+        "warm_view_p95_ms": 0.036,
+        "attempts": 20,
+        "cold_successes": 20,
+        "validated_cache_hits": 20
+      },
+      {
+        "clearview_symbols": 5,
+        "repetitions": 20,
+        "concurrency": 5,
+        "cold_view_p50_ms": 1.47,
+        "cold_view_p95_ms": 1.57,
+        "warm_view_p50_ms": 0.052,
+        "warm_view_p95_ms": 0.06,
+        "attempts": 100,
+        "cold_successes": 100,
+        "validated_cache_hits": 100
+      },
+      {
+        "clearview_symbols": 20,
+        "repetitions": 20,
+        "concurrency": 5,
+        "cold_view_p50_ms": 4.696,
+        "cold_view_p95_ms": 4.877,
+        "warm_view_p50_ms": 0.152,
+        "warm_view_p95_ms": 0.172,
+        "attempts": 400,
+        "cold_successes": 400,
+        "validated_cache_hits": 400
+      }
+    ],
+    "candidate": [
+      {
+        "lots": 1,
+        "repetitions": 20,
+        "snapshot_p50_ms": 6.715,
+        "snapshot_p95_ms": 17.184,
+        "first_commentary_p50_ms": 9.201,
+        "first_commentary_p95_ms": 20.208,
+        "last_commentary_p50_ms": 9.201,
+        "last_commentary_p95_ms": 20.208,
+        "attempts": 20,
+        "successes": 20
+      },
+      {
+        "lots": 5,
+        "repetitions": 20,
+        "snapshot_p50_ms": 12.141,
+        "snapshot_p95_ms": 13.95,
+        "first_commentary_p50_ms": 14.757,
+        "first_commentary_p95_ms": 16.764,
+        "last_commentary_p50_ms": 25.715,
+        "last_commentary_p95_ms": 27.004,
+        "attempts": 100,
+        "successes": 100
+      },
+      {
+        "lots": 20,
+        "repetitions": 20,
+        "snapshot_p50_ms": 25.251,
+        "snapshot_p95_ms": 34.213,
+        "first_commentary_p50_ms": 28.377,
+        "first_commentary_p95_ms": 37.779,
+        "last_commentary_p50_ms": 86.326,
+        "last_commentary_p95_ms": 102.434,
+        "attempts": 400,
+        "successes": 400
+      },
+      {
+        "lots": 28,
+        "repetitions": 20,
+        "snapshot_p50_ms": 27.986,
+        "snapshot_p95_ms": 50.636,
+        "first_commentary_p50_ms": 31.208,
+        "first_commentary_p95_ms": 53.913,
+        "last_commentary_p50_ms": 113.75,
+        "last_commentary_p95_ms": 149.653,
+        "attempts": 560,
+        "successes": 560
+      },
+      {
+        "clearview_symbols": 1,
+        "repetitions": 20,
+        "concurrency": 1,
+        "cold_view_p50_ms": 1.211,
+        "cold_view_p95_ms": 1.266,
+        "warm_view_p50_ms": 0.044,
+        "warm_view_p95_ms": 0.051,
+        "attempts": 20,
+        "cold_successes": 20,
+        "validated_cache_hits": 20
+      },
+      {
+        "clearview_symbols": 5,
+        "repetitions": 20,
+        "concurrency": 5,
+        "cold_view_p50_ms": 1.416,
+        "cold_view_p95_ms": 2.15,
+        "warm_view_p50_ms": 0.114,
+        "warm_view_p95_ms": 0.14,
+        "attempts": 100,
+        "cold_successes": 100,
+        "validated_cache_hits": 100
+      },
+      {
+        "clearview_symbols": 20,
+        "repetitions": 20,
+        "concurrency": 5,
+        "cold_view_p50_ms": 4.934,
+        "cold_view_p95_ms": 5.135,
+        "warm_view_p50_ms": 0.366,
+        "warm_view_p95_ms": 0.48,
+        "attempts": 400,
+        "cold_successes": 400,
+        "validated_cache_hits": 400
+      }
+    ],
+    "wall_seconds": {
+      "base": 9.196,
+      "cand": 8.39
+    },
+    "first_snapshot_comparison": [
+      {
+        "lots": 1,
+        "baseline_p95_ms": 8.764,
+        "candidate_p95_ms": 17.184,
+        "ratio": 1.9607,
+        "within_110_percent": false
+      },
+      {
+        "lots": 5,
+        "baseline_p95_ms": 17.764,
+        "candidate_p95_ms": 13.95,
+        "ratio": 0.7853,
+        "within_110_percent": true
+      },
+      {
+        "lots": 20,
+        "baseline_p95_ms": 33.363,
+        "candidate_p95_ms": 34.213,
+        "ratio": 1.0255,
+        "within_110_percent": true
+      },
+      {
+        "lots": 28,
+        "baseline_p95_ms": 35.233,
+        "candidate_p95_ms": 50.636,
+        "ratio": 1.4372,
+        "within_110_percent": false
+      }
+    ],
+    "historical_matched_runs": {
+      "verified": {
+        "base": [
+          {
+            "lots": 1,
+            "repetitions": 20,
+            "snapshot_p50_ms": 7.79,
+            "snapshot_p95_ms": 9.088,
+            "first_commentary_p50_ms": 10.535,
+            "first_commentary_p95_ms": 12.479,
+            "last_commentary_p50_ms": 10.535,
+            "last_commentary_p95_ms": 12.479,
+            "attempts": 20,
+            "successes": 20
+          },
+          {
+            "lots": 5,
+            "repetitions": 20,
+            "snapshot_p50_ms": 12.554,
+            "snapshot_p95_ms": 16.103,
+            "first_commentary_p50_ms": 15.208,
+            "first_commentary_p95_ms": 18.932,
+            "last_commentary_p50_ms": 25.884,
+            "last_commentary_p95_ms": 29.491,
+            "attempts": 100,
+            "successes": 100
+          },
+          {
+            "lots": 20,
+            "repetitions": 20,
+            "snapshot_p50_ms": 24.035,
+            "snapshot_p95_ms": 26.479,
+            "first_commentary_p50_ms": 27.011,
+            "first_commentary_p95_ms": 30.573,
+            "last_commentary_p50_ms": 84.857,
+            "last_commentary_p95_ms": 90.47,
+            "attempts": 400,
+            "successes": 400
+          },
+          {
+            "lots": 28,
+            "repetitions": 20,
+            "snapshot_p50_ms": 28.124,
+            "snapshot_p95_ms": 30.565,
+            "first_commentary_p50_ms": 31.326,
+            "first_commentary_p95_ms": 34.235,
+            "last_commentary_p50_ms": 116.002,
+            "last_commentary_p95_ms": 123.287,
+            "attempts": 560,
+            "successes": 560
+          },
+          {
+            "clearview_symbols": 1,
+            "repetitions": 20,
+            "concurrency": 1,
+            "cold_view_p50_ms": 1.24,
+            "cold_view_p95_ms": 1.305,
+            "warm_view_p50_ms": 0.044,
+            "warm_view_p95_ms": 0.104,
+            "attempts": 20,
+            "cold_successes": 20,
+            "validated_cache_hits": 20
+          },
+          {
+            "clearview_symbols": 5,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 1.75,
+            "cold_view_p95_ms": 1.853,
+            "warm_view_p50_ms": 0.088,
+            "warm_view_p95_ms": 0.144,
+            "attempts": 100,
+            "cold_successes": 100,
+            "validated_cache_hits": 100
+          },
+          {
+            "clearview_symbols": 20,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 4.993,
+            "cold_view_p95_ms": 5.298,
+            "warm_view_p50_ms": 0.244,
+            "warm_view_p95_ms": 0.382,
+            "attempts": 400,
+            "cold_successes": 400,
+            "validated_cache_hits": 400
+          }
+        ],
+        "cand": [
+          {
+            "lots": 1,
+            "repetitions": 20,
+            "snapshot_p50_ms": 8.231,
+            "snapshot_p95_ms": 11.313,
+            "first_commentary_p50_ms": 10.874,
+            "first_commentary_p95_ms": 16.81,
+            "last_commentary_p50_ms": 10.874,
+            "last_commentary_p95_ms": 16.81,
+            "attempts": 20,
+            "successes": 20
+          },
+          {
+            "lots": 5,
+            "repetitions": 20,
+            "snapshot_p50_ms": 13.62,
+            "snapshot_p95_ms": 14.673,
+            "first_commentary_p50_ms": 16.342,
+            "first_commentary_p95_ms": 17.917,
+            "last_commentary_p50_ms": 27.194,
+            "last_commentary_p95_ms": 38.206,
+            "attempts": 100,
+            "successes": 100
+          },
+          {
+            "lots": 20,
+            "repetitions": 20,
+            "snapshot_p50_ms": 25.738,
+            "snapshot_p95_ms": 31.333,
+            "first_commentary_p50_ms": 29.212,
+            "first_commentary_p95_ms": 34.422,
+            "last_commentary_p50_ms": 87.055,
+            "last_commentary_p95_ms": 96.051,
+            "attempts": 400,
+            "successes": 400
+          },
+          {
+            "lots": 28,
+            "repetitions": 20,
+            "snapshot_p50_ms": 31.108,
+            "snapshot_p95_ms": 40.838,
+            "first_commentary_p50_ms": 34.689,
+            "first_commentary_p95_ms": 52.005,
+            "last_commentary_p50_ms": 123.406,
+            "last_commentary_p95_ms": 151.2,
+            "attempts": 560,
+            "successes": 560
+          },
+          {
+            "clearview_symbols": 1,
+            "repetitions": 20,
+            "concurrency": 1,
+            "cold_view_p50_ms": 1.283,
+            "cold_view_p95_ms": 1.427,
+            "warm_view_p50_ms": 0.076,
+            "warm_view_p95_ms": 0.103,
+            "attempts": 20,
+            "cold_successes": 20,
+            "validated_cache_hits": 20
+          },
+          {
+            "clearview_symbols": 5,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 1.82,
+            "cold_view_p95_ms": 1.933,
+            "warm_view_p50_ms": 0.154,
+            "warm_view_p95_ms": 0.178,
+            "attempts": 100,
+            "cold_successes": 100,
+            "validated_cache_hits": 100
+          },
+          {
+            "clearview_symbols": 20,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 5.532,
+            "cold_view_p95_ms": 6.053,
+            "warm_view_p50_ms": 0.532,
+            "warm_view_p95_ms": 0.626,
+            "attempts": 400,
+            "cold_successes": 400,
+            "validated_cache_hits": 400
+          }
+        ]
+      },
+      "accepted": {
+        "base": [
+          {
+            "lots": 1,
+            "repetitions": 20,
+            "snapshot_p50_ms": 7.646,
+            "snapshot_p95_ms": 10.21,
+            "first_commentary_p50_ms": 10.591,
+            "first_commentary_p95_ms": 13.343,
+            "last_commentary_p50_ms": 10.591,
+            "last_commentary_p95_ms": 13.343,
+            "attempts": 20,
+            "successes": 20
+          },
+          {
+            "lots": 5,
+            "repetitions": 20,
+            "snapshot_p50_ms": 13.952,
+            "snapshot_p95_ms": 32.458,
+            "first_commentary_p50_ms": 16.827,
+            "first_commentary_p95_ms": 37.457,
+            "last_commentary_p50_ms": 27.948,
+            "last_commentary_p95_ms": 48.337,
+            "attempts": 100,
+            "successes": 100
+          },
+          {
+            "lots": 20,
+            "repetitions": 20,
+            "snapshot_p50_ms": 25.109,
+            "snapshot_p95_ms": 33.115,
+            "first_commentary_p50_ms": 28.612,
+            "first_commentary_p95_ms": 38.654,
+            "last_commentary_p50_ms": 89.677,
+            "last_commentary_p95_ms": 102.42,
+            "attempts": 400,
+            "successes": 400
+          },
+          {
+            "lots": 28,
+            "repetitions": 20,
+            "snapshot_p50_ms": 28.124,
+            "snapshot_p95_ms": 39.017,
+            "first_commentary_p50_ms": 31.418,
+            "first_commentary_p95_ms": 43.011,
+            "last_commentary_p50_ms": 120.54,
+            "last_commentary_p95_ms": 155.185,
+            "attempts": 560,
+            "successes": 560
+          },
+          {
+            "clearview_symbols": 1,
+            "repetitions": 20,
+            "concurrency": 1,
+            "cold_view_p50_ms": 1.191,
+            "cold_view_p95_ms": 1.311,
+            "warm_view_p50_ms": 0.024,
+            "warm_view_p95_ms": 0.075,
+            "attempts": 20,
+            "cold_successes": 20,
+            "validated_cache_hits": 20
+          },
+          {
+            "clearview_symbols": 5,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 1.506,
+            "cold_view_p95_ms": 1.974,
+            "warm_view_p50_ms": 0.06,
+            "warm_view_p95_ms": 0.105,
+            "attempts": 100,
+            "cold_successes": 100,
+            "validated_cache_hits": 100
+          },
+          {
+            "clearview_symbols": 20,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 4.817,
+            "cold_view_p95_ms": 5.059,
+            "warm_view_p50_ms": 0.157,
+            "warm_view_p95_ms": 0.246,
+            "attempts": 400,
+            "cold_successes": 400,
+            "validated_cache_hits": 400
+          }
+        ],
+        "cand": [
+          {
+            "lots": 1,
+            "repetitions": 20,
+            "snapshot_p50_ms": 7.491,
+            "snapshot_p95_ms": 10.225,
+            "first_commentary_p50_ms": 10.271,
+            "first_commentary_p95_ms": 13.216,
+            "last_commentary_p50_ms": 10.271,
+            "last_commentary_p95_ms": 13.216,
+            "attempts": 20,
+            "successes": 20
+          },
+          {
+            "lots": 5,
+            "repetitions": 20,
+            "snapshot_p50_ms": 12.442,
+            "snapshot_p95_ms": 14.508,
+            "first_commentary_p50_ms": 15.233,
+            "first_commentary_p95_ms": 17.136,
+            "last_commentary_p50_ms": 25.85,
+            "last_commentary_p95_ms": 28.042,
+            "attempts": 100,
+            "successes": 100
+          },
+          {
+            "lots": 20,
+            "repetitions": 20,
+            "snapshot_p50_ms": 24.284,
+            "snapshot_p95_ms": 30.627,
+            "first_commentary_p50_ms": 27.455,
+            "first_commentary_p95_ms": 33.677,
+            "last_commentary_p50_ms": 84.944,
+            "last_commentary_p95_ms": 89.987,
+            "attempts": 400,
+            "successes": 400
+          },
+          {
+            "lots": 28,
+            "repetitions": 20,
+            "snapshot_p50_ms": 27.365,
+            "snapshot_p95_ms": 34.785,
+            "first_commentary_p50_ms": 30.688,
+            "first_commentary_p95_ms": 38.07,
+            "last_commentary_p50_ms": 113.351,
+            "last_commentary_p95_ms": 122.407,
+            "attempts": 560,
+            "successes": 560
+          },
+          {
+            "clearview_symbols": 1,
+            "repetitions": 20,
+            "concurrency": 1,
+            "cold_view_p50_ms": 1.214,
+            "cold_view_p95_ms": 1.251,
+            "warm_view_p50_ms": 0.048,
+            "warm_view_p95_ms": 0.054,
+            "attempts": 20,
+            "cold_successes": 20,
+            "validated_cache_hits": 20
+          },
+          {
+            "clearview_symbols": 5,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 1.533,
+            "cold_view_p95_ms": 1.636,
+            "warm_view_p50_ms": 0.12,
+            "warm_view_p95_ms": 0.151,
+            "attempts": 100,
+            "cold_successes": 100,
+            "validated_cache_hits": 100
+          },
+          {
+            "clearview_symbols": 20,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 4.893,
+            "cold_view_p95_ms": 4.972,
+            "warm_view_p50_ms": 0.367,
+            "warm_view_p95_ms": 0.414,
+            "attempts": 400,
+            "cold_successes": 400,
+            "validated_cache_hits": 400
+          }
+        ]
+      },
+      "final": {
+        "base": [
+          {
+            "lots": 1,
+            "repetitions": 20,
+            "snapshot_p50_ms": 7.988,
+            "snapshot_p95_ms": 10.076,
+            "first_commentary_p50_ms": 10.692,
+            "first_commentary_p95_ms": 13.432,
+            "last_commentary_p50_ms": 10.692,
+            "last_commentary_p95_ms": 13.432,
+            "attempts": 20,
+            "successes": 20
+          },
+          {
+            "lots": 5,
+            "repetitions": 20,
+            "snapshot_p50_ms": 12.758,
+            "snapshot_p95_ms": 18.42,
+            "first_commentary_p50_ms": 15.556,
+            "first_commentary_p95_ms": 21.226,
+            "last_commentary_p50_ms": 26.572,
+            "last_commentary_p95_ms": 32.12,
+            "attempts": 100,
+            "successes": 100
+          },
+          {
+            "lots": 20,
+            "repetitions": 20,
+            "snapshot_p50_ms": 24.933,
+            "snapshot_p95_ms": 27.0,
+            "first_commentary_p50_ms": 28.283,
+            "first_commentary_p95_ms": 32.082,
+            "last_commentary_p50_ms": 87.219,
+            "last_commentary_p95_ms": 93.805,
+            "attempts": 400,
+            "successes": 400
+          },
+          {
+            "lots": 28,
+            "repetitions": 20,
+            "snapshot_p50_ms": 28.432,
+            "snapshot_p95_ms": 34.315,
+            "first_commentary_p50_ms": 31.903,
+            "first_commentary_p95_ms": 39.6,
+            "last_commentary_p50_ms": 117.137,
+            "last_commentary_p95_ms": 126.322,
+            "attempts": 560,
+            "successes": 560
+          },
+          {
+            "clearview_symbols": 1,
+            "repetitions": 20,
+            "concurrency": 1,
+            "cold_view_p50_ms": 1.19,
+            "cold_view_p95_ms": 1.304,
+            "warm_view_p50_ms": 0.024,
+            "warm_view_p95_ms": 0.056,
+            "attempts": 20,
+            "cold_successes": 20,
+            "validated_cache_hits": 20
+          },
+          {
+            "clearview_symbols": 5,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 1.348,
+            "cold_view_p95_ms": 1.624,
+            "warm_view_p50_ms": 0.049,
+            "warm_view_p95_ms": 0.06,
+            "attempts": 100,
+            "cold_successes": 100,
+            "validated_cache_hits": 100
+          },
+          {
+            "clearview_symbols": 20,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 4.686,
+            "cold_view_p95_ms": 4.781,
+            "warm_view_p50_ms": 0.16,
+            "warm_view_p95_ms": 0.178,
+            "attempts": 400,
+            "cold_successes": 400,
+            "validated_cache_hits": 400
+          }
+        ],
+        "cand": [
+          {
+            "lots": 1,
+            "repetitions": 20,
+            "snapshot_p50_ms": 7.788,
+            "snapshot_p95_ms": 9.439,
+            "first_commentary_p50_ms": 10.483,
+            "first_commentary_p95_ms": 12.173,
+            "last_commentary_p50_ms": 10.483,
+            "last_commentary_p95_ms": 12.173,
+            "attempts": 20,
+            "successes": 20
+          },
+          {
+            "lots": 5,
+            "repetitions": 20,
+            "snapshot_p50_ms": 12.42,
+            "snapshot_p95_ms": 15.477,
+            "first_commentary_p50_ms": 15.186,
+            "first_commentary_p95_ms": 30.767,
+            "last_commentary_p50_ms": 25.724,
+            "last_commentary_p95_ms": 41.658,
+            "attempts": 100,
+            "successes": 100
+          },
+          {
+            "lots": 20,
+            "repetitions": 20,
+            "snapshot_p50_ms": 25.279,
+            "snapshot_p95_ms": 29.665,
+            "first_commentary_p50_ms": 28.427,
+            "first_commentary_p95_ms": 33.055,
+            "last_commentary_p50_ms": 85.18,
+            "last_commentary_p95_ms": 91.796,
+            "attempts": 400,
+            "successes": 400
+          },
+          {
+            "lots": 28,
+            "repetitions": 20,
+            "snapshot_p50_ms": 29.83,
+            "snapshot_p95_ms": 35.831,
+            "first_commentary_p50_ms": 33.565,
+            "first_commentary_p95_ms": 39.224,
+            "last_commentary_p50_ms": 120.632,
+            "last_commentary_p95_ms": 152.905,
+            "attempts": 560,
+            "successes": 560
+          },
+          {
+            "clearview_symbols": 1,
+            "repetitions": 20,
+            "concurrency": 1,
+            "cold_view_p50_ms": 1.226,
+            "cold_view_p95_ms": 1.416,
+            "warm_view_p50_ms": 0.051,
+            "warm_view_p95_ms": 0.082,
+            "attempts": 20,
+            "cold_successes": 20,
+            "validated_cache_hits": 20
+          },
+          {
+            "clearview_symbols": 5,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 1.439,
+            "cold_view_p95_ms": 1.564,
+            "warm_view_p50_ms": 0.115,
+            "warm_view_p95_ms": 0.187,
+            "attempts": 100,
+            "cold_successes": 100,
+            "validated_cache_hits": 100
+          },
+          {
+            "clearview_symbols": 20,
+            "repetitions": 20,
+            "concurrency": 5,
+            "cold_view_p50_ms": 4.943,
+            "cold_view_p95_ms": 5.167,
+            "warm_view_p50_ms": 0.377,
+            "warm_view_p95_ms": 0.518,
+            "attempts": 400,
+            "cold_successes": 400,
+            "validated_cache_hits": 400
+          }
+        ]
+      }
+    },
+    "discarded": "Early exploratory fixture output lacked an import-path assertion and was excluded. Intermediate matched observations are historical and include variable tails. Only final rows determine T09.",
+    "provider_cost_usd": 0,
+    "cost_interpretation": "All attempts are synthetic. Zero billed cost per output in this experiment; production cost per success unknown.",
+    "supplemental_diagnostic": {
+      "purpose": "Characterize failed cohorts, preserving the original acceptance result. Ran candidate first, then baseline, with the same affinity and synthetic inputs. The diagnostic adds gc.callbacks to time collector starts/stops and time.thread_time() bracketing the first frame; no change to application code or GC settings. Only the 1/28 lot cohorts were run, 20 repetitions each. Percentiles and GC overlaps apply to this separate run.",
+      "samples": {
+        "base": [
+          {
+            "lots": 1,
+            "repeat": 1,
+            "snapshot_ms": 9.458,
+            "gc_ms": 0.21,
+            "thread_cpu_ms": 9.273
+          },
+          {
+            "lots": 1,
+            "repeat": 2,
+            "snapshot_ms": 66.384,
+            "gc_ms": 58.504,
+            "thread_cpu_ms": 66.24
+          },
+          {
+            "lots": 1,
+            "repeat": 3,
+            "snapshot_ms": 6.706,
+            "gc_ms": 0.214,
+            "thread_cpu_ms": 6.542
+          },
+          {
+            "lots": 1,
+            "repeat": 4,
+            "snapshot_ms": 6.573,
+            "gc_ms": 0.205,
+            "thread_cpu_ms": 6.424
+          },
+          {
+            "lots": 1,
+            "repeat": 5,
+            "snapshot_ms": 6.727,
+            "gc_ms": 0.209,
+            "thread_cpu_ms": 6.585
+          },
+          {
+            "lots": 1,
+            "repeat": 6,
+            "snapshot_ms": 6.632,
+            "gc_ms": 0.209,
+            "thread_cpu_ms": 6.478
+          },
+          {
+            "lots": 1,
+            "repeat": 7,
+            "snapshot_ms": 7.248,
+            "gc_ms": 0.232,
+            "thread_cpu_ms": 7.091
+          },
+          {
+            "lots": 1,
+            "repeat": 8,
+            "snapshot_ms": 7.627,
+            "gc_ms": 0.221,
+            "thread_cpu_ms": 7.471
+          },
+          {
+            "lots": 1,
+            "repeat": 9,
+            "snapshot_ms": 8.54,
+            "gc_ms": 0.995,
+            "thread_cpu_ms": 8.397
+          },
+          {
+            "lots": 1,
+            "repeat": 10,
+            "snapshot_ms": 7.29,
+            "gc_ms": 0.248,
+            "thread_cpu_ms": 7.127
+          },
+          {
+            "lots": 1,
+            "repeat": 11,
+            "snapshot_ms": 12.341,
+            "gc_ms": 0.234,
+            "thread_cpu_ms": 12.196
+          },
+          {
+            "lots": 1,
+            "repeat": 12,
+            "snapshot_ms": 7.971,
+            "gc_ms": 0.212,
+            "thread_cpu_ms": 7.81
+          },
+          {
+            "lots": 1,
+            "repeat": 13,
+            "snapshot_ms": 7.187,
+            "gc_ms": 0.21,
+            "thread_cpu_ms": 7.041
+          },
+          {
+            "lots": 1,
+            "repeat": 14,
+            "snapshot_ms": 8.16,
+            "gc_ms": 0.929,
+            "thread_cpu_ms": 8.014
+          },
+          {
+            "lots": 1,
+            "repeat": 15,
+            "snapshot_ms": 9.163,
+            "gc_ms": 0.215,
+            "thread_cpu_ms": 8.988
+          },
+          {
+            "lots": 1,
+            "repeat": 16,
+            "snapshot_ms": 8.325,
+            "gc_ms": 0.211,
+            "thread_cpu_ms": 8.148
+          },
+          {
+            "lots": 1,
+            "repeat": 17,
+            "snapshot_ms": 7.077,
+            "gc_ms": 0.21,
+            "thread_cpu_ms": 6.931
+          },
+          {
+            "lots": 1,
+            "repeat": 18,
+            "snapshot_ms": 7.633,
+            "gc_ms": 0.233,
+            "thread_cpu_ms": 7.412
+          },
+          {
+            "lots": 1,
+            "repeat": 19,
+            "snapshot_ms": 7.847,
+            "gc_ms": 0.214,
+            "thread_cpu_ms": 7.696
+          },
+          {
+            "lots": 1,
+            "repeat": 20,
+            "snapshot_ms": 8.14,
+            "gc_ms": 0.247,
+            "thread_cpu_ms": 7.984
+          },
+          {
+            "lots": 28,
+            "repeat": 1,
+            "snapshot_ms": 121.132,
+            "gc_ms": 92.149,
+            "thread_cpu_ms": 119.582
+          },
+          {
+            "lots": 28,
+            "repeat": 2,
+            "snapshot_ms": 26.344,
+            "gc_ms": 0.391,
+            "thread_cpu_ms": 24.829
+          },
+          {
+            "lots": 28,
+            "repeat": 3,
+            "snapshot_ms": 27.56,
+            "gc_ms": 0.382,
+            "thread_cpu_ms": 25.999
+          },
+          {
+            "lots": 28,
+            "repeat": 4,
+            "snapshot_ms": 27.057,
+            "gc_ms": 1.122,
+            "thread_cpu_ms": 25.521
+          },
+          {
+            "lots": 28,
+            "repeat": 5,
+            "snapshot_ms": 26.786,
+            "gc_ms": 1.005,
+            "thread_cpu_ms": 25.24
+          },
+          {
+            "lots": 28,
+            "repeat": 6,
+            "snapshot_ms": 28.779,
+            "gc_ms": 1.439,
+            "thread_cpu_ms": 27.205
+          },
+          {
+            "lots": 28,
+            "repeat": 7,
+            "snapshot_ms": 27.519,
+            "gc_ms": 1.223,
+            "thread_cpu_ms": 25.927
+          },
+          {
+            "lots": 28,
+            "repeat": 8,
+            "snapshot_ms": 27.371,
+            "gc_ms": 0.426,
+            "thread_cpu_ms": 25.833
+          },
+          {
+            "lots": 28,
+            "repeat": 9,
+            "snapshot_ms": 27.691,
+            "gc_ms": 0.537,
+            "thread_cpu_ms": 26.179
+          },
+          {
+            "lots": 28,
+            "repeat": 10,
+            "snapshot_ms": 26.055,
+            "gc_ms": 0.431,
+            "thread_cpu_ms": 24.309
+          },
+          {
+            "lots": 28,
+            "repeat": 11,
+            "snapshot_ms": 26.308,
+            "gc_ms": 0.394,
+            "thread_cpu_ms": 24.75
+          },
+          {
+            "lots": 28,
+            "repeat": 12,
+            "snapshot_ms": 29.771,
+            "gc_ms": 1.626,
+            "thread_cpu_ms": 28.34
+          },
+          {
+            "lots": 28,
+            "repeat": 13,
+            "snapshot_ms": 116.472,
+            "gc_ms": 89.085,
+            "thread_cpu_ms": 114.855
+          },
+          {
+            "lots": 28,
+            "repeat": 14,
+            "snapshot_ms": 26.487,
+            "gc_ms": 1.002,
+            "thread_cpu_ms": 24.942
+          },
+          {
+            "lots": 28,
+            "repeat": 15,
+            "snapshot_ms": 27.535,
+            "gc_ms": 1.307,
+            "thread_cpu_ms": 25.952
+          },
+          {
+            "lots": 28,
+            "repeat": 16,
+            "snapshot_ms": 27.935,
+            "gc_ms": 1.384,
+            "thread_cpu_ms": 26.392
+          },
+          {
+            "lots": 28,
+            "repeat": 17,
+            "snapshot_ms": 26.508,
+            "gc_ms": 1.263,
+            "thread_cpu_ms": 24.969
+          },
+          {
+            "lots": 28,
+            "repeat": 18,
+            "snapshot_ms": 25.622,
+            "gc_ms": 0.442,
+            "thread_cpu_ms": 24.078
+          },
+          {
+            "lots": 28,
+            "repeat": 19,
+            "snapshot_ms": 29.422,
+            "gc_ms": 0.387,
+            "thread_cpu_ms": 27.906
+          },
+          {
+            "lots": 28,
+            "repeat": 20,
+            "snapshot_ms": 25.259,
+            "gc_ms": 0.42,
+            "thread_cpu_ms": 23.744
+          }
+        ],
+        "cand": [
+          {
+            "lots": 1,
+            "repeat": 1,
+            "snapshot_ms": 13.318,
+            "gc_ms": 0.282,
+            "thread_cpu_ms": 13.141
+          },
+          {
+            "lots": 1,
+            "repeat": 2,
+            "snapshot_ms": 77.084,
+            "gc_ms": 68.141,
+            "thread_cpu_ms": 76.79
+          },
+          {
+            "lots": 1,
+            "repeat": 3,
+            "snapshot_ms": 7.331,
+            "gc_ms": 0.217,
+            "thread_cpu_ms": 7.181
+          },
+          {
+            "lots": 1,
+            "repeat": 4,
+            "snapshot_ms": 7.235,
+            "gc_ms": 0.246,
+            "thread_cpu_ms": 7.076
+          },
+          {
+            "lots": 1,
+            "repeat": 5,
+            "snapshot_ms": 7.179,
+            "gc_ms": 0.209,
+            "thread_cpu_ms": 7.014
+          },
+          {
+            "lots": 1,
+            "repeat": 6,
+            "snapshot_ms": 8.574,
+            "gc_ms": 0.219,
+            "thread_cpu_ms": 8.409
+          },
+          {
+            "lots": 1,
+            "repeat": 7,
+            "snapshot_ms": 7.398,
+            "gc_ms": 0.212,
+            "thread_cpu_ms": 7.251
+          },
+          {
+            "lots": 1,
+            "repeat": 8,
+            "snapshot_ms": 7.441,
+            "gc_ms": 0.258,
+            "thread_cpu_ms": 7.285
+          },
+          {
+            "lots": 1,
+            "repeat": 9,
+            "snapshot_ms": 8.907,
+            "gc_ms": 1.095,
+            "thread_cpu_ms": 8.748
+          },
+          {
+            "lots": 1,
+            "repeat": 10,
+            "snapshot_ms": 9.765,
+            "gc_ms": 0.32,
+            "thread_cpu_ms": 9.385
+          },
+          {
+            "lots": 1,
+            "repeat": 11,
+            "snapshot_ms": 7.779,
+            "gc_ms": 0.226,
+            "thread_cpu_ms": 7.621
+          },
+          {
+            "lots": 1,
+            "repeat": 12,
+            "snapshot_ms": 10.703,
+            "gc_ms": 0.257,
+            "thread_cpu_ms": 10.528
+          },
+          {
+            "lots": 1,
+            "repeat": 13,
+            "snapshot_ms": 8.415,
+            "gc_ms": 0.282,
+            "thread_cpu_ms": 8.203
+          },
+          {
+            "lots": 1,
+            "repeat": 14,
+            "snapshot_ms": 7.678,
+            "gc_ms": 0.877,
+            "thread_cpu_ms": 7.521
+          },
+          {
+            "lots": 1,
+            "repeat": 15,
+            "snapshot_ms": 10.769,
+            "gc_ms": 0.226,
+            "thread_cpu_ms": 10.611
+          },
+          {
+            "lots": 1,
+            "repeat": 16,
+            "snapshot_ms": 12.624,
+            "gc_ms": 0.311,
+            "thread_cpu_ms": 12.466
+          },
+          {
+            "lots": 1,
+            "repeat": 17,
+            "snapshot_ms": 7.138,
+            "gc_ms": 0.238,
+            "thread_cpu_ms": 6.979
+          },
+          {
+            "lots": 1,
+            "repeat": 18,
+            "snapshot_ms": 6.966,
+            "gc_ms": 0.211,
+            "thread_cpu_ms": 6.8
+          },
+          {
+            "lots": 1,
+            "repeat": 19,
+            "snapshot_ms": 7.052,
+            "gc_ms": 0.236,
+            "thread_cpu_ms": 6.904
+          },
+          {
+            "lots": 1,
+            "repeat": 20,
+            "snapshot_ms": 6.965,
+            "gc_ms": 0.209,
+            "thread_cpu_ms": 6.809
+          },
+          {
+            "lots": 28,
+            "repeat": 1,
+            "snapshot_ms": 115.935,
+            "gc_ms": 85.757,
+            "thread_cpu_ms": 114.449
+          },
+          {
+            "lots": 28,
+            "repeat": 2,
+            "snapshot_ms": 25.408,
+            "gc_ms": 0.401,
+            "thread_cpu_ms": 23.864
+          },
+          {
+            "lots": 28,
+            "repeat": 3,
+            "snapshot_ms": 25.609,
+            "gc_ms": 0.365,
+            "thread_cpu_ms": 24.008
+          },
+          {
+            "lots": 28,
+            "repeat": 4,
+            "snapshot_ms": 26.654,
+            "gc_ms": 0.974,
+            "thread_cpu_ms": 25.087
+          },
+          {
+            "lots": 28,
+            "repeat": 5,
+            "snapshot_ms": 27.537,
+            "gc_ms": 1.025,
+            "thread_cpu_ms": 26.011
+          },
+          {
+            "lots": 28,
+            "repeat": 6,
+            "snapshot_ms": 27.058,
+            "gc_ms": 1.082,
+            "thread_cpu_ms": 25.571
+          },
+          {
+            "lots": 28,
+            "repeat": 7,
+            "snapshot_ms": 28.306,
+            "gc_ms": 1.241,
+            "thread_cpu_ms": 26.852
+          },
+          {
+            "lots": 28,
+            "repeat": 8,
+            "snapshot_ms": 26.965,
+            "gc_ms": 0.432,
+            "thread_cpu_ms": 25.432
+          },
+          {
+            "lots": 28,
+            "repeat": 9,
+            "snapshot_ms": 26.788,
+            "gc_ms": 0.39,
+            "thread_cpu_ms": 25.108
+          },
+          {
+            "lots": 28,
+            "repeat": 10,
+            "snapshot_ms": 29.086,
+            "gc_ms": 0.417,
+            "thread_cpu_ms": 27.499
+          },
+          {
+            "lots": 28,
+            "repeat": 11,
+            "snapshot_ms": 28.546,
+            "gc_ms": 0.397,
+            "thread_cpu_ms": 26.781
+          },
+          {
+            "lots": 28,
+            "repeat": 12,
+            "snapshot_ms": 31.766,
+            "gc_ms": 1.408,
+            "thread_cpu_ms": 30.222
+          },
+          {
+            "lots": 28,
+            "repeat": 13,
+            "snapshot_ms": 139.683,
+            "gc_ms": 110.857,
+            "thread_cpu_ms": 138.096
+          },
+          {
+            "lots": 28,
+            "repeat": 14,
+            "snapshot_ms": 29.06,
+            "gc_ms": 1.074,
+            "thread_cpu_ms": 27.476
+          },
+          {
+            "lots": 28,
+            "repeat": 15,
+            "snapshot_ms": 26.456,
+            "gc_ms": 1.062,
+            "thread_cpu_ms": 24.861
+          },
+          {
+            "lots": 28,
+            "repeat": 16,
+            "snapshot_ms": 28.41,
+            "gc_ms": 1.445,
+            "thread_cpu_ms": 26.887
+          },
+          {
+            "lots": 28,
+            "repeat": 17,
+            "snapshot_ms": 28.055,
+            "gc_ms": 1.471,
+            "thread_cpu_ms": 26.519
+          },
+          {
+            "lots": 28,
+            "repeat": 18,
+            "snapshot_ms": 28.134,
+            "gc_ms": 0.526,
+            "thread_cpu_ms": 26.538
+          },
+          {
+            "lots": 28,
+            "repeat": 19,
+            "snapshot_ms": 27.679,
+            "gc_ms": 0.696,
+            "thread_cpu_ms": 26.125
+          },
+          {
+            "lots": 28,
+            "repeat": 20,
+            "snapshot_ms": 27.2,
+            "gc_ms": 0.421,
+            "thread_cpu_ms": 25.653
+          }
+        ]
+      },
+      "p95_observations": [
+        {
+          "checkout": "base",
+          "lots": 1,
+          "p95_snapshot": {
+            "lots": 1,
+            "repeat": 11,
+            "snapshot_ms": 12.341,
+            "gc_ms": 0.234,
+            "thread_cpu_ms": 12.196
+          }
+        },
+        {
+          "checkout": "base",
+          "lots": 28,
+          "p95_snapshot": {
+            "lots": 28,
+            "repeat": 13,
+            "snapshot_ms": 116.472,
+            "gc_ms": 89.085,
+            "thread_cpu_ms": 114.855
+          }
+        },
+        {
+          "checkout": "cand",
+          "lots": 1,
+          "p95_snapshot": {
+            "lots": 1,
+            "repeat": 1,
+            "snapshot_ms": 13.318,
+            "gc_ms": 0.282,
+            "thread_cpu_ms": 13.141
+          }
+        },
+        {
+          "checkout": "cand",
+          "lots": 28,
+          "p95_snapshot": {
+            "lots": 28,
+            "repeat": 1,
+            "snapshot_ms": 115.935,
+            "gc_ms": 85.757,
+            "thread_cpu_ms": 114.449
+          }
+        }
+      ],
+      "interpretation": "Collection overlapped long samples on both revisions. The original timing run had no GC instrumentation, so attribution for its two misses remains unresolved."
+    }
+  },
+  "paid_api_calls": 0,
+  "external_financial_calls": 0,
+  "live_AWS_calls": 0,
+  "production_changes": 0
+}

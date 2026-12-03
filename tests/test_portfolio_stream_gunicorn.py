@@ -25,18 +25,18 @@ def test_gunicorn_flushes_snapshot_and_keeps_lightweight_requests_responsive(tmp
     (tmp_path / "smoke_server.py").write_text('''
 import tempfile
 from pathlib import Path
-import requests
+from moneybot.services.ai_advisor import responses_http
 from scripts.benchmark_portfolio_watchlist import scenario
 _directory = tempfile.TemporaryDirectory()
 _fixture = scenario(_directory.name, 5, 2, "success", market_delay=.005, ai_delay=.25)
 _state = _fixture.__enter__()
 app = _state.app
-_original_post = requests.post
+_original_post = responses_http.post
 def recorded_post(*args, **kwargs):
     with Path(ATTEMPT_PATH).open("a") as handle:
         handle.write("attempt\\n")
     return _original_post(*args, **kwargs)
-requests.post = recorded_post
+responses_http.post = recorded_post
 '''.replace("ATTEMPT_PATH", repr(str(attempt_path))))
     app = Flask("synthetic-cookie")
     app.secret_key = "synthetic-only"

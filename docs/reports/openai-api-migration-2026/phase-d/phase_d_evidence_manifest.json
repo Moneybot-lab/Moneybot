@@ -1,0 +1,94 @@
+{
+  "as_of_utc": "2026-12-02T22:45:09.797101+00:00",
+  "branch": "fix/openai-api-migration-phase-a",
+  "pr": 673,
+  "reviewed_pr_head": "dc5359e79db2b82b5d5bc36c9213c15227ceb0ba",
+  "main": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+  "audit_pr_672_head": "bf6002b7c1c15441bb42056d32a3c947569bd9d1",
+  "pinned_application": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "closed_authorization_sha256": "7667b39c3e76fd2c9769d3322944fe962e277943de0bea9e1acf2baaf4b94a73",
+  "verified_source_manifests": {
+    "docs/reports/openai-api-migration-2026/audit_manifest.json": {
+      "ref": "bf6002b7c1c15441bb42056d32a3c947569bd9d1",
+      "sha256": "68f583e91997a05fb0760fed8724b8ee17aed7b541af2087aba32fa00b95756d",
+      "member_hashes_verified": 9
+    },
+    "docs/reports/openai-api-migration-2026/phase-a/phase_a_evidence_manifest.json": {
+      "ref": "ee961b84ccb9fbcd8c5820cba71ab4adb40b319e",
+      "sha256": "ee613936df2df4006ffc24e27f5c217ebecb2afe5f0ebdadd74f8a8e475daebc",
+      "member_hashes_verified": 10
+    },
+    "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_evidence_manifest.json": {
+      "ref": "c5b41ec21bbb9f9c54e2921f1b180400f55b1d2c",
+      "sha256": "1382312c300f3842ca327c2dc77a4fa2e666fec7da73db02727446095c31c488",
+      "member_hashes_verified": 9
+    },
+    "docs/reports/openai-api-migration-2026/phase-a2/phase_a2_evidence_manifest.json": {
+      "ref": "9d36742a9d10c13bf53de6e5e57604de551d44f4",
+      "sha256": "f5285a2b1cb5b394e3f32ea7bee439bdbbdaf36d608b477c472330af2a6da1ad",
+      "member_hashes_verified": 13
+    },
+    "docs/reports/openai-api-migration-2026/phase-c/phase_c_evidence_manifest.json": {
+      "ref": "dc5359e79db2b82b5d5bc36c9213c15227ceb0ba",
+      "sha256": "94aaa026b31742ab16f3511bae01326e3756ecc94e8c8f43e4cbc4e052bfa059",
+      "member_hashes_verified": 12
+    },
+    "docs/reports/openai-api-migration-2026/phase-c/superseding_one_time_probe/completion_manifest.json": {
+      "ref": "dc5359e79db2b82b5d5bc36c9213c15227ceb0ba",
+      "sha256": "cc4be22ac3870188179c29b77d8d2966099022b64fdfba0291c939224cae365f",
+      "member_hashes_verified": 2
+    }
+  },
+  "terminal_ledger_digest_from_committed_evidence": "19016e53546392000801a7ab346f79d14c15570a7826c73f2050aeaf021edb4c",
+  "independent_totals": {
+    "gpt-6-luna": {
+      "input_tokens": 989,
+      "output_tokens": 408,
+      "reasoning_tokens": 135,
+      "attempts": 4,
+      "cost_nano_usd": 302900,
+      "reserved_nano_usd": 840000
+    },
+    "gpt-6.1-terra": {
+      "input_tokens": 671,
+      "output_tokens": 290,
+      "reasoning_tokens": 105,
+      "attempts": 4,
+      "cost_nano_usd": 2121000,
+      "reserved_nano_usd": 12400000
+    }
+  },
+  "ground_truth_q4": {
+    "action": "HOLD",
+    "entry_usd": "80.00",
+    "quote_usd": "81.375",
+    "display_usd": "81.38",
+    "change_pct": "1.72"
+  },
+  "all_preexisting_pinned_application_tree_entries_matched_mode_type_and_object_id": 620,
+  "post_pin_additions_outside_evidence_directory": [
+    "scripts/analyze_openai_phase_a2.py",
+    "scripts/benchmark_openai_phase_a1.py",
+    "scripts/benchmark_openai_phase_a2.py"
+  ],
+  "phase_d_activities": {
+    "additional_inference": 0,
+    "live_ledger_access": false,
+    "production_credentials_used": false,
+    "production_changes": 0,
+    "scoring_or_retraining": false
+  },
+  "readiness": "ADDITIONAL_EVIDENCE_REQUIRED",
+  "artifacts_sha256": {
+    "phase_d_billing_reconciliation.md": "b2d757db85fd9fb527678201324e4b26e98b75bac8f33648b65dea2362f25080",
+    "phase_d_cutover_runbook.md": "91f696acf80aefacacf705df7df78109a3a6ef759160cf843175e0a822e73e24",
+    "phase_d_financial_evidence_review.md": "fc3d1caa7d9bbf3d85456ae780f751f4dec3c9c2d2465c35489d679210c1d5de",
+    "phase_d_owner_release_checklist.md": "61f83399f427d2f9ad88417e835edc29fbbdd54018efc3ac31f7c6d0276e421b",
+    "phase_d_production_configuration_inventory.json": "ba547f650247a1494857cba84a4178e4a8ae7d7232b867e4bcb2fd66a1eff968",
+    "phase_d_release_readiness_report.md": "5bce3b18871405f5fe341810d25aefd31cde22046b97c68f6e30b498906a9ffa",
+    "phase_d_rollback_runbook.md": "d4ee84a2b6ff36e6a0254cc4a4807d3b082c3d04ebf11c302056f834504686e2",
+    "phase_d_timeout_assessment.md": "33907917ca86cba0f940422576ff5bfe1a2d6f32b15101f9bb5fed3be09e3d0c"
+  },
+  "self_binding": "Git commit binds the manifest and all eight member hashes."
+}

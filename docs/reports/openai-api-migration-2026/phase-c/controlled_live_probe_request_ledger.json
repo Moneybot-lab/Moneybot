@@ -1,0 +1,12 @@
+{
+  "authorization_sha256": "48a15fb6cbe0a9c95370829e1300006854112a09af386306ffea70f52e875950",
+  "fixture_manifest_sha256": "c1bf676006c5214ff48dc0f367dc1e32ffb4a38bb1e2e277dd12d20825227275",
+  "admission": "BLOCKED",
+  "maximum_inference_requests": 8,
+  "per_model_cap": 4,
+  "authorized_nano_usd": 20000000,
+  "consumed_attempts": 0,
+  "reserved_nano_usd": 0,
+  "attempts": [],
+  "semantics": "This is the zero-attempt handoff. Future execution needs a single access-controlled durable ledger for this authorization, immutable backup/history, exclusive writer and cross-run reconciliation before opening admission. Never initialize missing state or restore this zero-attempt snapshot over an active ledger. Atomically reserve one exact fixture and its full worst-case cost, fsync before dispatch, retain any ambiguous attempt and never retry. Emit only separately sanitized outcome evidence."
+}

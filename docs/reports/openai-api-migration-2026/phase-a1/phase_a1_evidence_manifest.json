@@ -1,0 +1,92 @@
+{
+  "application_baseline": "a4ea0941f78e57fe27e91e28327a9433eb6ef941",
+  "application_candidate": "ad044a5f9367d05084f7e5cfc8e8f50fe746259a",
+  "phase_a_historical_evidence": "ee961b84ccb9fbcd8c5820cba71ab4adb40b319e",
+  "predeclared_protocol_commit": "f1211de6f2825ed3ca14fdea4c4a9faa5bf9fe1e",
+  "phase_a1_driver_commit": "809d8b5e10b2b50112b87c25df19ca8d0effa7b3",
+  "proposal_sha256": "0a6dde0fa17910739d1e9b55d5cf8428511b5c95940304a50949a73ca72aa901",
+  "branch": "fix/openai-api-migration-phase-a",
+  "draft_pr": 673,
+  "recorded_utc": "2026-12-01T23:18:38.484904+00:00",
+  "statuses": {
+    "investigation": "ROOT_CAUSE_PARTIALLY_VERIFIED",
+    "original_gate_reproduction": "PASS",
+    "offline_validation": "FAIL",
+    "migration_readiness": "ADDITIONAL_EVIDENCE_REQUIRED"
+  },
+  "dispositions": {
+    "production_repair": "none",
+    "fixture_repair": "none",
+    "quant_or_research_changes": 0,
+    "paid_requests": 0,
+    "production_changes": 0,
+    "deployments": 0
+  },
+  "sources_sha256": {
+    "scripts/benchmark_openai_phase_a1.py": "bcfe1e38a84a987a0909cc213cb06848b7db1abf4d24de81a952ab7b449a52dc",
+    "scripts/benchmark_openai_phase_a.py": "b70e9fffdd9131a839c27c5cc8279916a08cae048ba18b1bd008debdac647176",
+    "scripts/benchmark_portfolio_watchlist.py": "22bf47628fdbf34c2213e53f202ab56e4f6f1c357784272a267829298e5e7cef",
+    "scripts/benchmark_portfolio_ai_latency.py": "de21521c7e9fc100cdfc2c925f853c0bb6297739a955af3a62c70a07ccc372dc",
+    "scripts/run_openai_phase_a_offline.py": "cb6278818d83a4521efae87b2d70fdb53fdf2fc80fbfb5d7df4d446262650850"
+  },
+  "artifact_sha256": {
+    "phase_a1_performance_investigation.md": "ea5f77648253ea05c3b471f68cdb5ed3dc7ae4f3ce6d01dbda614696b1872f09",
+    "phase_a1_benchmark_protocol.md": "393bd0969f4de41f49837aa1cd630b0341f47adbd11b593391ce46b7752cf317",
+    "phase_a1_original_gate_results.json": "d607a83214e1f2bc1918a1525e08680e49bb27a3a16a24866ec52166fbc714d3",
+    "phase_a1_matched_benchmark_raw_samples.json": "08d63e07448087d0e55d381a338fce4d39ae1ef4a1527e4701807f2a9a5587f4",
+    "phase_a1_gc_and_timing_diagnostics.json": "c6e272fcb190936c53d05cf5963623cdd08b568bfff3157da349fb0cd6e7ff0c",
+    "phase_a1_root_cause_assessment.md": "76a7632cbdc45f372a71e5f61c4da2be8bbfd0235314610e8fbd827385156aaa",
+    "phase_a1_regression_results.json": "ce7dbc9960f8a01f5e8b9a2e059c13193af79bbacd7d95dad48337f4faf0f03e",
+    "phase_a1_integrity_verification.json": "0bbf727b62b7c75062e2473c3bd553fc96cdfe3ca00ef7c5dcbe28aa8653b11f",
+    "phase_a1_remaining_gates.md": "3657d5647779ae7e42f5766b5e4a6b1efd045be9f9c504385e232a0eea431a21"
+  },
+  "changes_from_phase_a_evidence": [
+    {
+      "path": "scripts/benchmark_openai_phase_a1.py",
+      "purpose": "Standalone offline observation and diagnostic driver"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_performance_investigation.md",
+      "purpose": "Append-only Phase A.1 evidence"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_benchmark_protocol.md",
+      "purpose": "Append-only Phase A.1 evidence"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_original_gate_results.json",
+      "purpose": "Append-only Phase A.1 evidence"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_matched_benchmark_raw_samples.json",
+      "purpose": "Append-only Phase A.1 evidence"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_gc_and_timing_diagnostics.json",
+      "purpose": "Append-only Phase A.1 evidence"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_root_cause_assessment.md",
+      "purpose": "Append-only Phase A.1 evidence"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_regression_results.json",
+      "purpose": "Append-only Phase A.1 evidence"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_integrity_verification.json",
+      "purpose": "Append-only Phase A.1 evidence"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_remaining_gates.md",
+      "purpose": "Append-only Phase A.1 evidence"
+    },
+    {
+      "path": "docs/reports/openai-api-migration-2026/phase-a1/phase_a1_evidence_manifest.json",
+      "purpose": "Append-only Phase A.1 evidence"
+    }
+  ],
+  "decision_record": "Protocol precommitted before the original gate. No repair to application or fixture. Original pair is final original gate. Ten supplemental matched blocks; two diagnostic blocks per treatment and two separately profiled extreme-cohort requests per revision. No acceptance reruns or discarded completed observations.",
+  "metadata": "Original gate source and fixture bytes verified at execution. The batch observer was expanded with diagnostic and matched modes before the driver commit. Per-run metadata binds the measured app and fixture. Full dependency inventory and environment are in matched_benchmark_raw_samples.",
+  "integrity": "All ten original audit artifacts and all eleven Phase A evidence artifacts were checked against their pinned references; all 631 pre-existing branch file hashes match. Manifest omits its own checksum; the evidence-only PR head binds this file and can be resolved from PR #673 history."
+}

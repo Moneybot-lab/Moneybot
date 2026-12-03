@@ -70,7 +70,7 @@ def test_exhausted_invalid_responses_enter_portfolio_only_cooldown(tmp_path, cap
                 raise ValueError("sensitive provider payload")
             return {"output_text": "not JSON" if mode == "malformed" else '{"advice":"HOLD"}'}
 
-        with patch("requests.post", lambda *args, **kwargs: SimpleNamespace(
+        with patch("moneybot.services.ai_advisor.responses_http.post", lambda *args, **kwargs: SimpleNamespace(
                 status_code=200, raise_for_status=lambda: None, json=response_json)):
             assert s.client.get("/api/user-watchlist").status_code == 200
         sample, = records(caplog)

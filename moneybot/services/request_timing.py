@@ -93,6 +93,8 @@ def _exception_outcome(exc):
     # yfinance uses curl_cffi, whose timeout classes do not inherit Requests'
     # exceptions. Inspect only fixed class identifiers; never exception text.
     if type(exc).__module__ == "curl_cffi.requests.exceptions":
+        if type(exc).__name__ == "HTTPError":
+            return _status_outcome(getattr(exc.response, "status_code", None))
         category = {"ConnectTimeout": "connect_timeout", "ReadTimeout": "read_timeout", "Timeout": "timeout"}.get(type(exc).__name__)
         if category is not None:
             return category

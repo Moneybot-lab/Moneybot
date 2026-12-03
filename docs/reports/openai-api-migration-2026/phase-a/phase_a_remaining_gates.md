@@ -1,0 +1,10 @@
+# Remaining gates
+
+**Current disposition** is `ADDITIONAL_EVIDENCE_REQUIRED`. The final regression suite passed all 542 collected tests. The matched Portfolio p95 first-snapshot gate was missed in at least one cohort; review the individual results and resolve the load gate before a live probe. [Final results](phase_a_offline_validation_results.json)
+
+1. **Production configuration.** The owner attested to identical saved settings on both web services. Verify the effective process commit, per-service settings, linked groups and worker configuration. Check external schedulers, integrations, prompt objects and any services outside repository visibility. Actual usage, billing and eligibility for replacement models remain unknown.
+2. **Controlled live validation.** After the offline gate is resolved, review the separate eight-request authorization for the two pinned models with synthetic data, no retries or substitution and a **$0.02** ceiling. The current authorization permits **$0** and zero live calls. Confirm entitlements, processing tier, current pricing, rate limits and account controls before approval.
+3. **Domain review.** Offline schemas and fixtures cannot establish live financial reasoning, latency distributions, cost per accepted explanation or safe production behavior. A domain reviewer and engineer still need to evaluate the controlled results. Quantitative study, research-lineage policy and express release approval are prerequisites for any unlocked Portfolio action.
+4. **Release and rollback.** Review the exact service-level configuration, startup effects, deployment order, budget and named rollback owner. Obtain explicit authorization before changing Render, merging or performing production smoke tests. All seven discovered services have automatic deployment enabled. Preserve current suspension and schedule states. [Cutover](phase_a_render_cutover_plan.md) · [Rollback](phase_a_rollback_verification.md)
+
+Neither draft PR was merged. The branch adds no deployment, workflows, queues, workers or external integrations. Optional modernization, pricing optimization, premium features and broader caching are deferred.

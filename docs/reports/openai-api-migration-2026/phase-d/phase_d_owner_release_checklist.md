@@ -1,0 +1,25 @@
+# Owner release checklist
+
+Record name, date, evidence reference and disposition for every applicable item. An unresolved mandatory item keeps production enablement on hold.
+
+## Actual production OpenAI project · both web services
+
+- [ ] Record organization and exact project ID/name for the existing production secret reference on each service. Match its managed reference or dashboard key identifier and principal to the project without revealing its value. The validation project and PROBE_API_KEY are excluded from production.
+- [ ] In Project settings confirm both exact model IDs allowed, the existing principal’s permission to create Responses, effective project and organization RPM/TPM limits for each model, and sufficient headroom for both services, retries and lots. Record tier-specific or shared org limits with source/time.
+- [ ] Verify residency, endpoint and project default route to Standard for the application’s fixed API host. Record the price per million input, cached input and total output, any residency premiums, and returned-tier monitoring. Confirm that global and project settings satisfy production data handling policy. Resolve incompatible regional endpoint requirements before enabling either lane.
+- [ ] Capture active billing, usable balance/credit and current aggregate usage, concurrent consumers, budget period and alert recipients. Set production dollar/volume limits and operator stop thresholds with explicit enforcement or response procedures. Distinguish project alerts from hard controls. The validation project’s $1 setting and test limits do not transfer. [Validation billing checklist](phase_d_billing_reconciliation.md)
+
+## Render operator · seven service records
+
+- [ ] In each service’s Deploys and Settings views capture current *live* deploy ID/SHA and time, repo/branch, root directory, build/start/pre-deploy commands, auto-deploy mode, build filters, previews and outbound hooks. Inspect active/queued deploys and Blueprint sync. Confirm instances, workers/threads, timeouts, dependencies and service health.
+- [ ] In Environment inspect only relevant nonsecret AI variables, absent legacy override and secret-reference presence. Record names of linked groups, duplicate assignments, consumers and service-local overrides. Resolve inherited collisions. Avoid opening secret values or exporting the environment. Record the save option and whether it immediately deploys, restarts or defers application.
+- [ ] Reconcile those saved values with the last successful deployment and effective running configuration for each web process. Use an existing authorized startup diagnostic or operator-only read-only process inspection restricted to the nine nonsecret variables in the cutover table, legacy AI_MODEL presence, service/deploy ID and advisor flags/profile IDs. Verify the secret via managed reference metadata only. Do not start another app instance to inspect it. If effective evidence is unavailable, record unknown and require verified release-stage diagnostics under separate authorization.
+- [ ] For the stream worker confirm actual source, start command, market-data/Redis/database coupling and whether startup constructs the app. For each cron record command or target route/service, schedule and timezone, last run, current state and linked groups. Verify active notification and warm-ping targets and that suspended jobs remain suspended. Match external HTTP schedules and the three active GitHub Actions schedules to the window. Confirm alerts and observer coverage.
+
+## Decisions before a production window
+
+- [ ] Financial owner accepts or resolves the content-evidence limitation. Billing owner reconciles the validation usage export or records an explicit outstanding invoice disposition. [Financial evidence](phase_d_financial_evidence_review.md)
+- [ ] Product and release owners accept the **production-specific** 110% p95 gate failure, six failed upper bounds and unresolved fresh one-lot p99 for the named build/services. Approve the 6 s deadline and fallback user experience. Name latency, error and cost limits, observation window, baseline and minimum sample by service/lane. [Deadline](phase_d_timeout_assessment.md)
+- [ ] DB owner signs pending migration and recovery review. Render operator verifies atomic build/config pairing and containment for all services. Designate an on-call rollback owner, named backup and communication channel. Verify deployment, health and safe diagnostic access.
+- [ ] Review the final main/PR heads, application tree, mergeability, approval state, checks and effective protections. Address any drift. Decide the cutover sequence, no-inference pair, monitoring and stop authority. Leave the documentation audit PR outside the application release.
+- [ ] Obtain explicit separate authorization for the exact merge, two service deployments, any changes to deploy controls, and tightly scoped production smoke tests (permitted data, operations, provider budget and stop conditions). Record who can restore policy. Phase C’s closed campaign supplies no production test budget.
